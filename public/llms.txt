@@ -12,7 +12,7 @@
 - [Host Service 1.0](./kit/spec/host.md): Pack origins, optional shared files and WebSockets. Check feature availability against the selected client.
 - [Host Discovery 1.0](./kit/spec/discovery.md): Only needed to implement host discovery.
 - [Score button source example](./kit/example.md): Two complete files to type or copy, with persistent browser state.
-- [Release inventory](./catalog.json): Official release asset names, byte sizes and SHA-256. The production site links to GitHub Releases once an approved tag exists. A null release URL means the file is awaiting public release.
+- [Live release inventory](https://lanlet.org/catalog.json): verified download URLs per asset. The [source inventory](./catalog.json) pins file names, versions and hashes; a checked-in copy has no live links. [Official GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases) carries the approved files and SHA256SUMS.txt.
 - [Creator shelf](./en/agent/): Human-readable entry.
 
 ## Implement a compatible client or node

@@ -6,7 +6,7 @@
 
 Agent 还应读取[可安装工作流源码](SKILL.md)。完整 Android、Windows 或 Linux 客户端的组合交付涉及独立的身份、签名和首次启动边界，见[中文整包组合说明](distribution.zh.md)；普通创作者通常只需交付 Function Package。
 
-在同一站点的[发行清单](../catalog.json)中，按系统选 `linux-cli` 或 `windows-cli`，核对文件名，从对应条目的 releaseUrl 进入已配置的官方 GitHub Releases。该字段为 null 时还没有公开下载地址；网站的下载页也会显示这一状态。如果手里暂时没有 CLI，也能用标准 ZIP 打包[两文件示例](example.md)。在 `app` 目录运行 `python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html`，再用 `python3 -m zipfile -t ../example.score-button-1.0.0.lanlet` 检查 ZIP 可读性。较大作品要按原相对路径加入全部素材。Host 导入和设备行为仍需用所选 Lanlet 版本另行实测。内部演练的单独本机发行入口会明确标注。Linux x64 用 `sha256sum lanlet-linux-x64`，Windows x64 用 `Get-FileHash .\lanlet-windows-x64.exe -Algorithm SHA256`，与清单完整的 SHA-256 比对。先看清清单中的发行状态。
+在[源文件清单](../catalog.json)按系统选 `linux-cli` 或 `windows-cli`，核对文件名和 SHA-256。从仓库开始时，请从[官方 GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases)取得已发布文件；[线上发行清单](https://lanlet.org/catalog.json)还提供逐项核验的 releaseUrl。如果手里暂时没有 CLI，也能用标准 ZIP 打包[两文件示例](example.md)。在 `app` 目录运行 `python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html`，再用 `python3 -m zipfile -t ../example.score-button-1.0.0.lanlet` 检查 ZIP 可读性。较大作品要按原相对路径加入全部素材。Host 导入和设备行为仍需用所选 Lanlet 版本另行实测。内部演练的单独本机发行入口会明确标注。Linux x64 用 `sha256sum lanlet-linux-x64`，Windows x64 用 `Get-FileHash .\lanlet-windows-x64.exe -Algorithm SHA256`，与清单完整的 SHA-256 比对。先看清清单中的发行状态。
 
 下面以 Linux 为例，在空目录将核对过的程序保存为 `lanlet`，运行 `chmod +x ./lanlet`。Windows PowerShell 使用本地磁盘目录，并将 `./lanlet` 换成 `.\lanlet-windows-x64.exe`。可以先复制[计分按钮示例](example.md)，它包含完整的 HTML 和清单。产品规范附有[快照许可文本](LICENSE.txt)。
 

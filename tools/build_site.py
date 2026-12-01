@@ -119,6 +119,26 @@ def load_release_map(path, asset_names):
     return resolved, sorted(release_pages)
 
 
+def release_status(item, availability):
+    """Keep verified/signing qualifiers while replacing the release state."""
+    release_states = {
+        "awaiting public release",
+        "configured GitHub release",
+        "local release rehearsal",
+    }
+    parts = [
+        part.strip()
+        for part in item.get("status", "verified handoff").split("·")
+        if part.strip() and part.strip() not in release_states
+    ]
+    state = {
+        "awaiting-public-release": "awaiting public release",
+        "configured-github-release": "configured GitHub release",
+        "local-release-rehearsal": "local release rehearsal",
+    }[availability]
+    return " · ".join(parts + [state])
+
+
 class Site:
     def __init__(self, args):
         self.args = args
@@ -151,7 +171,7 @@ class Site:
             else args.preview_release_base.rstrip("/")
         )
         if self.release_base:
-            release_page = self.release_base
+            release_page = None
             status = "local-release-rehearsal"
             if args.release_repo:
                 release_page = f"https://github.com/{args.release_repo}/releases/tag/{quote(args.release_tag, safe='')}"
@@ -179,8 +199,16 @@ class Site:
                     else None
                 )
             )
-            item["releasePage"] = mapped[1] if mapped else self.catalog.get("releaseUrl")
-            item["availability"] = (
+            item["releasePage"] = (
+                mapped[1]
+                if mapped
+                else (
+                    self.catalog.get("releaseUrl")
+                    if args.release_repo and not args.release_map
+                    else None
+                )
+            )
+            availability = (
                 "local-release-rehearsal"
                 if args.preview_release_base
                 else (
@@ -189,6 +217,8 @@ class Site:
                     else "awaiting-public-release"
                 )
             )
+            item["availability"] = availability
+            item["status"] = release_status(item, availability)
         self.has_public_release = bool(
             not args.preview_release_base
             and any(item.get("releaseUrl") for item in all_items)
@@ -444,17 +474,17 @@ class Site:
             )
             + '</div><div class="platform-gallery">'
             + "".join(
-                f'<figure><img src="/media/lanlet-{platform}-0.4.3-home.png" alt="{t(zh, en, lang)}" loading="lazy"><figcaption>{label} · {t("实际产品界面（0.4.2 四页布局 / 0.4.3 细节调整）", "actual product UI (0.4.2 four-page layout / 0.4.3 refinement)", lang)}</figcaption></figure>'
-                for platform, label, zh, en in (
-                    ("android", "Android", "Lanlet Android 深色首页", "Lanlet Android dark home screen"),
-                    ("windows", "Windows 11", "Lanlet Windows 深色首页", "Lanlet Windows dark home screen"),
-                    ("linux", "Linux / WSL2", "Lanlet Linux 深色首页", "Lanlet Linux dark home screen"),
+                f'<figure><img src="/media/{image}" alt="{t(zh, en, lang)}" loading="lazy"><figcaption>{label} · {t(caption_zh, caption_en, lang)}</figcaption></figure>'
+                for image, label, zh, en, caption_zh, caption_en in (
+                    ("lanlet-android-0.4.5-library.png", "Android", "Lanlet Android 已安装作品库", "Lanlet Android installed-app library", "0.4.5+15 实际产品界面 · 5 个已安装官方作品 · API 35 模拟器 / WSL2 · 2026-12-01", "actual 0.4.5+15 product UI · five installed official works · API 35 emulator / WSL2 · 2026-12-01"),
+                    ("lanlet-windows-0.4.7-library.png", "Windows 11", "Lanlet Desktop 0.4.7 本机作品库", "Lanlet Desktop 0.4.7 local app library", "Windows 11 26H2（build 26300.9974）实际“本机”页 · 原生 Chrome 158.0.8127.38 一次性无头档案 · 网络共享已关闭", "actual local-device page on Windows 11 26H2 (build 26300.9974) · native Chrome 158.0.8127.38 one-time headless profile · network sharing off"),
+                    ("lanlet-linux-0.4.3-home.png", "Linux / WSL2", "Lanlet Linux 深色首页", "Lanlet Linux dark home screen", "实际产品界面（0.4.2 四页布局 / 0.4.3 细节调整）", "actual product UI (0.4.2 four-page layout / 0.4.3 refinement)"),
                 )
             )
             + '</div><p class="fine">'
             + t(
-                "上图展示 Android、Windows 11 与 Linux / WSL2 中的产品首页。下方文件清单另行标注当前版本与校验值。",
-                "These are the product home screens on Android, Windows 11 and Linux / WSL2. The file list below separately identifies current versions and checksums.",
+                "上图展示 Android 与 Windows 11 作品库，以及 Linux / WSL2 中的产品首页。下方文件清单另行标注当前版本与校验值。",
+                "These show the Android and Windows 11 app libraries and the product home screen on Linux / WSL2. The file list below separately identifies current versions and checksums.",
                 lang,
             )
             + '</p><h2 class="evidence-title">'

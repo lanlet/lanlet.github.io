@@ -7,7 +7,7 @@ description: Build, test, update and hand off self-contained Web function packag
 
 Deliver a file that a recipient can import, run offline, update and pass on. Start from deployable HTML, JavaScript and CSS, not a source repository. Bundle fonts, images, models, audio and notices locally. Do not add runtime CDNs or remote APIs to something described as offline.
 
-Read [Function Package 1.0](spec/pack.md) first. Read [Host Service 1.0](spec/host.md) only when the app needs Relay/WebSocket or shared-file listing, upload and read. Read [distribution composition](distribution.md) before making a whole-client trial build. The public [release inventory](../catalog.json) is the authority for artifact names, versions, hashes, signing state and availability; a null `releaseUrl` means there is no public download yet.
+Read [Function Package 1.0](spec/pack.md) first. Read [Host Service 1.0](spec/host.md) only when the app needs Relay/WebSocket or shared-file listing, upload and read. Read [distribution composition](distribution.md) before making a whole-client trial build. Check names, versions and hashes in the [source inventory](../catalog.json). Use the [live catalog](https://lanlet.org/catalog.json) for verified download URLs or obtain published files from the [official releases](https://github.com/lanlet/lanlet.github.io/releases).
 
 ## Build the Web app
 

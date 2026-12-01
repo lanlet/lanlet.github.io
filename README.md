@@ -8,7 +8,8 @@ Lanlet lets people run and pass on self-contained web apps. This repository buil
 
 ## 从这里开始 / Start here
 
-- **体验官方作品 / Play Pig Wash** — [《冲洗小猪》玩家页](https://lanlet.github.io/works/pig-wash/) · [Pig Wash in English](https://lanlet.github.io/en/works/pig-wash/)。查看玩法、实录和获取说明。公开下载状态以[发行清单](public/catalog.json)为准。
+- **体验官方作品 / Play Pig Wash** — [《冲洗小猪》玩家页](https://lanlet.org/works/pig-wash/) · [Pig Wash in English](https://lanlet.org/en/works/pig-wash/)。查看玩法、实录和获取说明。已发布的软件见[官方 Releases](https://github.com/lanlet/lanlet.github.io/releases)，文件摘要见[清单](public/catalog.json)。
+- **获取已发行软件 / Downloads** — [Lanlet CLI 0.4.7 和四个官方功能包](https://github.com/lanlet/lanlet.github.io/releases/tag/tools-packs-20261201)。Windows 和 Linux 使用方法、摘要和许可随标签提供。
 - **创作自己的作品** — [中文快速指南](public/kit/start.zh.md) · [English quick start](public/kit/start.md) · [可复制的源码示例](public/kit/example.md)。
 - **开发兼容客户端或节点** — [Function Package 1.0](public/kit/spec/pack.md) · [Host Service 1.0](public/kit/spec/host.md) · [Host Discovery 1.0](public/kit/spec/discovery.md)。[Agent 入口索引](public/llms.txt)列出规范和验证方法。形如 /en/agent/ 的页面路径在构建后可浏览。
 - **交流或参与开发** — 在本仓库的 Discussions 交流用法，在 Issues 报告可公开复现的问题。请先阅读[贡献指南](CONTRIBUTING.md)和[社区规则](community/PARTICIPATION.md)。安全问题使用[私密报告方式](SECURITY.md)。

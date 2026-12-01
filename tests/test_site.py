@@ -78,6 +78,9 @@ class SiteTests(unittest.TestCase):
         data = json.loads((self.output / "catalog.json").read_text())
         for item in data["downloads"] + data["packages"]:
             self.assertIsNone(item["releaseUrl"])
+            self.assertIsNone(item["releasePage"])
+            self.assertEqual(item["availability"], "awaiting-public-release")
+            self.assertTrue(item["status"].endswith("awaiting public release"))
             self.assertNotIn("url", item)
             self.assertIn("assetName", item)
         home = (self.output / "index.html").read_text()
@@ -152,8 +155,17 @@ class SiteTests(unittest.TestCase):
         ):
             self.assertIn(douyin, blog)
         downloads = (self.output / "download/index.html").read_text()
-        for platform in ("android", "windows", "linux"):
-            self.assertIn(f"/media/lanlet-{platform}-0.4.3-home.png", downloads)
+        for image in (
+            "lanlet-android-0.4.5-library.png",
+            "lanlet-windows-0.4.7-library.png",
+            "lanlet-linux-0.4.3-home.png",
+        ):
+            self.assertIn(f"/media/{image}", downloads)
+        self.assertNotIn("/media/lanlet-android-0.4.3-home.png", downloads)
+        self.assertNotIn("/media/lanlet-windows-0.4.3-home.png", downloads)
+        self.assertIn("API 35 模拟器 / WSL2", downloads)
+        self.assertIn("Windows 11 26H2（build 26300.9974）", downloads)
+        self.assertIn("network sharing off", (self.output / "en/download/index.html").read_text())
         for image in (
             "lanlet-android-0.4.5-pig-wash.png",
             "lanlet-windows-0.4.5-pig-wash.png",
@@ -210,14 +222,18 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(link.is_symlink())
 
     def test_github_resolution_and_local_rehearsal(self):
-        for flags, expected in (
+        for flags, expected, availability, release_page in (
             (
                 ["--release-repo", "test-owner/test-repo", "--release-tag", "v1.0"],
                 "https://github.com/test-owner/test-repo/releases/download/v1.0/",
+                "configured-github-release",
+                "https://github.com/test-owner/test-repo/releases/tag/v1.0",
             ),
             (
                 ["--preview-release-base", "http://127.0.0.1:19452"],
                 "http://127.0.0.1:19452/",
+                "local-release-rehearsal",
+                None,
             ),
         ):
             with tempfile.TemporaryDirectory(
@@ -231,24 +247,37 @@ class SiteTests(unittest.TestCase):
                 data = json.loads((Path(directory) / "catalog.json").read_text())
                 for item in data["downloads"] + data["packages"]:
                     self.assertTrue(item["releaseUrl"].startswith(expected))
+                    self.assertEqual(item["releasePage"], release_page)
+                    self.assertEqual(item["availability"], availability)
+                    expected_status = {
+                        "configured-github-release": "configured GitHub release",
+                        "local-release-rehearsal": "local release rehearsal",
+                    }[availability]
+                    self.assertTrue(item["status"].endswith(expected_status))
                 self.assertFalse((Path(directory) / "downloads").exists())
 
     def test_phased_release_map_and_separate_product_source(self):
         catalog = json.loads((ROOT / "public/catalog.json").read_text())
-        published = [catalog["downloads"][0], catalog["packages"][-1]]
-        tag = "v0.4.7"
-        release_page = f"https://github.com/lanlet/product/releases/tag/{tag}"
+        published = catalog["downloads"][:6]
+        tags = ("android-v0.4.5", "desktop-v0.4.7")
+        release_pages = [
+            f"https://github.com/lanlet/product/releases/tag/{tag}" for tag in tags
+        ]
+        item_pages = {
+            item["assetName"]: release_pages[0 if index < 2 else 1]
+            for index, item in enumerate(published)
+        }
         mapping = {
             "assets": {
                 item["assetName"]: (
                     "https://github.com/lanlet/product/releases/download/"
-                    + tag
+                    + tags[0 if index < 2 else 1]
                     + "/"
                     + quote(item["assetName"], safe="")
                 )
-                for item in published
+                for index, item in enumerate(published)
             },
-            "releases": [release_page],
+            "releases": release_pages,
         }
         with tempfile.TemporaryDirectory(
             dir=ROOT / "build", prefix="site-map-"
@@ -282,10 +311,33 @@ class SiteTests(unittest.TestCase):
                     by_name[item["assetName"]]["releaseUrl"],
                     mapping["assets"][item["assetName"]],
                 )
-                self.assertEqual(by_name[item["assetName"]]["releasePage"], release_page)
+                self.assertEqual(
+                    by_name[item["assetName"]]["releasePage"],
+                    item_pages[item["assetName"]],
+                )
+                self.assertEqual(
+                    by_name[item["assetName"]]["availability"],
+                    "configured-github-release",
+                )
+                self.assertTrue(
+                    by_name[item["assetName"]]["status"].endswith(
+                        "configured GitHub release"
+                    )
+                )
             unpublished = set(by_name) - set(mapping["assets"])
             self.assertTrue(unpublished)
-            self.assertTrue(all(by_name[name]["releaseUrl"] is None for name in unpublished))
+            self.assertTrue(
+                all(by_name[name]["releaseUrl"] is None for name in unpublished)
+            )
+            self.assertTrue(
+                all(by_name[name]["releasePage"] is None for name in unpublished)
+            )
+            self.assertTrue(
+                all(
+                    by_name[name]["status"].endswith("awaiting public release")
+                    for name in unpublished
+                )
+            )
             home = (output / "index.html").read_text()
             self.assertIn("https://github.com/lanlet/community-site", home)
             self.assertIn("https://github.com/lanlet/product", home)
@@ -296,9 +348,11 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="/en/works/pig-wash/"', home_en)
             self.assertIn('href="/en/download/"', home_en)
             self.assertNotIn("查看下载状态", home_en)
-            pig = (output / "works/pig-wash/index.html").read_text()
-            self.assertIn(mapping["assets"][published[-1]["assetName"]], pig)
-            self.assertIn(release_page, pig)
+            downloads = (output / "download/index.html").read_text()
+            for item in published:
+                self.assertIn(mapping["assets"][item["assetName"]], downloads)
+            for release_page in release_pages:
+                self.assertIn(release_page, downloads)
 
     def test_release_map_rejects_unverified_or_mismatched_links(self):
         asset = json.loads((ROOT / "public/catalog.json").read_text())["downloads"][0][
