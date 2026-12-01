@@ -1,54 +1,70 @@
-<div class="notice">
-  <strong>Agent 首先读取：</strong>
-  <a href="/kit/start.zh.md">/kit/start.zh.md</a>。站点索引为
-  <a href="/llms.txt">/llms.txt</a>，可用文件与校验值见
-  <a href="/catalog.json">/catalog.json</a>。
-</div>
-<h2>可以这样开始</h2>
-<div class="prompt">
-  <p>
-    阅读 /kit/start.zh.md，帮我制作一个离线旅行打包清单。使用自包含 HTML、CSS 和
-    JavaScript；保留用户勾选状态；生成稳定 ID 的功能包，运行验证，给我 .lanlet
-    文件与测试结果。不要依赖没有验证的外部服务。
-  </p>
-</div>
-<h2>交付的不是一张效果图</h2>
+<noscript><p><a href="/kit/example.md">查看完整的两文件示例</a></p></noscript>
+<section class="prompt" hidden data-score-example data-saved="已保存在这台设备。" data-memory="浏览器存储不可用；本页关闭前仍可计分。">
+  <label for="score-name"><strong>小工具名称</strong></label>
+  <p><input id="score-name" data-score-name maxlength="60" value="厨房计分器" autocomplete="off"></p>
+  <h2 data-score-title>厨房计分器</h2>
+  <p><output data-score-output aria-live="polite">0</output></p>
+  <div class="actions">
+    <button class="button" type="button" data-score-add>加一分</button>
+    <button class="button light" type="button" data-score-reset>归零</button>
+  </div>
+  <p class="fine" data-score-status aria-live="polite">正在检查浏览器存储……</p>
+  <button class="button signal" type="button" data-score-download>保存我的可编辑 HTML</button>
+  <p class="fine">名称只留在当前浏览器，不会上传。在桌面浏览器打开保存的文件即可使用或编辑，也可以把 HTML 文件发给别人；全新副本从零开始。</p>
+  <p class="fine">需要变成 Lanlet 作品时，把保存的文件改名为 <code>index.html</code>，在 <code>manifest.json</code> 中填写自己的稳定 ID 与名称，再按<a href="/kit/example.md">两文件源码</a>和<a href="/kit/start.zh.md">中文快速指南</a>打包。保留个性化后的 HTML，不要换回原始示例。</p>
+  <!--SCORE_SOURCE-->
+</section>
+
+<h2>复用真实的两文件示例</h2>
 <ol>
-  <li>
-    <strong>明确场景：</strong>谁在什么设备上使用，是否离线，是否需要多人。
-  </li>
-  <li>
-    <strong>制作网页：</strong
-    >入口与所有必要资源放在包内。处理小屏、触摸和空状态。
-  </li>
-  <li>
-    <strong>加入清单：</strong>从创作套件读取当前规范，指定稳定
-    ID、名称、版本和入口。
-  </li>
-  <li>
-    <strong>验证包：</strong
-    >按照套件提供的命令校验、安装并运行。检查导入后可用，不能只检查 ZIP 能打开。
-  </li>
-  <li>
-    <strong>交付文件：</strong
-    >附版本、校验值、许可、使用步骤、实际测试环境和未验证条件。
-  </li>
+  <li>打开<a href="/kit/example.md">完整计分按钮源码</a>，把两个代码块分别保存为 <code>app/manifest.json</code> 与 <code>app/index.html</code>。</li>
+  <li>进入 <code>app/</code>，制作 ZIP 兼容的 Lanlet 文件并检查压缩包：</li>
 </ol>
-<h2>从最小的东西开始</h2>
-<p>
-  优先尝试清单、计时器、离线卡片或单机小游戏。多人状态、远程
-  API、设备权限是独立的复杂度；先验证产品提供的接口，再承诺相应能力。
-</p>
-<h2>直接组装可运行交付物</h2>
-<p>
-  如果下载页已经发布对应平台的官方运行时，可以把已验证功能包与它组成交付路径，无需编译产品。已预装作品的客户端必须使用官方 Release 中的明确文件；不要自行把功能包塞进不明二进制。交付时记录运行时和功能包各自的版本、SHA-256、平台与实测环境。
-</p>
-<h2>签名与派生版本</h2>
-<p>
-  Android 更新需要兼容的签名身份；测试签名不是正式发行身份。不要为了换签名而让用户卸载并丢失本地内容。
-  <a href="https://github.com/lanlet/lanlet">公开产品源码仓库</a>记录了 Android、Windows
-  和 Linux 的实测构建。Phase 2 整体客户端派生路径是：克隆该仓库、运行测试、
-  替换应用身份、品牌和签名配置，然后只以自己可授权的身份发布。不得把派生版本表述为 Lanlet 官方发行版。
-</p>
-<h2>开发兼容客户端或节点</h2>
-<p>从<a href="/kit/spec/pack.md">包格式</a>和<a href="/kit/example.md">两文件示例</a>开始：在空库导入示例，打开并保存一次状态，升级同 ID 版本后确认状态仍在。导出并比较原始包字节，再用全新配置模拟另一位接收者。需要提供或访问作品时阅读<a href="/kit/spec/host.md">Host 接口</a>；需要发现附近节点时再读<a href="/kit/spec/discovery.md">发现协议</a>。记录实测版本及环境，方便不同实现复验。</p>
+<pre><code>python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html
+python3 -m zipfile -t ../example.score-button-1.0.0.lanlet</code></pre>
+<p>这一步不需要 Lanlet CLI 就能产生功能包字节，但不能证明目标客户端可以导入或运行。继续按<a href="/kit/start.zh.md">中文快速指南</a>验证导入、存档、同 ID 更新、导出与全新接收者。</p>
+
+<h2>有创作 CLI 时完成端到端验证</h2>
+<p>下载所在平台准确的 CLI 文件，按<a href="/catalog.json">资源清单</a>核对 SHA-256，再运行完整检查。只有准确制品配置了官方 Release，本站才会显示文件链接。</p>
+
+<details><summary>Linux x64：<code>lanlet-linux-x64</code></summary>
+<!--LINUX_ACTION-->
+<pre><code>chmod +x ./lanlet-linux-x64
+./lanlet-linux-x64 pack app example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 check example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 --data test-library install example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 --data test-library serve --port 0</code></pre>
+</details>
+
+<details><summary>Windows x64：<code>lanlet-windows-x64.exe</code></summary>
+<!--WINDOWS_ACTION-->
+<pre><code>.\lanlet-windows-x64.exe pack app example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe check example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe --data test-library install example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe --data test-library serve --port 0</code></pre>
+</details>
+
+<details>
+  <summary>可选：给 AI 一项具体任务</summary>
+  <div class="prompt">
+    <p>打开 https://lanlet.org/kit/start.zh.md 与 https://lanlet.org/kit/example.md。以两文件计分按钮为起点，制作一个两人共用一台手机、先得 11 分的乒乓球记分器。为双方各加一个按钮，支持撤销上一分，刷新后保留当前比分。把运行时资源全部放入功能包，使用新的稳定作品 ID。完成打包，用可用的 Lanlet CLI 校验，实测刷新及从 1.0.0 更新到 1.0.1，最后报告文件 SHA-256、实际测试环境与未能验证的条件。不要声称提供多人联机或远程 API。</p>
+  </div>
+</details>
+
+<h2>有价值的交付应当包含</h2>
+<ul>
+  <li>可导入文件、稳定 ID、版本与 SHA-256。</li>
+  <li>代码和素材的权利与署名，以及所有网络要求。</li>
+  <li>主要操作、断网刷新、存档、同 ID 更新与全新接收者配置的真实结果。</li>
+  <li>明确写出未验证条件，不用猜测补全。</li>
+</ul>
+
+<details>
+  <summary>进阶：兼容客户端、Host 与发现</summary>
+  <p>制作兼容导入器时阅读<a href="/kit/spec/pack.md">包格式</a>与<a href="/kit/manifest.schema.json">清单字段</a>。只有作品需要共享文件、WebSocket 或主持行为时才阅读 <a href="/kit/spec/host.md">Host 接口</a>；只有需要发现附近节点时才阅读<a href="/kit/spec/discovery.md">发现协议</a>。<a href="https://github.com/lanlet/lanlet">公开产品源码仓库</a>是产品构建与测试的准确入口。整体客户端派生版本必须替换应用身份、品牌与签名配置，不得表述为官方发行版。</p>
+</details>
+
+<h2>提问与可复现问题</h2>
+<p>遇到真实故障时，附上 CLI 或客户端版本、作品 ID 与版本、操作系统、准确命令、输出以及最小安全复现。不要附带第三方二进制或私密数据。</p>
+<!--SUPPORT_ACTION-->
+<script src="/kit/score-example.js" defer></script>

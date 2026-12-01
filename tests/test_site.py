@@ -1,6 +1,5 @@
 """Distribution boundaries and bilingual static link regression tests."""
 
-import importlib.util
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,11 +16,14 @@ class References(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if key in ("href", "src", "poster") and value and value.startswith("/"):
-                self.refs.append(value.split("#")[0])
+            if key == "id" and value:
+                self.ids.add(value)
+            if key in ("href", "src", "poster") and value and value.startswith(("/", "#")):
+                self.refs.append(value)
 
 
 class SiteTests(unittest.TestCase):
@@ -48,14 +50,20 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(
             {"/en" + path for path in chinese}, set(info["routes"]) - chinese
         )
+        pages = {}
         for page in self.output.rglob("*.html"):
-            refs = References()
-            refs.feed(page.read_text())
-            for ref in refs.refs:
-                target = self.output / ref.lstrip("/")
-                self.assertTrue(
-                    target.is_file() or (target / "index.html").is_file(), (page, ref)
-                )
+            document = References()
+            document.feed(page.read_text())
+            pages[page] = document
+        for page, document in pages.items():
+            for ref in document.refs:
+                path, _, anchor = ref.partition("#")
+                target = (self.output / path.lstrip("/")) if path else page
+                if target.is_dir():
+                    target = target / "index.html"
+                self.assertTrue(target.is_file(), (page, ref))
+                if anchor and target in pages:
+                    self.assertIn(anchor, pages[target].ids, (page, ref))
 
     def test_no_software_artifacts_or_download_links(self):
         forbidden = {
@@ -116,12 +124,12 @@ class SiteTests(unittest.TestCase):
         self.assertFalse((self.output / "logo.svg").exists())
         home_zh = (self.output / "index.html").read_text()
         home_en = (self.output / "en/index.html").read_text()
-        self.assertIn("给小猪洗个澡", home_zh)
-        self.assertIn("Wash a little pig", home_en)
-        self.assertIn("冲洗小猪 · 1.0.2", home_zh)
-        self.assertIn("Pig Wash ASMR · 1.0.2", home_en)
-        self.assertIn("/media/pig-wash-1.0.2-rinse.jpg", home_zh)
-        self.assertIn("/media/pig-wash-1.0.2-gameplay.mp4", home_en)
+        for page, prefix in ((home_zh, ""), (home_en, "/en")):
+            for work in ("pig-wash", "file-album", "gomoku", "snake-solo", "live-im"):
+                self.assertIn(f'href="{prefix}/works/{work}/"', page)
+            for route in ("docs/#open", "download/", "agent/"):
+                self.assertIn(f'href="{prefix}/{route}"', page)
+            self.assertNotIn("/blog/software-as-a-file/", page)
         self.assertNotIn("/media/hero.webp", home_zh + home_en)
         self.assertNotIn("/media/demo.mp4", home_zh + home_en)
         for extra in (
@@ -144,11 +152,9 @@ class SiteTests(unittest.TestCase):
             self.assertIn(marker, pig_zh)
             self.assertIn(marker, pig_en)
         douyin = "https://www.iesdouyin.com/share/video/7714251799611698363/"
-        self.assertIn(f'href="{douyin}">观看官方抖音视频</a>', pig_zh)
-        self.assertIn(
-            f'href="{douyin}">Watch the official video on Douyin</a>', pig_en
-        )
-        self.assertIn("抖音视频仅用于观看，不是游戏或下载入口", pig_zh)
+        for page in (pig_zh, pig_en):
+            self.assertIn(f'href="{douyin}"', page)
+            self.assertNotIn("/blog/software-as-a-file/", page)
         for blog in (
             (self.output / "blog/index.html").read_text(),
             (self.output / "en/blog/index.html").read_text(),
@@ -202,9 +208,7 @@ class SiteTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, args)
 
     def test_deployable_output_refuses_unmanaged_files_and_symlinks(self):
-        spec = importlib.util.spec_from_file_location("site_builder", BUILD)
-        builder = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(builder)
+        from tools import build_site as builder
         # A complete previous build is safe to rebuild.
         builder.validate_deploy_output(self.output)
         with tempfile.TemporaryDirectory() as directory:

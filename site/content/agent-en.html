@@ -1,64 +1,70 @@
-<div class="notice">
-  <strong>Agents start here:</strong> <a href="/kit/start.md">/kit/start.md</a>.
-  Use <a href="/llms.txt">/llms.txt</a> for the site index and
-  <a href="/catalog.json">/catalog.json</a> for files and checksums.
-</div>
-<h2>A useful first request</h2>
-<div class="prompt">
-  <p>
-    Read /kit/start.md and build an offline travel packing checklist. Use
-    self-contained HTML, CSS and JavaScript. Remember checked items, package it
-    with a stable ID, run the validator, and give me a .lanlet file with test
-    results. Do not depend on unverified external services.
-  </p>
-</div>
-<h2>Deliver more than a mockup</h2>
+<noscript><p><a href="/kit/example.md">Open the two-file example</a></p></noscript>
+<section class="prompt" hidden data-score-example data-saved="Saved on this device." data-memory="Storage is unavailable; the score will work until this page closes.">
+  <label for="score-name"><strong>Your tool name</strong></label>
+  <p><input id="score-name" data-score-name maxlength="60" value="Kitchen score" autocomplete="off"></p>
+  <h2 data-score-title>Kitchen score</h2>
+  <p><output data-score-output aria-live="polite">0</output></p>
+  <div class="actions">
+    <button class="button" type="button" data-score-add>Add a point</button>
+    <button class="button light" type="button" data-score-reset>Reset</button>
+  </div>
+  <p class="fine" data-score-status aria-live="polite">Checking browser storage…</p>
+  <button class="button signal" type="button" data-score-download>Save my editable HTML</button>
+  <p class="fine">Your name stays in this browser; nothing is uploaded. Open the saved file in a desktop browser to use or edit it, or send the HTML file to someone. A fresh copy starts at zero.</p>
+  <p class="fine">To make a Lanlet app, rename your saved file to <code>index.html</code>, give it your own stable ID and name in <code>manifest.json</code>, then follow the <a href="/kit/example.md">two-file source</a> and <a href="/kit/start.md">quick start</a>. Keep your personalized HTML; do not replace it with the original example.</p>
+  <!--SCORE_SOURCE-->
+</section>
+
+<h2>Reuse the real two-file example</h2>
 <ol>
-  <li>
-    <strong>Define the situation:</strong> who uses it, on which device, offline
-    or online, alone or together.
-  </li>
-  <li>
-    <strong>Build the web app:</strong> include the entry point and all
-    essential assets. Handle small screens, touch and empty states.
-  </li>
-  <li>
-    <strong>Add the manifest:</strong> read the kit’s current specification for
-    the stable ID, name, version and entry.
-  </li>
-  <li>
-    <strong>Validate the pack:</strong> check, install and run using the kit’s
-    instructions. An archive opening successfully is not an app test.
-  </li>
-  <li>
-    <strong>Deliver the file:</strong> include the version, checksum, license,
-    instructions, actual test environment and unverified conditions.
-  </li>
+  <li>Open <a href="/kit/example.md">the complete score-button source</a> and save its two code blocks as <code>app/manifest.json</code> and <code>app/index.html</code>.</li>
+  <li>From inside <code>app/</code>, make a standard ZIP-compatible Lanlet file and test the archive:</li>
 </ol>
-<h2>Make something small first</h2>
-<p>
-  Try a checklist, timer, offline card collection or single-player game. Shared
-  state, remote APIs and device permissions add separate complexity. Verify
-  available product interfaces before promising them.
-</p>
-<h2>Assemble a ready runtime and pack</h2>
-<p>
-  When Downloads publishes an official runtime for the target platform, you can
-  pair it with a validated pack without compiling the product. A client with a
-  bundled work must be an explicitly listed official Release asset; do not
-  inject a pack into an opaque binary yourself. Record the runtime and pack
-  versions, SHA-256 values, platform and actual test environment separately.
-</p>
-<h2>Signing and forks</h2>
-<p>
-  Android updates require a compatible signing identity. Test signing is not a
-  production identity; do not ask users to uninstall and risk local content just
-  to switch certificates. The <a href="https://github.com/lanlet/lanlet">public
-  product source repository</a> documents the tested Android, Windows and Linux
-  builds. For a Phase 2 whole-client fork, clone that repository, run its tests,
-  replace the application identity, branding and signing configuration, and
-  publish only under identities and rights you control. Do not present a fork as
-  an official Lanlet release.
-</p>
-<h2>Building a compatible client or node</h2>
-<p>Start with the <a href="/kit/spec/pack.md">pack format</a> and <a href="/kit/example.md">two-file example</a>. Import into an empty library, save state, and install a higher version with the same ID. Check the saved state, compare the exported bytes with the original archive, and test with a fresh recipient profile. Read the <a href="/kit/spec/host.md">Host API</a> for serving or visiting apps and the <a href="/kit/spec/discovery.md">discovery spec</a> for finding nearby nodes. Record the versions and environment you actually tested.</p>
+<pre><code>python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html
+python3 -m zipfile -t ../example.score-button-1.0.0.lanlet</code></pre>
+<p>This creates the package bytes without requiring the Lanlet CLI. It does not prove that a target client can import or run them. Follow the <a href="/kit/start.md">quick start</a> to validate import, saved state, updating the same ID, export and a fresh recipient.</p>
+
+<h2>Use the creator CLI when it is available</h2>
+<p>Download the exact CLI file for your platform, compare its SHA-256 with <a href="/catalog.json">the catalog</a>, then run the end-to-end checks. The site shows no file link until that exact asset has a configured official Release.</p>
+
+<details><summary>Linux x64: <code>lanlet-linux-x64</code></summary>
+<!--LINUX_ACTION-->
+<pre><code>chmod +x ./lanlet-linux-x64
+./lanlet-linux-x64 pack app example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 check example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 --data test-library install example.score-button-1.0.0.lanlet
+./lanlet-linux-x64 --data test-library serve --port 0</code></pre>
+</details>
+
+<details><summary>Windows x64: <code>lanlet-windows-x64.exe</code></summary>
+<!--WINDOWS_ACTION-->
+<pre><code>.\lanlet-windows-x64.exe pack app example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe check example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe --data test-library install example.score-button-1.0.0.lanlet
+.\lanlet-windows-x64.exe --data test-library serve --port 0</code></pre>
+</details>
+
+<details>
+  <summary>Optional: give an AI a concrete request</summary>
+  <div class="prompt">
+    <p>Open https://lanlet.org/kit/start.md and https://lanlet.org/kit/example.md. Starting from the two-file score button, make a first-to-11 table-tennis scorer for two people sharing one phone. Add buttons for each player, undo the last point, and remember the current score after reload. Keep every runtime asset in the package and use a new stable app ID. Package it, validate it with the available Lanlet CLI, test reload and an update from 1.0.0 to 1.0.1, then report the file’s SHA-256, actual test environment and anything you could not verify. Do not claim multiplayer or remote APIs.</p>
+  </div>
+</details>
+
+<h2>What a useful delivery contains</h2>
+<ul>
+  <li>The importable file, stable ID, version and SHA-256.</li>
+  <li>Rights and credits for code and assets, plus any network requirements.</li>
+  <li>Actual results for the main action, offline reload, saved state, same-ID update and a fresh recipient profile.</li>
+  <li>Clear unverified conditions instead of guesses.</li>
+</ul>
+
+<details>
+  <summary>Advanced: compatible clients, Host and discovery</summary>
+  <p>Use the <a href="/kit/spec/pack.md">pack format</a> and <a href="/kit/manifest.schema.json">manifest schema</a> for compatible importers. Read the <a href="/kit/spec/host.md">Host API</a> only when an app needs shared files, WebSockets or hosting behavior, and the <a href="/kit/spec/discovery.md">discovery spec</a> only when it must find nearby nodes. The <a href="https://github.com/lanlet/lanlet">public product source repository</a> is the authority for product builds and tests. Whole-client forks must replace the application identity, branding and signing configuration; do not present them as official releases.</p>
+</details>
+
+<h2>Questions and reproducible problems</h2>
+<p>For a real failure, include the CLI or client version, package ID and version, operating system, exact command, output and smallest safe reproducer. Do not attach third-party binaries or private data.</p>
+<!--SUPPORT_ACTION-->
+<script src="/kit/score-example.js" defer></script>

@@ -1,8 +1,8 @@
 # A score button you can keep on one phone / 手机上的计分按钮
 
-Create an empty directory named `app`. Save the following two files inside it with UTF-8 encoding. The score remains in the current browser after a reload. Friends who receive the program file start with their own score. This example uses no external dependencies or Host APIs.
+Create an empty directory named `app`. Save the following two files inside it with UTF-8 encoding. The score remains in the current browser after a reload when storage is available. If storage is blocked, the button still works until the page closes and says that it could not save. Friends who receive the program file start with their own score. This example uses no external dependencies or Host APIs.
 
-新建 `app` 目录，分别保存下面两个 UTF-8 文件。按按钮记一分，刷新后分数会保留。把程序转交给朋友，各自的浏览器独立存分。这个示例只用标准 HTML 和 JavaScript。
+新建 `app` 目录，分别保存下面两个 UTF-8 文件。按按钮记一分；浏览器允许存储时，刷新后分数会保留。若存储被禁用，按钮在本页关闭前仍可使用，并会明确提示无法保存。把程序转交给朋友，各自的浏览器独立存分。这个示例只用标准 HTML 和 JavaScript。
 
 ## manifest.json
 
@@ -27,16 +27,46 @@ Create an empty directory named `app`. Save the following two files inside it wi
   <h1>计分按钮 · Score button</h1>
   <output id="score" aria-live="polite">0</output>
   <button type="button" id="point">加一分 · Add a point</button>
+  <button type="button" id="reset">归零 · Reset</button>
+  <p id="status" aria-live="polite"></p>
 </main>
 <script>
   const score = document.querySelector("#score")
-  let points = Number(localStorage.getItem("score") || 0)
-  score.textContent = points
+  const status = document.querySelector("#status")
+  let points = 0
+  let canSave = true
+  try {
+    const saved = Number(localStorage.getItem("score"))
+    points = Number.isFinite(saved) && saved >= 0 ? Math.floor(saved) : 0
+  } catch (error) {
+    canSave = false
+  }
+  const render = () => {
+    score.textContent = points
+    status.textContent = canSave
+      ? "已保存在这台设备 · Saved on this device"
+      : "无法保存；关闭前仍可计分 · Works until this page closes"
+  }
+  const save = () => {
+    if (canSave) {
+      try {
+        localStorage.setItem("score", String(points))
+      } catch (error) {
+        canSave = false
+      }
+    }
+  }
   document.querySelector("#point").addEventListener("click", () => {
     points += 1
-    localStorage.setItem("score", String(points))
-    score.textContent = points
+    save()
+    render()
   })
+  document.querySelector("#reset").addEventListener("click", () => {
+    points = 0
+    save()
+    render()
+  })
+  render()
 </script>
 </html>
 ```
