@@ -34,7 +34,7 @@ python3 tools/build-portable.py --platform linux --version 0.4.7 \
   --output build/portable/Lanlet-Score-Linux-x64.tar.gz
 ```
 
-`--runtime` 只表示复用本机运行时。Windows 仍需 Windows，或启用 Windows 互操作的 WSL，并使用系统 .NET Framework x64 C# 编译器组装外层 EXE；Linux 需要匹配的 Linux x64 运行时。桌面构建器保留 Lanlet 产品身份，只能用于所有者授权的 Lanlet 交付，不是第三方改名工具。本站不公开未核准的产品实现源码或运行时目录；普通创作使用公开 Creator CLI。
+`--runtime` 只表示复用本机运行时。Windows 仍需 Windows，或启用 Windows 互操作的 WSL，并使用系统 .NET Framework x64 C# 编译器组装外层 EXE；Linux 需要匹配的 Linux x64 运行时。桌面构建器保留 Lanlet 产品身份，只能用于所有者授权的 Lanlet 交付，不是第三方改名工具。[公开产品仓库](https://github.com/lanlet/lanlet)提供已审阅实现源码和 Android、Windows、Linux 构建/测试说明；运行时目录仍是构建输入，不是官网下载件。普通创作使用公开 Creator CLI。
 
 ## 安全、签名与验收
 
@@ -43,8 +43,8 @@ python3 tools/build-portable.py --platform linux --version 0.4.7 \
 - Android、Windows、Linux 分别复验接收、散列、安装／解压、首次启动、返回应用库、重复启动、导出、同 ID 更新、存档保留和删除。模拟器、WSL 和软件渲染只按对应环境陈述。
 - SHA-256 只证明字节相同，不证明发布者。记录运行时版本、应用 ID、功能包身份、签名状态、构建环境、许可和素材来源。
 
-## 二次开发
+## Phase 2 派生与兼容实现
 
-独立实现可以只依据 [Function Package 1.0](spec/pack.md)、[Host Service 1.0](spec/host.md) 和 [Host Discovery 1.0](spec/discovery.md) 实现兼容客户端。最低验收包括原字节导入／导出、每个 ID 的稳定 Origin、同 ID 高版本更新保留存档、全新接收者、恶意路径／归档拒绝及真实能力声明。WebSocket、共享文件、访问控制、发现和完整发行组合是可分开的能力。开放文件与网络规范不授权复制商标、官方包名、签名身份或未公开实现源码。
+Phase 2 整体客户端派生先运行 `git clone https://github.com/lanlet/lanlet.git`，再运行仓库测试和 README 中的目标平台构建，然后替换应用/包 ID、桌面集成标识、品牌和签名配置。也可只依据 [Function Package 1.0](spec/pack.md)、[Host Service 1.0](spec/host.md) 和 [Host Discovery 1.0](spec/discovery.md) 独立实现兼容客户端。两条路径的最低验收都包括原字节导入／导出、每个 ID 的稳定 Origin、同 ID 高版本更新保留存档、全新接收者、恶意路径／归档拒绝及真实能力声明。MIT 源码授权不授予商标、官方包名、签名身份、独立游戏或宣传媒体。
 
 [English](distribution.md)

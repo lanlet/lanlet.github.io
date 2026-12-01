@@ -25,15 +25,20 @@ MIT 许可不会重新授权 Lanlet 名称、Logo、字标及其他品牌资产�
 《冲洗小猪》等独立游戏、字体、第三方 SDK/模型/库/依赖，也不覆盖其他已附带
 单独声明的材料。这些内容继续适用各自条款。
 
-The owner has selected MIT for the original product Host, Client, CLI and
-packaging tools, but product source is not released or authorized for release
-by this Community repository. Its exact public file list must first be
-finalized and separately authorized by the product maintainers and owner. A product release
-must carry the MIT text and all applicable third-party notices for that exact
-snapshot. Precompiled releases and snapshots keep the notices shipped with
-their particular versions.
+The separately reviewed product source is published at
+[github.com/lanlet/lanlet](https://github.com/lanlet/lanlet) under the MIT
+License. Its public snapshot contains the original Host, Client, CLI and
+packaging tools, build instructions for Android, Windows and Linux, neutral
+generated graphics, and the original counter example. Its notices identify
+third-party components and adapted code that keep their own attribution and
+terms. Precompiled releases and later snapshots keep the notices shipped with
+their particular versions. Publication of source does not grant the Lanlet
+brand, official application identity, signing keys, independent games or
+promotional media.
 
-所有者已为产品原创 Host、Client、CLI 和打包工具选择 MIT，但 Community
-仓库不发布产品源码，也不授权从此发布。产品团队须先
-确定精确的公开文件清单并单独授权；对外版本须同时附带 MIT 正文及该快照的
-全部适用第三方声明。
+经单独审阅的产品源码已在
+[github.com/lanlet/lanlet](https://github.com/lanlet/lanlet) 以 MIT License
+公开。该公开快照包含原创 Host、Client、CLI 和打包工具，Android、
+Windows、Linux 构建说明，中性生成图形及原创计数器示例。随附声明列出
+仍保留自身署名和条款的第三方组件与改编代码。源码公开不授权 Lanlet
+品牌、官方应用身份、签名密钥、独立游戏或宣传媒体。

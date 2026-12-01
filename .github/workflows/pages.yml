@@ -32,7 +32,8 @@ jobs:
           if [[ -n "$PRODUCT_REPO" ]]; then
             # Verify the owner-approved source is anonymously readable.
             if [[ ! "$PRODUCT_REPO" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*/[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]]; then exit 1; fi
-            curl -fsS "https://api.github.com/repos/$PRODUCT_REPO" | jq -e '.private == false and .size > 0' >/dev/null
+            gh api "repos/$PRODUCT_REPO" | jq -e '.private == false' >/dev/null
+            GIT_TERMINAL_PROMPT=0 git -c credential.helper= ls-remote --exit-code "https://github.com/$PRODUCT_REPO.git" HEAD >/dev/null
             args+=(--product-repo "$PRODUCT_REPO")
           fi
           if [[ -n "$RELEASE_BATCHES" ]]; then

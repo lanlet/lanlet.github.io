@@ -53,9 +53,12 @@
 <p>
   Android updates require a compatible signing identity. Test signing is not a
   production identity; do not ask users to uninstall and risk local content just
-  to switch certificates. Until the product source repository is public, this
-  site does not claim the product can be forked. If it becomes public, follow the
-  license, build instructions and signing boundaries of the exact tag.
+  to switch certificates. The <a href="https://github.com/lanlet/lanlet">public
+  product source repository</a> documents the tested Android, Windows and Linux
+  builds. For a Phase 2 whole-client fork, clone that repository, run its tests,
+  replace the application identity, branding and signing configuration, and
+  publish only under identities and rights you control. Do not present a fork as
+  an official Lanlet release.
 </p>
 <h2>Building a compatible client or node</h2>
 <p>Start with the <a href="/kit/spec/pack.md">pack format</a> and <a href="/kit/example.md">two-file example</a>. Import into an empty library, save state, and install a higher version with the same ID. Check the saved state, compare the exported bytes with the original archive, and test with a fresh recipient profile. Read the <a href="/kit/spec/host.md">Host API</a> for serving or visiting apps and the <a href="/kit/spec/discovery.md">discovery spec</a> for finding nearby nodes. Record the versions and environment you actually tested.</p>

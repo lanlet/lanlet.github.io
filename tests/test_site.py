@@ -178,8 +178,8 @@ class SiteTests(unittest.TestCase):
             (self.output / "en/download/index.html").read_text(),
         )
         contribute = (self.output / "docs/contribute/index.html").read_text()
-        self.assertIn("产品源码入口尚未公布", contribute)
-        self.assertNotIn("Product source repository", contribute)
+        self.assertIn("本次构建未配置产品源码入口", contribute)
+        self.assertIn("https://github.com/lanlet/lanlet", contribute)
         privacy_zh = (self.output / "docs/privacy/index.html").read_text()
         privacy_en = (self.output / "en/docs/privacy/index.html").read_text()
         for privacy in (privacy_zh, privacy_en):
@@ -296,7 +296,7 @@ class SiteTests(unittest.TestCase):
                     "--github-repo",
                     "lanlet/community-site",
                     "--product-repo",
-                    "lanlet/product",
+                    "lanlet/lanlet",
                 ],
                 check=True,
                 capture_output=True,
@@ -340,7 +340,7 @@ class SiteTests(unittest.TestCase):
             )
             home = (output / "index.html").read_text()
             self.assertIn("https://github.com/lanlet/community-site", home)
-            self.assertIn("https://github.com/lanlet/product", home)
+            self.assertIn("https://github.com/lanlet/lanlet", home)
             self.assertIn("官网源码", home)
             self.assertIn("产品源码", home)
             self.assertNotIn("官方 Release 尚未公布", home)
@@ -348,11 +348,58 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="/en/works/pig-wash/"', home_en)
             self.assertIn('href="/en/download/"', home_en)
             self.assertNotIn("查看下载状态", home_en)
+            contribute = (output / "docs/contribute/index.html").read_text()
+            contribute_en = (output / "en/docs/contribute/index.html").read_text()
+            self.assertIn("https://github.com/lanlet/lanlet", contribute)
+            self.assertIn("https://github.com/lanlet/lanlet", contribute_en)
+            self.assertIn("产品源码仓库", contribute)
+            self.assertIn("Product source repository", contribute_en)
             downloads = (output / "download/index.html").read_text()
             for item in published:
                 self.assertIn(mapping["assets"][item["assetName"]], downloads)
             for release_page in release_pages:
                 self.assertIn(release_page, downloads)
+
+    def test_public_source_guides_point_to_real_repository(self):
+        source = "https://github.com/lanlet/lanlet"
+        clone = "git clone https://github.com/lanlet/lanlet.git"
+        for relative in (
+            "llms.txt",
+            "kit/SKILL.md",
+            "kit/start.md",
+            "kit/start.zh.md",
+            "kit/distribution.md",
+            "kit/distribution.zh.md",
+        ):
+            text = (self.output / relative).read_text()
+            self.assertIn(source, text, relative)
+        for relative in (
+            "llms.txt",
+            "kit/start.md",
+            "kit/start.zh.md",
+            "kit/distribution.md",
+            "kit/distribution.zh.md",
+        ):
+            self.assertIn(clone, (self.output / relative).read_text(), relative)
+        self.assertIn(
+            "4a4e1358a31a3a16094988f28541b7228e2d05ec",
+            (self.output / "llms.txt").read_text(),
+        )
+        stale = (
+            "product source is not released",
+            "Until the product source repository is public",
+            "产品源码仓库公开前",
+            "本站不公开未核准的产品实现源码",
+        )
+        for relative in (
+            "llms.txt",
+            "kit/SKILL.md",
+            "kit/distribution.md",
+            "kit/distribution.zh.md",
+        ):
+            text = (self.output / relative).read_text()
+            for phrase in stale:
+                self.assertNotIn(phrase, text, relative)
 
     def test_release_map_rejects_unverified_or_mismatched_links(self):
         asset = json.loads((ROOT / "public/catalog.json").read_text())["downloads"][0][

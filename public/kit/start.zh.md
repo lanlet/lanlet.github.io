@@ -6,6 +6,8 @@
 
 Agent 还应读取[可安装工作流源码](SKILL.md)。完整 Android、Windows 或 Linux 客户端的组合交付涉及独立的身份、签名和首次启动边界，见[中文整包组合说明](distribution.zh.md)；普通创作者通常只需交付 Function Package。
 
+如果要修改 Lanlet 本身，运行 `git clone https://github.com/lanlet/lanlet.git` 克隆[公开产品源码](https://github.com/lanlet/lanlet)。该仓库 README 是恢复依赖、运行 Core 和 UI 测试，以及从中性源码树构建 Android、Windows、Linux 的准确入口。其中计数器是源码构建输入，不是官方游戏。派生版本对外发布前须替换官方应用身份、品牌和签名配置。
+
 在[源文件清单](../catalog.json)按系统选 `linux-cli` 或 `windows-cli`，核对文件名和 SHA-256。从仓库开始时，请从[官方 GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases)取得已发布文件；[线上发行清单](https://lanlet.org/catalog.json)还提供逐项核验的 releaseUrl。如果手里暂时没有 CLI，也能用标准 ZIP 打包[两文件示例](example.md)。在 `app` 目录运行 `python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html`，再用 `python3 -m zipfile -t ../example.score-button-1.0.0.lanlet` 检查 ZIP 可读性。较大作品要按原相对路径加入全部素材。Host 导入和设备行为仍需用所选 Lanlet 版本另行实测。内部演练的单独本机发行入口会明确标注。Linux x64 用 `sha256sum lanlet-linux-x64`，Windows x64 用 `Get-FileHash .\lanlet-windows-x64.exe -Algorithm SHA256`，与清单完整的 SHA-256 比对。先看清清单中的发行状态。
 
 下面以 Linux 为例，在空目录将核对过的程序保存为 `lanlet`，运行 `chmod +x ./lanlet`。Windows PowerShell 使用本地磁盘目录，并将 `./lanlet` 换成 `.\lanlet-windows-x64.exe`。可以先复制[计分按钮示例](example.md)，它包含完整的 HTML 和清单。产品规范附有[快照许可文本](LICENSE.txt)。

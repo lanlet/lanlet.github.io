@@ -13,7 +13,10 @@
 - [Host Discovery 1.0](./kit/spec/discovery.md): Only needed to implement host discovery.
 - [Score button source example](./kit/example.md): Two complete files to type or copy, with persistent browser state.
 - [Live release inventory](https://lanlet.org/catalog.json): verified download URLs per asset. The [source inventory](./catalog.json) pins file names, versions and hashes; a checked-in copy has no live links. [Official GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases) carries the approved files and SHA256SUMS.txt.
+- [Product source](https://github.com/lanlet/lanlet): MIT-licensed Host, Client, CLI and packaging tools. Clone with `git clone https://github.com/lanlet/lanlet.git`; follow its README for the tested Android, Windows and Linux builds. The approved source snapshot has immutable root `4a4e1358a31a3a16094988f28541b7228e2d05ec`.
 - [Creator shelf](./en/agent/): Human-readable entry.
 
 ## Implement a compatible client or node
 Start with the Function Package spec and the two-file source example above. Import the example in an empty local library, exercise it in a browser, then export and compare the original archive bytes. Include a same-ID higher-version update and a fresh recipient profile in the test. Implement Host Service for hosting or visiting packs. Use Host Discovery when adding nearby-node discovery. State the versions, environment and counterpart actually tested. A proposed future website node has no published service endpoint here.
+
+For Phase 2 whole-client work, start from the public product repository instead of reconstructing the client from this website. Run the repository tests and platform build documented in its README, then replace application IDs, branding and signing configuration before publishing a fork. Source availability does not grant official Lanlet identity, signing material, independent games or promotional media.

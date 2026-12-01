@@ -731,8 +731,8 @@ class Site:
                     if self.product_source
                     else "<p>"
                     + t(
-                        "产品源码入口尚未公布。官网社区仓库不等于产品源码仓库。",
-                        "The product source entry is not yet public. The website community repository is not the product source repository.",
+                        "本次构建未配置产品源码入口；可直接访问 https://github.com/lanlet/lanlet。",
+                        "This build did not configure its product-source navigation entry; visit https://github.com/lanlet/lanlet directly.",
                         lang,
                     )
                     + "</p>"
