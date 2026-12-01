@@ -26,6 +26,6 @@ python3 -m http.server 19442 --bind 127.0.0.1 --directory dist
 
 打开 http://127.0.0.1:19442/ 或 http://127.0.0.1:19442/en/ 。推送到公开仓库的默认分支后，Pages 工作流构建静态站点。发行仓库和标签由维护者在有正式可用文件时配置。
 
-Product-code availability and licensing follow the corresponding product release. See the [component notices](public/notices/), [specification notices](public/kit/LICENSE.txt) and [wordmark licenses](brand/licenses/) for the materials they cover.
+Original website code, specifications and official developer examples are available under the [MIT License](LICENSE). Product-source availability still follows the corresponding, separately authorized product release. See the [licensing scope](LICENSING.md), [component notices](public/notices/) and [wordmark licenses](brand/licenses/) for exclusions and materials with their own terms.
 
-网站原创代码、规范、品牌和独立作品各自的许可范围见 [LICENSE.md](LICENSE.md)。
+网站原创代码、规范和官方开发示例采用 [MIT License](LICENSE)。产品源码仍须由产品团队单独确定并授权公开清单；品牌、独立游戏与第三方内容的边界见[许可范围](LICENSING.md)。

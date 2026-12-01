@@ -40,6 +40,6 @@ python3 -m unittest discover -s tests -v
 
 ## 许可 / Licensing
 
-提交前说明原创内容的权利人和授权范围，并保留第三方声明。原创代码的统一许可由权利人确认。现有文件采用的许可、品牌与独立作品的范围见 [LICENSE.md](LICENSE.md)。
+本仓库的原创代码、规范、Agent Skill 和官方开发示例按 [MIT License](LICENSE) 授权。提交前说明原创内容的权利人和来源，并保留第三方声明。品牌、宣传媒体、独立游戏、字体、SDK 和依赖不因此变为 MIT；完整边界见 [LICENSING.md](LICENSING.md)。产品源码须由产品团队另行确定并授权公开文件清单。
 
 参与协作请遵守[社区规则](community/PARTICIPATION.md)。
