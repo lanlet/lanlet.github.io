@@ -1,0 +1,15 @@
+Lanlet formal-launch artifact identity
+
+Snapshot: 2026-12-01-formal-launch-handoff-r2
+Publication status and download locations are defined by the matching GitHub Release notes and verified catalog, not by this reusable notice.
+Android handoff: 0.4.5+15, dev.lanlet.app, test certificate SHA-256 7d728f8633ae20c5dbc0c6c7f758217f718b444e5d85d6edd49fa2a846becb74.
+Windows and Linux portable handoff: 0.4.7. Windows files are not Authenticode signed; keep Windows security protections enabled and follow the device administrator's policy.
+Official packs are exact bytes from the verified handoff. Pig Wash uses ID pig-wash-asmr, version 1.0.2 and SHA-256 1a4fbd1fd5a56ff966e9eafd26957ad2a99e461eee14a6b983313b79298e42df.
+The Android 0.4.5 and desktop 0.4.7 batches were verified in different product acceptance runs. Do not describe them as one same-version client release.
+The creator CLI, Agent Skill and source examples form a separate developer-tools approval batch.
+Original-code licensing, production signing identities, release tags and publication require owner approval.
+Bundled third-party dependencies and assets retain their own terms and notices. The Pig Wash 1.0.2 handoff excludes the unresolved legacy sip recordings and includes the reviewed replacement notices.
+The website contains no client or package binaries. Approved software is distributed only through official GitHub Releases or client preinstallation.
+No third-party submission, listing, promotion or package-hosting service is offered.
+The local staging workflow does not publish, upload or spend funds.
+See LICENSE.txt, THIRD-PARTY-NOTICES.txt and pig-notices--* files.

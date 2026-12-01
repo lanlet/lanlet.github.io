@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "snapshot": "2026-12-01-formal-launch-handoff-r2",
+  "releaseStatus": "awaiting-public-release",
+  "downloads": [
+    {
+      "id": "android",
+      "name": {
+        "zh": "Lanlet Android",
+        "en": "Lanlet Android"
+      },
+      "bytes": 92011809,
+      "sha256": "9af05cdb27ba139ccaabeb0ecff67a7a7499aa9554439a7e58667b2c4b96e23f",
+      "version": "0.4.5+15",
+      "platform": "Android",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "Lanlet-Android-0.4.5.apk",
+      "approvalGroup": "android-0.4.5",
+      "firstLaunch": "library-on-fresh-install",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "android-pig",
+      "name": {
+        "zh": "Lanlet + Pig Wash",
+        "en": "Lanlet + Pig Wash"
+      },
+      "bytes": 92011809,
+      "sha256": "5ba61039bf0a0a36afe2c389822bbb55b1da22a797777a066351d70cd0318baf",
+      "version": "0.4.5+15",
+      "platform": "Android",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "Lanlet-Pig-Wash-0.4.5.apk",
+      "approvalGroup": "android-0.4.5",
+      "firstLaunch": "pig-wash-asmr-on-fresh-install-only",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "windows",
+      "name": {
+        "zh": "Lanlet Windows",
+        "en": "Lanlet Windows"
+      },
+      "bytes": 19307008,
+      "sha256": "f0ae5229dc9c234526440194a196f303e1d0332829c74ce14ce0e5d75da61f18",
+      "version": "0.4.7",
+      "platform": "Windows x64",
+      "status": "verified handoff · unsigned · awaiting public release",
+      "assetName": "Lanlet-Windows-x64-0.4.7.exe",
+      "approvalGroup": "desktop-0.4.7",
+      "firstLaunch": "library-on-every-explicit-launch",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "windows-pig",
+      "name": {
+        "zh": "Lanlet + 冲洗小猪 Windows",
+        "en": "Lanlet + Pig Wash Windows"
+      },
+      "bytes": 19307008,
+      "sha256": "7d4a77692c9291f15ad7a67c29aba5dd55acfb689801152eefbf4929712be794",
+      "version": "0.4.7",
+      "platform": "Windows x64",
+      "status": "verified handoff · unsigned · awaiting public release",
+      "assetName": "Lanlet-PigWash-Windows-x64-0.4.7.exe",
+      "approvalGroup": "desktop-0.4.7",
+      "firstLaunch": "pig-wash-asmr-on-every-explicit-launch",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "linux",
+      "name": {
+        "zh": "Lanlet Linux",
+        "en": "Lanlet Linux"
+      },
+      "bytes": 19208521,
+      "sha256": "1cd500e127f59c3bf56045b6e27b24da1f2a551b191c66ee9ebc4e391a652b47",
+      "version": "0.4.7",
+      "platform": "Linux x64",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "Lanlet-Linux-x64-0.4.7.tar.gz",
+      "approvalGroup": "desktop-0.4.7",
+      "firstLaunch": "library-on-fresh-profile",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "linux-pig",
+      "name": {
+        "zh": "Lanlet + 冲洗小猪 Linux",
+        "en": "Lanlet + Pig Wash Linux"
+      },
+      "bytes": 19208523,
+      "sha256": "7637a9527574f18f8b28db6478b67bb7303a114fa6bb2fdcbf1b2e4f74b67189",
+      "version": "0.4.7",
+      "platform": "Linux x64",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "Lanlet-PigWash-Linux-x64-0.4.7.tar.gz",
+      "approvalGroup": "desktop-0.4.7",
+      "firstLaunch": "pig-wash-asmr-on-fresh-profile-only",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "linux-cli",
+      "name": {"zh": "Linux 创作工具", "en": "Linux creator CLI"},
+      "bytes": 11138752,
+      "sha256": "6780006bbfbffb8d4406c76c39cdb3c09aac897b7f0ed1a78aae5f15dba4feb8",
+      "version": "0.4.7",
+      "platform": "Linux x64",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "lanlet-linux-x64",
+      "approvalGroup": "developer-tools-2026-12-01",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "windows-cli",
+      "name": {"zh": "Windows 创作工具", "en": "Windows creator CLI"},
+      "bytes": 10668544,
+      "sha256": "32f3e0967397b1c908d854436a2d93b85fcb2455d68071f26924436a0c66df9e",
+      "version": "0.4.7",
+      "platform": "Windows x64",
+      "status": "verified handoff · unsigned · awaiting public release",
+      "assetName": "lanlet-windows-x64.exe",
+      "approvalGroup": "developer-tools-2026-12-01",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "agent-skill",
+      "name": {"zh": "Lanlet Agent Skill", "en": "Lanlet Agent Skill"},
+      "bytes": 13651,
+      "sha256": "7ec8572bdc148f4a0ff4dc6a168eaff829d6f3f76815b2f572adc7a78af72960",
+      "version": "2026-12-01 18:35 +08:00 handoff",
+      "platform": "Agent package",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "lanlet-skill.zip",
+      "approvalGroup": "developer-tools-2026-12-01",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "developer-examples",
+      "name": {"zh": "开发示例", "en": "Developer examples"},
+      "bytes": 26642,
+      "sha256": "ab7b758ee466ada08b7aaf0055256771d7baac7a3dd8e698cd7af63c10b4783a",
+      "version": "2026-12-01 18:35 +08:00 handoff",
+      "platform": "Source examples",
+      "status": "verified handoff · awaiting public release",
+      "assetName": "developer-examples.zip",
+      "approvalGroup": "developer-tools-2026-12-01",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    }
+  ],
+  "packages": [
+    {
+      "id": "file-album",
+      "name": {
+        "zh": "传送站",
+        "en": "Transfer station"
+      },
+      "bytes": 6613,
+      "sha256": "52b6260ce9e02f2f4fa2f389a2d441d8dd16e289b91a49965e888b4befe029ba",
+      "description": {
+        "zh": "发送文字、网址与文件给同一网络中的设备。",
+        "en": "Send text, links and files to a device on your network."
+      },
+      "image": "/media/file-album.webp",
+      "version": "1.1.0",
+      "permissions": {
+        "zh": "通过 Host 的共享文件接口上传和读取所选文件与文字。",
+        "en": "Upload and read selected files and text through the Host shared-file API."
+      },
+      "license": "MIT",
+      "compatibility": {
+        "zh": "已随 Lanlet 0.4.5 Android 与 0.4.7 桌面交付件核验；等待正式 GitHub Release。",
+        "en": "Verified in the Lanlet 0.4.5 Android and 0.4.7 desktop handoffs; awaiting an official GitHub Release."
+      },
+      "creator": "Lanlet product project",
+      "packageId": "file-album",
+      "assetName": "file-album.zip",
+      "approvalGroup": "official-packs",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "gomoku",
+      "name": {
+        "zh": "双人五子棋",
+        "en": "Gomoku"
+      },
+      "bytes": 6144,
+      "sha256": "eec7e49508602c10c94dbf5da30f04adaf03a44cd81829f5efafe692918f5f56",
+      "description": {
+        "zh": "在同一网络里开一局双人棋。",
+        "en": "A two-player board shared across your local network."
+      },
+      "image": "/media/gomoku.webp",
+      "version": "1.0.0",
+      "permissions": {
+        "zh": "通过 Host WebSocket 与同一房间的参与者交换对局或聊天数据。",
+        "en": "Exchange game or chat data with room participants through Host WebSocket."
+      },
+      "license": "MIT",
+      "compatibility": {
+        "zh": "已随 Lanlet 0.4.5 Android 与 0.4.7 桌面交付件核验；等待正式 GitHub Release。",
+        "en": "Verified in the Lanlet 0.4.5 Android and 0.4.7 desktop handoffs; awaiting an official GitHub Release."
+      },
+      "creator": "Lanlet product project",
+      "packageId": "gomoku",
+      "assetName": "gomoku.zip",
+      "approvalGroup": "official-packs",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "live-im",
+      "name": {
+        "zh": "身边聊天室",
+        "en": "Nearby chat"
+      },
+      "bytes": 4844,
+      "sha256": "3a68e775e238145a2d118094211c972063c1d90cf5663551a6bf3874b20e9b04",
+      "description": {
+        "zh": "同一网络中的临时文字聊天室。",
+        "en": "A temporary text room on your local network."
+      },
+      "image": "/media/live-im.webp",
+      "version": "1.0.0",
+      "permissions": {
+        "zh": "通过 Host WebSocket 与同一房间的参与者交换对局或聊天数据。",
+        "en": "Exchange game or chat data with room participants through Host WebSocket."
+      },
+      "license": "MIT",
+      "compatibility": {
+        "zh": "已随 Lanlet 0.4.5 Android 与 0.4.7 桌面交付件核验；等待正式 GitHub Release。",
+        "en": "Verified in the Lanlet 0.4.5 Android and 0.4.7 desktop handoffs; awaiting an official GitHub Release."
+      },
+      "creator": "Lanlet product project",
+      "packageId": "live-im",
+      "assetName": "live-im.zip",
+      "approvalGroup": "official-packs",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "snake-solo",
+      "name": {
+        "zh": "离线贪吃蛇",
+        "en": "Offline Snake"
+      },
+      "bytes": 6115,
+      "sha256": "fcde5e334e4aa588b70a17e65a48ca7775c6ae59fbe21f1fbc6863510470c9ae",
+      "description": {
+        "zh": "方向键或滑动控制，收集光点。",
+        "en": "Steer with arrow keys or swipes and collect glowing dots."
+      },
+      "image": "/media/snake-solo.webp",
+      "version": "1.0.0",
+      "permissions": {
+        "zh": "浏览器本地存储；自包含单人游戏。",
+        "en": "Browser local storage; self-contained single-player game."
+      },
+      "license": "MIT",
+      "compatibility": {
+        "zh": "已随 Lanlet 0.4.5 Android 与 0.4.7 桌面交付件核验；等待正式 GitHub Release。",
+        "en": "Verified in the Lanlet 0.4.5 Android and 0.4.7 desktop handoffs; awaiting an official GitHub Release."
+      },
+      "creator": "Lanlet product project",
+      "packageId": "snake-solo",
+      "assetName": "snake-solo.zip",
+      "approvalGroup": "official-packs",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    },
+    {
+      "id": "pig-wash",
+      "name": {
+        "zh": "冲洗小猪",
+        "en": "Pig Wash ASMR"
+      },
+      "bytes": 14812779,
+      "sha256": "1a4fbd1fd5a56ff966e9eafd26957ad2a99e461eee14a6b983313b79298e42df",
+      "description": {
+        "zh": "拖动水枪，冲洗一只泥巴小猪。",
+        "en": "Drag the spray across a muddy little pig."
+      },
+      "image": "/media/pig-wash.webp",
+      "version": "1.0.2",
+      "permissions": {
+        "zh": "浏览器本地存储；自包含单人游戏。",
+        "en": "Browser local storage; self-contained single-player game."
+      },
+      "license": "Owner-supplied game; bundled MIT/CC0 notices",
+      "compatibility": {
+        "zh": "已随 Lanlet 0.4.5 Android 与 0.4.7 桌面交付件核验；等待正式 GitHub Release。",
+        "en": "Verified in the Lanlet 0.4.5 Android and 0.4.7 desktop handoffs; awaiting an official GitHub Release."
+      },
+      "creator": "Lanlet product project",
+      "packageId": "pig-wash-asmr",
+      "assetName": "Pig-Wash-ASMR-v1.0.2.lanlet",
+      "approvalGroup": "official-packs",
+      "releaseUrl": null,
+      "availability": "awaiting-public-release",
+      "official": true
+    }
+  ],
+  "notices": [
+    {
+      "bytes": 1063,
+      "sha256": "88dbda43c8fa58a33c9e6c105418ee44f301b28f2cf24aaeb972570cff78cfc6",
+      "assetName": "LICENSE.txt",
+      "webPath": "/notices/LICENSE.txt"
+    },
+    {
+      "bytes": 62935,
+      "sha256": "8614d6bfd347354854e8b940b91deaeab1caaaaf9131b6fdc42bfd419fe3dee2",
+      "assetName": "THIRD-PARTY-NOTICES.txt",
+      "webPath": "/notices/THIRD-PARTY-NOTICES.txt"
+    },
+    {
+      "bytes": 497,
+      "sha256": "af6fb7d2269f131b69c2341573de75478b35f0067f2d6c8f757fa1fe399cfde5",
+      "assetName": "pig-notices--LANLET-PROVENANCE.md",
+      "webPath": "/notices/pig-notices/LANLET-PROVENANCE.md"
+    },
+    {
+      "bytes": 7047,
+      "sha256": "6d489af6292662d9e36d34ce49423784984a5f6e41d7b58f49b01264df59fa03",
+      "assetName": "pig-notices--N8AO-LICENSE.txt",
+      "webPath": "/notices/pig-notices/N8AO-LICENSE.txt"
+    },
+    {
+      "bytes": 858,
+      "sha256": "b7650918449bd5fb011ce30ce0e5bcda27aa9639db1fb3aef8c67c32945237f2",
+      "assetName": "pig-notices--POSTPROCESSING-LICENSE.txt",
+      "webPath": "/notices/pig-notices/POSTPROCESSING-LICENSE.txt"
+    },
+    {
+      "bytes": 4179,
+      "sha256": "3294eff735d4810daa3decdba535b0a04c61e17a0f154b832b3d9a99511ea36a",
+      "assetName": "pig-notices--SOURCE-SHA256SUMS.txt",
+      "webPath": "/notices/pig-notices/SOURCE-SHA256SUMS.txt"
+    },
+    {
+      "bytes": 1391,
+      "sha256": "4882f471146a9ce1df253bbde136b71320c88a46cfd522c2bdd12ff7800d3239",
+      "assetName": "pig-notices--THIRD-PARTY.md",
+      "webPath": "/notices/pig-notices/THIRD-PARTY.md"
+    },
+    {
+      "bytes": 1928,
+      "sha256": "1875928eb18f378b4db4488315ef2b1ed95e22b2ba537ff07333422efb8deb52",
+      "assetName": "pig-notices--SMAA-LICENSE.txt",
+      "webPath": "/notices/pig-notices/SMAA-LICENSE.txt"
+    },
+    {
+      "bytes": 1090,
+      "sha256": "ed77fd7f6af32f16457c2351282c926e061f80814fa71546b07075a0c5eef5b6",
+      "assetName": "pig-notices--THREE-CSM-LICENSE.txt",
+      "webPath": "/notices/pig-notices/THREE-CSM-LICENSE.txt"
+    },
+    {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "assetName": "pig-notices--THREE-LICENSE.txt",
+      "webPath": "/notices/pig-notices/THREE-LICENSE.txt"
+    },
+    {
+      "bytes": 10779,
+      "sha256": "542ae50226c9f9f14c0fe5e7aa4d69eb75c7b5c04662973a028cca55064e3055",
+      "assetName": "pig-notices--THREEPIPE-LICENSE.txt",
+      "webPath": "/notices/pig-notices/THREEPIPE-LICENSE.txt"
+    },
+    {
+      "bytes": 1072,
+      "sha256": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee",
+      "assetName": "pig-notices--THREE-MESH-BVH-LICENSE.txt",
+      "webPath": "/notices/pig-notices/THREE-MESH-BVH-LICENSE.txt"
+    },
+    {
+      "bytes": 1072,
+      "sha256": "1be448ae1212de2bee77b4cf851ab0acea0a7f7f32d21cd73095dd94dc173f66",
+      "assetName": "pig-notices--WEBGL-FLUID-LICENSE.txt",
+      "webPath": "/notices/pig-notices/WEBGL-FLUID-LICENSE.txt"
+    },
+    {
+      "bytes": 5431,
+      "sha256": "196cb04549fcde29c7370d2f96eab752cdef0909964c7441293dde3330fc8fcd",
+      "assetName": "pig-notices--audio--SOURCE.md",
+      "webPath": "/notices/pig-notices/audio/SOURCE.md"
+    },
+    {
+      "bytes": 2439,
+      "sha256": "db005a35e9347ba6e724c2cc1e04214679db794896b3507c4390d7914a951057",
+      "assetName": "pig-notices--materials--SOURCES.md",
+      "webPath": "/notices/pig-notices/materials/SOURCES.md"
+    },
+    {
+      "bytes": 2824,
+      "sha256": "0275d3836cbd85dc6bef8056dbfeb122c1f344ee3eec263971b90d595740e9b1",
+      "assetName": "pig-notices--materials--mud--SOURCE.md",
+      "webPath": "/notices/pig-notices/materials/mud/SOURCE.md"
+    },
+    {
+      "bytes": 443,
+      "sha256": "dc425594163134a2c6630a47a76634fecb4f07d4e38c214a05dd593a63f973f8",
+      "assetName": "pig-notices--materials--pen--HAYLOFT-SOURCE.md",
+      "webPath": "/notices/pig-notices/materials/pen/HAYLOFT-SOURCE.md"
+    },
+    {
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "assetName": "pig-notices--pig--CC0-1.0.txt",
+      "webPath": "/notices/pig-notices/pig/CC0-1.0.txt"
+    },
+    {
+      "bytes": 4046,
+      "sha256": "8cccbe56b8d57ad327d36c48c124cb8c351f1484ec76a4316ced73839415d7d9",
+      "assetName": "pig-notices--pig--SOURCE.md",
+      "webPath": "/notices/pig-notices/pig/SOURCE.md"
+    },
+    {
+      "assetName": "RELEASE-CLAIMS.txt",
+      "webPath": "/notices/RELEASE-CLAIMS.txt",
+      "bytes": 1647,
+      "sha256": "7dcfd2a6b81111f6898f30238515ea7539b4008dc1c94ed58a9df1637515f10c"
+    }
+  ],
+  "distribution": "github-releases-only",
+  "releaseUrl": null,
+  "scope": "official-works-only",
+  "noticeBundle": {
+    "assetName": "Lanlet-NOTICES.zip",
+    "bytes": 121600,
+    "sha256": "81b8d60195160ff1720dda0b6d438222a0fe6eeaae6970d956678f507effc786",
+    "approvalGroup": "universal-notices"
+  }
+}

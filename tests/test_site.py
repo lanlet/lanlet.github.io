@@ -1,0 +1,337 @@
+"""Distribution boundaries and bilingual static link regression tests."""
+
+import importlib.util
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "tools/build_site.py"
+
+
+class References(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs = []
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in ("href", "src", "poster") and value and value.startswith("/"):
+                self.refs.append(value.split("#")[0])
+
+
+class SiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        (ROOT / "build").mkdir(exist_ok=True)
+        cls.temp = tempfile.TemporaryDirectory(dir=ROOT / "build", prefix="site-test-")
+        cls.output = Path(cls.temp.name)
+        subprocess.run(
+            ["python3", str(BUILD), "--output", str(cls.output)],
+            check=True,
+            capture_output=True,
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def test_pages_and_local_links(self):
+        info = json.loads((self.output / "build-info.json").read_text())
+        self.assertIn("/blog/first-agent-test/", info["routes"])
+        self.assertIn("/works/pig-wash/", info["routes"])
+        chinese = {path for path in info["routes"] if not path.startswith("/en/")}
+        self.assertEqual(
+            {"/en" + path for path in chinese}, set(info["routes"]) - chinese
+        )
+        for page in self.output.rglob("*.html"):
+            refs = References()
+            refs.feed(page.read_text())
+            for ref in refs.refs:
+                target = self.output / ref.lstrip("/")
+                self.assertTrue(
+                    target.is_file() or (target / "index.html").is_file(), (page, ref)
+                )
+
+    def test_no_software_artifacts_or_download_links(self):
+        forbidden = {
+            ".apk",
+            ".exe",
+            ".zip",
+            ".lanlet",
+            ".gz",
+            ".tar",
+            ".deb",
+            ".rpm",
+            ".dmg",
+            ".msi",
+            ".aab",
+            ".wasm",
+        }
+        for file in self.output.rglob("*"):
+            if file.is_file():
+                self.assertNotIn(file.suffix.lower(), forbidden)
+        data = json.loads((self.output / "catalog.json").read_text())
+        for item in data["downloads"] + data["packages"]:
+            self.assertIsNone(item["releaseUrl"])
+            self.assertNotIn("url", item)
+            self.assertIn("assetName", item)
+        home = (self.output / "index.html").read_text()
+        self.assertIn("noindex,nofollow", home)
+        self.assertNotIn("data-package-search", home)
+
+    def test_deployed_identity_is_complete_and_review_assets_are_private(self):
+        identity = self.output / "brand/identity"
+        self.assertEqual(
+            {path.name for path in identity.iterdir() if path.is_file()},
+            {
+                "mark.svg",
+                "mark-dark.svg",
+                "lockup-en.svg",
+                "lockup-zh.svg",
+                "lockup-en-dark.svg",
+                "lockup-zh-dark.svg",
+                "favicon.svg",
+                "favicon.png",
+                "favicon.ico",
+            },
+        )
+        self.assertTrue((self.output / "brand/tokens.css").is_file())
+        for name in ("DejaVu-LICENSE.txt", "Noto-CJK-LICENSE.txt"):
+            self.assertEqual(
+                (self.output / "brand/licenses" / name).read_bytes(),
+                (ROOT / "brand/licenses" / name).read_bytes(),
+            )
+        for page in self.output.rglob("*.html"):
+            html = page.read_text()
+            self.assertNotIn("/logo.svg", html)
+            self.assertNotIn("candidate-", html)
+        self.assertFalse((self.output / "logo.svg").exists())
+        home_zh = (self.output / "index.html").read_text()
+        home_en = (self.output / "en/index.html").read_text()
+        self.assertIn("给小猪洗个澡", home_zh)
+        self.assertIn("Wash a little pig", home_en)
+        self.assertIn("冲洗小猪 · 1.0.2", home_zh)
+        self.assertIn("Pig Wash ASMR · 1.0.2", home_en)
+        self.assertIn("/media/pig-wash-1.0.2-rinse.jpg", home_zh)
+        self.assertIn("/media/pig-wash-1.0.2-gameplay.mp4", home_en)
+        self.assertNotIn("/media/hero.webp", home_zh + home_en)
+        self.assertNotIn("/media/demo.mp4", home_zh + home_en)
+        for extra in (
+            "软件在你手中",
+            "SOFTWARE IN YOUR HANDS",
+            "REAL SOFTWARE",
+            "一份文件，一点快乐",
+            "A little file. A little joy.",
+        ):
+            self.assertNotIn(extra, home_zh + home_en)
+        self.assertIn("prefers-color-scheme: dark", home_zh)
+        pig_zh = (self.output / "works/pig-wash/index.html").read_text()
+        pig_en = (self.output / "en/works/pig-wash/index.html").read_text()
+        for marker in (
+            "/media/pig-wash-1.0.2-gameplay.mp4",
+            "/media/pig-wash-1.0.2-mud.jpg",
+            "/media/pig-wash-1.0.2-rinse.jpg",
+            "/media/pig-wash-1.0.2-rest.jpg",
+        ):
+            self.assertIn(marker, pig_zh)
+            self.assertIn(marker, pig_en)
+        douyin = "https://www.iesdouyin.com/share/video/7714251799611698363/"
+        self.assertIn(f'href="{douyin}">观看官方抖音视频</a>', pig_zh)
+        self.assertIn(
+            f'href="{douyin}">Watch the official video on Douyin</a>', pig_en
+        )
+        self.assertIn("抖音视频仅用于观看，不是游戏或下载入口", pig_zh)
+        for blog in (
+            (self.output / "blog/index.html").read_text(),
+            (self.output / "en/blog/index.html").read_text(),
+        ):
+            self.assertIn(douyin, blog)
+        downloads = (self.output / "download/index.html").read_text()
+        for platform in ("android", "windows", "linux"):
+            self.assertIn(f"/media/lanlet-{platform}-0.4.3-home.png", downloads)
+        for image in (
+            "lanlet-android-0.4.5-pig-wash.png",
+            "lanlet-windows-0.4.5-pig-wash.png",
+            "lanlet-linux-0.4.7-settings.png",
+        ):
+            self.assertIn("/media/" + image, downloads)
+        self.assertIn('/kit/distribution.zh.md', downloads)
+        self.assertIn(
+            '/kit/distribution.md',
+            (self.output / "en/download/index.html").read_text(),
+        )
+        contribute = (self.output / "docs/contribute/index.html").read_text()
+        self.assertIn("产品源码入口尚未公布", contribute)
+        self.assertNotIn("Product source repository", contribute)
+        privacy_zh = (self.output / "docs/privacy/index.html").read_text()
+        privacy_en = (self.output / "en/docs/privacy/index.html").read_text()
+        for privacy in (privacy_zh, privacy_en):
+            self.assertIn("https://developers.google.com/ml-kit/terms", privacy)
+            self.assertIn(
+                "https://developers.google.com/ml-kit/android-data-disclosure",
+                privacy,
+            )
+
+    def test_guardrails(self):
+        for args in (
+            ["--output", str(ROOT / "site")],
+            ["--output", str(ROOT / "backlog")],
+            ["--preview-release-base", "https://evil.example"],
+            ["--preview-release-base", "http://127.0.0.1:8000"],
+            ["--release-repo", "owner/repo"],
+            ["--release-map", "missing.json"],
+        ):
+            result = subprocess.run(["python3", str(BUILD), *args], capture_output=True)
+            self.assertNotEqual(result.returncode, 0, args)
+
+    def test_deployable_output_refuses_unmanaged_files_and_symlinks(self):
+        spec = importlib.util.spec_from_file_location("site_builder", BUILD)
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        # A complete previous build is safe to rebuild.
+        builder.validate_deploy_output(self.output)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            unrelated = output / "private-notes.txt"
+            unrelated.write_text("local notes must remain private")
+            with self.assertRaisesRegex(ValueError, "unmanaged"):
+                builder.validate_deploy_output(output)
+            self.assertEqual(unrelated.read_text(), "local notes must remain private")
+            (output / "site-files.json").write_text(json.dumps([unrelated.name]))
+            link = output / "review-link"
+            link.symlink_to(unrelated)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                builder.validate_deploy_output(output)
+            self.assertTrue(link.is_symlink())
+
+    def test_github_resolution_and_local_rehearsal(self):
+        for flags, expected in (
+            (
+                ["--release-repo", "test-owner/test-repo", "--release-tag", "v1.0"],
+                "https://github.com/test-owner/test-repo/releases/download/v1.0/",
+            ),
+            (
+                ["--preview-release-base", "http://127.0.0.1:19452"],
+                "http://127.0.0.1:19452/",
+            ),
+        ):
+            with tempfile.TemporaryDirectory(
+                dir=ROOT / "build", prefix="site-resolution-"
+            ) as directory:
+                subprocess.run(
+                    ["python3", str(BUILD), "--output", directory, *flags],
+                    check=True,
+                    capture_output=True,
+                )
+                data = json.loads((Path(directory) / "catalog.json").read_text())
+                for item in data["downloads"] + data["packages"]:
+                    self.assertTrue(item["releaseUrl"].startswith(expected))
+                self.assertFalse((Path(directory) / "downloads").exists())
+
+    def test_phased_release_map_and_separate_product_source(self):
+        catalog = json.loads((ROOT / "public/catalog.json").read_text())
+        published = [catalog["downloads"][0], catalog["packages"][-1]]
+        tag = "v0.4.7"
+        release_page = f"https://github.com/lanlet/product/releases/tag/{tag}"
+        mapping = {
+            "assets": {
+                item["assetName"]: (
+                    "https://github.com/lanlet/product/releases/download/"
+                    + tag
+                    + "/"
+                    + quote(item["assetName"], safe="")
+                )
+                for item in published
+            },
+            "releases": [release_page],
+        }
+        with tempfile.TemporaryDirectory(
+            dir=ROOT / "build", prefix="site-map-"
+        ) as directory:
+            release_map = Path(directory) / "release-map.json"
+            release_map.write_text(json.dumps(mapping))
+            output = Path(directory) / "site"
+            subprocess.run(
+                [
+                    "python3",
+                    str(BUILD),
+                    "--output",
+                    str(output),
+                    "--release-map",
+                    str(release_map),
+                    "--github-repo",
+                    "lanlet/community-site",
+                    "--product-repo",
+                    "lanlet/product",
+                ],
+                check=True,
+                capture_output=True,
+            )
+            data = json.loads((output / "catalog.json").read_text())
+            by_name = {
+                item["assetName"]: item
+                for item in data["downloads"] + data["packages"]
+            }
+            for item in published:
+                self.assertEqual(
+                    by_name[item["assetName"]]["releaseUrl"],
+                    mapping["assets"][item["assetName"]],
+                )
+                self.assertEqual(by_name[item["assetName"]]["releasePage"], release_page)
+            unpublished = set(by_name) - set(mapping["assets"])
+            self.assertTrue(unpublished)
+            self.assertTrue(all(by_name[name]["releaseUrl"] is None for name in unpublished))
+            home = (output / "index.html").read_text()
+            self.assertIn("https://github.com/lanlet/community-site", home)
+            self.assertIn("https://github.com/lanlet/product", home)
+            self.assertIn("官网源码", home)
+            self.assertIn("产品源码", home)
+            self.assertNotIn("官方 Release 尚未公布", home)
+            home_en = (output / "en/index.html").read_text()
+            self.assertIn('href="/en/works/pig-wash/"', home_en)
+            self.assertIn('href="/en/download/"', home_en)
+            self.assertNotIn("查看下载状态", home_en)
+            pig = (output / "works/pig-wash/index.html").read_text()
+            self.assertIn(mapping["assets"][published[-1]["assetName"]], pig)
+            self.assertIn(release_page, pig)
+
+    def test_release_map_rejects_unverified_or_mismatched_links(self):
+        asset = json.loads((ROOT / "public/catalog.json").read_text())["downloads"][0][
+            "assetName"
+        ]
+        invalid_maps = (
+            {"assets": {asset: "https://example.com/file"}, "releases": []},
+            {
+                "assets": {
+                    asset: "https://github.com/o/r/releases/download/v1/wrong.apk"
+                },
+                "releases": ["https://github.com/o/r/releases/tag/v1"],
+            },
+        )
+        for index, mapping in enumerate(invalid_maps):
+            with tempfile.TemporaryDirectory(
+                dir=ROOT / "build", prefix=f"site-bad-map-{index}-"
+            ) as directory:
+                release_map = Path(directory) / "map.json"
+                release_map.write_text(json.dumps(mapping))
+                result = subprocess.run(
+                    [
+                        "python3",
+                        str(BUILD),
+                        "--output",
+                        str(Path(directory) / "site"),
+                        "--release-map",
+                        str(release_map),
+                    ],
+                    capture_output=True,
+                )
+                self.assertNotEqual(result.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

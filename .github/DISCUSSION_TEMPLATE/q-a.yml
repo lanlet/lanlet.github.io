@@ -1,0 +1,35 @@
+title: "[Q&A] "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about using Lanlet or understanding official documentation. Do not post vulnerabilities or sensitive information. Third-party publishing, listings, distribution, reviews, and recommendations are out of scope.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal / 目标
+      description: What are you trying to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Version and environment / 版本与环境
+      description: Include the relevant page/version, OS/device/network, and artifact SHA-256 when applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried / 已尝试内容
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before posting / 发布前
+      options:
+        - label: I removed credentials, invitation data, private addresses/paths, and identifying information. / 我已移除秘密、私有地址/路径与身份信息。
+          required: true

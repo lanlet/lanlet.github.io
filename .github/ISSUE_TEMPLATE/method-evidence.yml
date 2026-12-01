@@ -1,0 +1,51 @@
+name: Method or evidence correction / 方法或证据修正
+description: Propose a reproducible correction to an official method, specification, example, or evidence boundary.
+title: "[Method/evidence] "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for official methods and evidence. Third-party submissions, listings, showcases, distribution links, reviews, and recommendations are out of scope.
+  - type: input
+    id: source
+    attributes:
+      label: Current source / 当前来源
+      description: Name the repository path and heading. Do not submit a third-party download or promotional link.
+      placeholder: public/kit/spec/pack.md — Updates
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim to correct or method to improve / 待修正主张或方法
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: Reproduction or verification procedure / 复现或核验步骤
+      description: Include exact versions, artifact SHA-256, test environment, and network conditions where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result and applicability boundary / 结果与适用边界
+      description: State what the evidence supports and what it does not support.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed correction / 建议修正
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Confirmations / 确认
+      options:
+        - label: I have the right to share the supplied excerpts or media and removed sensitive data. / 我有权公开所附内容且已移除敏感信息。
+          required: true

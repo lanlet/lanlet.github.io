@@ -1,0 +1,19 @@
+# Lanlet / 邻站
+> Start with a local web app. Ship a self-contained ZIP that someone can open in Lanlet, use offline and pass on as a file. The community website is optional at runtime.
+
+## Build a pack
+- [Creator quick start](./kit/start.md): Tool selection, a working reference app, packaging, offline checks, updates and delivery.
+- [Agent Skill source](./kit/SKILL.md): Machine-oriented workflow for HTML/JavaScript/CSS packs, Relay/shared files, lifecycle checks and truthful handoff.
+- [Whole-distribution composition](./kit/distribution.md): Owner-controlled Android/Windows/Linux composition, first-run options, signing boundaries and compatible second implementations.
+- [完整交付组合（中文）](./kit/distribution.zh.md): 自有签名、预构建运行时、首次启动、平台限制与二次开发边界。
+- [中文创作指南](./kit/start.zh.md): 从想法、打包到第二位接收者。
+- [Manifest JSON Schema](./kit/manifest.schema.json): Machine-readable fields. The CLI performs the full archive validation.
+- [Function Package 1.0](./kit/spec/pack.md): Archive layout, limits, application identity and original-byte export.
+- [Host Service 1.0](./kit/spec/host.md): Pack origins, optional shared files and WebSockets. Check feature availability against the selected client.
+- [Host Discovery 1.0](./kit/spec/discovery.md): Only needed to implement host discovery.
+- [Score button source example](./kit/example.md): Two complete files to type or copy, with persistent browser state.
+- [Release inventory](./catalog.json): Official release asset names, byte sizes and SHA-256. The production site links to GitHub Releases once an approved tag exists. A null release URL means the file is awaiting public release.
+- [Creator shelf](./en/agent/): Human-readable entry.
+
+## Implement a compatible client or node
+Start with the Function Package spec and the two-file source example above. Import the example in an empty local library, exercise it in a browser, then export and compare the original archive bytes. Include a same-ID higher-version update and a fresh recipient profile in the test. Implement Host Service for hosting or visiting packs. Use Host Discovery when adding nearby-node discovery. State the versions, environment and counterpart actually tested. A proposed future website node has no published service endpoint here.

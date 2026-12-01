@@ -1,0 +1,39 @@
+title: "[Product feedback] "
+labels:
+  - product-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe an experience or idea. For a reproducible defect, use the product feedback Issue form. Community maintainers collaborate under community/README.md and do not edit the product tracker. Security reports must follow SECURITY.md.
+  - type: textarea
+    id: experience
+    attributes:
+      label: Current and desired experience / 当前与期望体验
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Version, artifact, and environment / 版本、制品与环境
+      description: Include exact version, SHA-256 when applicable, OS/device, and network conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Who benefits and how / 对谁有何帮助
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized observations / 去标识的观察
+      description: Do not include credentials, invitations, private addresses/paths, or identifying logs.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Handoff permission / 转交许可
+      options:
+        - label: Community maintainers may share this sanitized feedback with product maintainers under community/README.md. / 社区维护者可按交接记录转交去标识反馈。
+          required: true

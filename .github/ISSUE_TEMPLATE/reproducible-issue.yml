@@ -1,0 +1,71 @@
+name: Reproducible issue / 可复现问题
+description: Report a specific problem in the community site, documentation, or verified official material.
+title: "[Issue] "
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for making the report reproducible. Do not post vulnerabilities or sensitive data; follow SECURITY.md instead. This is not a channel for third-party publishing, distribution, reviews, or recommendations.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 范围
+      options:
+        - Website or build / 官网或构建
+        - Documentation or specification / 文档或规范
+        - Official example or evidence / 官方示例或证据
+        - Product behavior requiring handoff / 需转交的产品行为
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page, file, or version / 页面、文件或版本
+      placeholder: Affected page path or exact client version and build number
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and artifact identity / 环境与制品身份
+      description: Include OS/device/network and, for Android, desktop, or packs, the exact version and SHA-256. Write “not applicable” when appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction / 最小复现
+      placeholder: |
+        1. Build with ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / 实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal, sanitized evidence / 最小化且去标识的证据
+      description: Paste only relevant excerpts. Remove names, credentials, invitation data, private paths, addresses, and device identifiers.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmations / 确认
+      options:
+        - label: I removed sensitive and identifying information. / 我已移除敏感与身份信息。
+          required: true
+        - label: If this concerns product behavior, the sanitized report may be handed to product maintainers under community/README.md. / 如涉及产品行为，可按交接记录转交去标识内容。
+          required: true

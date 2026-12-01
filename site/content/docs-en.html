@@ -1,0 +1,76 @@
+<h2>Android: import and open</h2>
+<ol>
+  <li>
+    Get the APK from a published official Release linked by Downloads. Compare
+    its version and SHA-256, then follow Android’s prompts. The current Android
+    files use test signing.
+  </li>
+  <li>
+    Download a .lanlet pack. Choose Open with Lanlet in your file manager, check
+    the name and version, then confirm.
+  </li>
+  <li>
+    If Lanlet is not listed, save the file and import it from My apps.
+    Compatible web ZIP bundles can also be imported without unpacking.
+  </li>
+  <li>
+    Open it again from My apps. Offline operation requires a self-contained pack
+    with no remote dependencies.
+  </li>
+</ol>
+<h2>Updates and sharing</h2>
+<p>
+  Open a newer pack with the same ID to update it. Lanlet reuses the browser
+  storage location; the app remains responsible for its own data migration.
+  Exporting a complete pack shares the program, not personal browser progress.
+  Uninstall removes the program and Host shared files, so back up anything
+  important first.
+</p>
+<h2>Desktop Host: use the CLI</h2>
+<p>
+  Make the Linux x64 CLI executable first. This example uses Transfer station;
+  adjust paths to your downloads.
+</p>
+<pre><code>chmod +x ./lanlet-linux-x64
+./lanlet-linux-x64 install ./file-album.zip
+./lanlet-linux-x64 serve --share file-album</code></pre>
+<p>
+  In Windows PowerShell, replace the program with
+  <code>.\lanlet-windows-x64.exe</code>. Separate desktop GUI archives offer
+  another entry point. Linux desktop availability also depends on your local
+  desktop runtime.
+</p>
+<h2>Invite people nearby</h2>
+<p>
+  Enable invitations only for the packs you want to share. People on the same
+  Wi-Fi or hotspot can scan the invitation or use a browser. Do not send a
+  <code>127.0.0.1</code> address to another device. The desktop directory
+  defaults to port 19430; each app has an additional stable port. Allow the
+  required connections in your firewall.
+</p>
+<p>
+  Public Wi-Fi may isolate devices; try your own hotspot. Android background
+  behavior and locking may interrupt hosting, so keep the host phone awake.
+  Local-network access is not a promise that exposing it to the public internet
+  is safe.
+</p>
+<h2>When something goes wrong</h2>
+<ul>
+  <li>
+    <strong>No import option:</strong> save the file and pick it inside Lanlet.
+    File associations depend on the sending app and file manager.
+  </li>
+  <li>
+    <strong>A second device cannot connect:</strong> check the network, actual
+    interface address, running Host, firewall and hotspot isolation.
+  </li>
+  <li>
+    <strong>A pack fails offline:</strong> check for external fonts, APIs,
+    scripts or assets. Lanlet does not automatically turn arbitrary online
+    websites into offline apps.
+  </li>
+  <li>
+    <strong>An APK cannot update:</strong> updates require a compatible signing
+    certificate. Do not rush to uninstall and risk local content.
+  </li>
+</ul>

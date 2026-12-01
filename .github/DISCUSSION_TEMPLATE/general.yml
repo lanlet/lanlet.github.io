@@ -1,0 +1,42 @@
+title: "[Creation method] "
+labels:
+  - creation-method
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a reproducible creation method, not a third-party release, listing, showcase, download link, review, or recommendation. Official examples and short inline material needed to explain the method are welcome.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Intended outcome / 预期成果
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Official specification and tool versions / 官方规范与工具版本
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproducible steps / 可复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification and limitations / 核验与限制
+      description: Include environment, observed result, known limits, and artifact SHA-256 if relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Scope confirmation / 范围确认
+      options:
+        - label: This post explains a method and does not promote, list, distribute, review, or recommend third-party software. / 本帖只说明方法，不推广、收录、分发、测评或推荐第三方软件。
+          required: true
+        - label: I have the right to share all included material and removed sensitive data. / 我有权公开所附内容且已移除敏感信息。
+          required: true

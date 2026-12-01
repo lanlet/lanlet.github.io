@@ -1,0 +1,52 @@
+name: Product feedback handoff / 产品反馈协作
+description: Prepare a sanitized, evidence-based product observation for community-to-product handoff.
+title: "[Product feedback] "
+labels:
+  - product-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Community maintainers use community/README.md to prepare feedback; they do not edit the product tracker. Do not report security vulnerabilities here. Do not include credentials, invitations, private addresses/paths, or identifying logs.
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation and expected experience / 观察与期望体验
+    validations:
+      required: true
+  - type: textarea
+    id: identity
+    attributes:
+      label: Exact version and artifact identity / 精确版本与制品身份
+      description: Include version and SHA-256. If no artifact is involved, explain why.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment / 测试环境
+      description: Include OS/device and network topology, including whether upstream internet was available.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction / 最小复现
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Known scope and comparison / 已知范围与对照
+      description: Say which versions/environments were and were not tested.
+    validations:
+      required: true
+  - type: checkboxes
+    id: handoff
+    attributes:
+      label: Handoff permission / 转交许可
+      options:
+        - label: I removed identifying and sensitive information. / 我已移除身份与敏感信息。
+          required: true
+        - label: Community maintainers may share this sanitized report with product maintainers and track the response in this repository. / 社区维护者可将去标识报告转交产品维护者，并在本仓库跟踪回应。
+          required: true
