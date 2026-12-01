@@ -1,0 +1,96 @@
+name: Verify public Lanlet source
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [.github/workflows/product-build.yml]
+
+permissions:
+  contents: read
+
+env:
+  # Approved 165-file product source tag source-20261201.
+  PRODUCT_SHA: 4a4e1358a31a3a16094988f28541b7228e2d05ec
+
+jobs:
+  desktop:
+    if: github.event.repository.private == false
+    name: Desktop (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+            output: independent.tar.gz
+          - os: windows-2025
+            platform: windows
+            output: independent.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lanlet/lanlet
+          ref: ${{ env.PRODUCT_SHA }}
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        with:
+          sdk: 3.14.0
+      - name: Restore locked dependencies
+        working-directory: core
+        run: dart pub get --enforce-lockfile
+      - name: Verify core and desktop UI
+        if: runner.os == 'Linux'
+        run: |
+          (cd core && dart analyze && dart test --concurrency=1)
+          node --test tests/desktop-startup-ui.mjs
+      - name: Build a portable client with the original counter example
+        run: |
+          dart core/bin/lanlet.dart pack examples/counter counter.lanlet
+          dart core/bin/lanlet.dart check counter.lanlet
+          python tools/build-portable.py --platform ${{ matrix.platform }} --version 0.4.7 --pack counter.lanlet --first-launch example.counter --output build/${{ matrix.output }}
+
+  android:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: lanlet/lanlet
+          ref: ${{ env.PRODUCT_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: 3.50.0
+          channel: stable
+      - name: Verify the Android client
+        working-directory: mobile
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub --concurrency=1
+      - name: Build with a temporary CI identity
+        shell: bash
+        run: |
+          export LANLET_RELEASE_KEYSTORE="$RUNNER_TEMP/lanlet-check.p12"
+          export LANLET_RELEASE_KEY_ALIAS=ci
+          LANLET_RELEASE_STORE_PASSWORD=$(openssl rand -hex 24)
+          export LANLET_RELEASE_STORE_PASSWORD
+          export LANLET_RELEASE_KEY_PASSWORD="$LANLET_RELEASE_STORE_PASSWORD"
+          keytool -genkeypair -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 2 \
+            -keystore "$LANLET_RELEASE_KEYSTORE" -alias "$LANLET_RELEASE_KEY_ALIAS" \
+            -storepass:env LANLET_RELEASE_STORE_PASSWORD -keypass:env LANLET_RELEASE_KEY_PASSWORD \
+            -dname "CN=Temporary Lanlet CI"
+          trap 'rm -f "$LANLET_RELEASE_KEYSTORE"' EXIT
+          python3 mobile/tool/build_apk.py --application-id org.example.lanletci \
+            --build-number 1 --output "$RUNNER_TEMP/check.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$RUNNER_TEMP/check.apk"
