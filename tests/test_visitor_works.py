@@ -52,7 +52,7 @@ class WorkJourneyTests(unittest.TestCase):
             self.assertNotIn("/releases/download/", html)
             self.assertIn(("/en" if lang == "en" else "") + "/docs/#open", html)
             self.assertIn(
-                "No public game download" if lang == "en" else "目前都没有公开游戏下载",
+                "No public game download" if lang == "en" else "游戏暂未开放下载",
                 html,
             )
 
@@ -112,7 +112,7 @@ class WorkJourneyTests(unittest.TestCase):
         packages(site, "en")
         html = site.pages[("works/gomoku", "en")]
         self.assertLess(
-            html.index("Have Lanlet? Get the pack"), html.index("Get Linux x64 CLI")
+            html.index("Download pack"), html.index("Get Linux x64 CLI")
         )
         self.assertIn("/en/works/gomoku/#run-linux", html)
         self.assertIn("install gomoku.zip", html)

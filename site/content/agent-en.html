@@ -1,70 +1,51 @@
-<noscript><p><a href="/kit/example.md">Open the two-file example</a></p></noscript>
-<section class="prompt" hidden data-score-example data-saved="Saved on this device." data-memory="Storage is unavailable; the score will work until this page closes.">
-  <label for="score-name"><strong>Your tool name</strong></label>
-  <p><input id="score-name" data-score-name maxlength="60" value="Kitchen score" autocomplete="off"></p>
-  <h2 data-score-title>Kitchen score</h2>
-  <p><output data-score-output aria-live="polite">0</output></p>
-  <div class="actions">
-    <button class="button" type="button" data-score-add>Add a point</button>
-    <button class="button light" type="button" data-score-reset>Reset</button>
-  </div>
-  <p class="fine" data-score-status aria-live="polite">Checking browser storage…</p>
-  <button class="button signal" type="button" data-score-download>Save my editable HTML</button>
-  <p class="fine">Your name stays in this browser; nothing is uploaded. Open the saved file in a desktop browser to use or edit it, or send the HTML file to someone. A fresh copy starts at zero.</p>
-  <p class="fine">To make a Lanlet app, rename your saved file to <code>index.html</code>, give it your own stable ID and name in <code>manifest.json</code>, then follow the <a href="/kit/example.md">two-file source</a> and <a href="/kit/start.md">quick start</a>. Keep your personalized HTML; do not replace it with the original example.</p>
-  <!--SCORE_SOURCE-->
-</section>
+<div class="wrap creator-page">
+  <section class="maker-hero" data-score-example data-saved="Score saved on this device" data-memory="This browser can keep the score only while this page is open">
+    <div class="maker-intro">
+      <h1>Make a counter of your own.</h1>
+      <p>Start with one button for your next game. Give it a name, add a point and send a copy to a friend.</p>
+    </div>
+    <div class="maker-stage" data-interactive hidden>
+      <div class="score-pad">
+        <label for="score-name">Counter name</label>
+        <input data-score-name id="score-name" maxlength="60" value="Weekend match" autocomplete="off">
+        <div class="score-board"><span id="score-label">Score</span><output data-score-output aria-labelledby="score-label" aria-live="polite">0</output></div>
+        <div class="score-actions"><button type="button" data-score-add>Add a point</button><button type="button" data-score-reset>Reset</button></div>
+        <p data-score-status></p>
+      </div>
+    </div>
+    <div class="maker-save">
+      <button class="button" type="button" data-score-download data-interactive hidden>Save my counter</button>
+      <p class="maker-caption">Saves an HTML file. Your friend can open it in a desktop browser and start at zero.</p>
+      <noscript><a href="/kit/example.md">Get the complete counter source</a></noscript>
+    </div>
+    <!--SCORE_SOURCE-->
+  </section>
 
-<h2>Reuse the real two-file example</h2>
-<ol>
-  <li>Open <a href="/kit/example.md">the complete score-button source</a> and save its two code blocks as <code>app/manifest.json</code> and <code>app/index.html</code>.</li>
-  <li>From inside <code>app/</code>, make a standard ZIP-compatible Lanlet file and test the archive:</li>
-</ol>
-<pre><code>python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html
-python3 -m zipfile -t ../example.score-button-1.0.0.lanlet</code></pre>
-<p>This creates the package bytes without requiring the Lanlet CLI. It does not prove that a target client can import or run them. Follow the <a href="/kit/start.md">quick start</a> to validate import, saved state, updating the same ID, export and a fresh recipient.</p>
+  <section class="guide-spread" id="prompt">
+    <div class="guide-heading"><h2>Have another idea?<br>Try it with AI.</h2><p>Copy this prompt and change the game or the rules to suit the person you have in mind.</p></div>
+    <div class="prompt-sheet">
+      <p id="prompt-text" tabindex="-1">Build a table tennis scorer for two people sharing one phone. Give each player a button, let us undo the last point, and remember the score when we close the app. Read https://lanlet.org/kit/start.md and package the page with its assets so it works offline in Lanlet. Try it yourself, then give me the app file and instructions for opening it.</p>
+      <div class="copy-actions"><button type="button" hidden data-copy-prompt>Copy prompt</button><span role="status" data-copy-status data-copied="Copied" data-selected="Text selected. Use your device’s Copy command."></span></div>
+    </div>
+  </section>
 
-<h2>Use the creator CLI when it is available</h2>
-<p>Download the exact CLI file for your platform, compare its SHA-256 with <a href="/catalog.json">the catalog</a>, then run the end-to-end checks. The site shows no file link until that exact asset has a configured official Release.</p>
-
-<details><summary>Linux x64: <code>lanlet-linux-x64</code></summary>
-<!--LINUX_ACTION-->
-<pre><code>chmod +x ./lanlet-linux-x64
-./lanlet-linux-x64 pack app example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 check example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 --data test-library install example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 --data test-library serve --port 0</code></pre>
-</details>
-
-<details><summary>Windows x64: <code>lanlet-windows-x64.exe</code></summary>
-<!--WINDOWS_ACTION-->
-<pre><code>.\lanlet-windows-x64.exe pack app example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe check example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe --data test-library install example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe --data test-library serve --port 0</code></pre>
-</details>
-
-<details>
-  <summary>Optional: give an AI a concrete request</summary>
-  <div class="prompt">
-    <p>Open https://lanlet.org/kit/start.md and https://lanlet.org/kit/example.md. Starting from the two-file score button, make a first-to-11 table-tennis scorer for two people sharing one phone. Add buttons for each player, undo the last point, and remember the current score after reload. Keep every runtime asset in the package and use a new stable app ID. Package it, validate it with the available Lanlet CLI, test reload and an update from 1.0.0 to 1.0.1, then report the file’s SHA-256, actual test environment and anything you could not verify. Do not claim multiplayer or remote APIs.</p>
-  </div>
-</details>
-
-<h2>What a useful delivery contains</h2>
-<ul>
-  <li>The importable file, stable ID, version and SHA-256.</li>
-  <li>Rights and credits for code and assets, plus any network requirements.</li>
-  <li>Actual results for the main action, offline reload, saved state, same-ID update and a fresh recipient profile.</li>
-  <li>Clear unverified conditions instead of guesses.</li>
-</ul>
-
-<details>
-  <summary>Advanced: compatible clients, Host and discovery</summary>
-  <p>Use the <a href="/kit/spec/pack.md">pack format</a> and <a href="/kit/manifest.schema.json">manifest schema</a> for compatible importers. Read the <a href="/kit/spec/host.md">Host API</a> only when an app needs shared files, WebSockets or hosting behavior, and the <a href="/kit/spec/discovery.md">discovery spec</a> only when it must find nearby nodes. The <a href="https://github.com/lanlet/lanlet">public product source repository</a> is the authority for product builds and tests. Whole-client forks must replace the application identity, branding and signing configuration; do not present them as official releases.</p>
-</details>
-
-<h2>Questions and reproducible problems</h2>
-<p>For a real failure, include the CLI or client version, package ID and version, operating system, exact command, output and smallest safe reproducer. Do not attach third-party binaries or private data.</p>
-<!--SUPPORT_ACTION-->
+  <section class="guide-spread" id="share">
+    <div class="guide-heading"><h2>Share your creation</h2><p>Send a finished web app as a file. Each person keeps their own copy and their own progress.</p></div>
+    <div class="guide-body">
+      <h3>Gather your app files</h3>
+      <p>Put your page, images, fonts and scripts in a folder named <code>app/</code>. Keep their paths intact. For the counter above, put your saved HTML file in the folder and rename it <code>index.html</code>.</p>
+      <p>Add a <code>manifest.json</code> using the <a href="/kit/example.md">two-file example</a>. Give your app a name, a stable ID, a version and an entry page. Keep the same ID for updates.</p>
+      <h3>Pack it and try it</h3>
+      <p>Choose your system and save the command-line tool next to the <code>app/</code> folder. Open a terminal there and run these commands.</p>
+      <!--PACK_COMMANDS-->
+      <p>Open the local address printed in the terminal and choose your app. Try its main action, then disconnect from the internet and reload. Check that the images, sounds and saved progress still work.</p>
+      <h3>Send the file</h3>
+      <p>Send <code>my-app.lanlet</code> as an attachment or pass it over on a USB drive. Include the <a href="/en/docs/#open">opening instructions</a> so your friend can save the file and import it into Lanlet.</p>
+      <details class="guide-fold"><summary>More for developers</summary>
+        <p><a href="/kit/start.md">Packaging guide</a> · <a href="/kit/spec/pack.md">Package format</a> · <a href="/kit/manifest.schema.json">Manifest fields</a> · <a href="/kit/spec/host.md">Host API</a> · <a href="/kit/spec/discovery.md">Device discovery</a></p>
+        <p><a href="https://github.com/lanlet/lanlet">Lanlet product source</a></p>
+      </details>
+    </div>
+  </section>
+</div>
 <script src="/kit/score-example.js" defer></script>

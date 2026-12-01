@@ -1,66 +1,42 @@
-<div id="open" class="notice">
-  <strong>先看你收到的是什么。</strong>
-  <p><a href="#file">作品文件</a> · <a href="#installer">游戏安装程序</a> · <a href="#invite">邀请</a> · <a href="#desktop">桌面 CLI</a></p>
-  <p><strong>作品文件</strong>把一份副本导入 Lanlet；<strong>游戏安装程序</strong>安装或启动带有预装作品的 Lanlet；<strong>邀请</strong>只加入另一台设备正在运行的 Host。</p>
+<div class="wrap help-page">
+  <div class="help-title" id="open"><h1>打开朋友发来的作品。</h1><p>看看你收到的是作品文件、安装包，还是一条邀请链接。</p></div>
+  <div class="help-layout">
+    <nav class="help-index" aria-label="选择需要的帮助">
+      <a href="#file">作品文件</a><a href="#installer">游戏安装包</a><a href="#invite">邀请链接或二维码</a><a href="#desktop">在电脑上打开</a><a href="#support">遇到了问题</a>
+    </nav>
+    <div class="help-articles guide-body">
+      <section id="file">
+        <h2>收到 .lanlet 或 .zip 文件</h2>
+        <p>这是可以留下的作品。先把朋友发来的文件保存到设备，作品包无需解压。</p>
+        <h3>在 Android 手机上打开</h3>
+        <ol><li>点按文件，选择<strong>用 Lanlet 打开</strong>。</li><li>核对作品名称及版本，确认导入。以后可以在 Lanlet 的<strong>本机</strong>页找到它。</li></ol>
+        <details class="guide-fold"><summary>打开方式里找不到 Lanlet</summary><p>如果已经安装 Lanlet，打开<strong>本机</strong>页的导入入口，选取保存好的作品文件。如果还没安装，先查看 Android 客户端。</p><!--ANDROID_ACTION--></details>
+        <p><a href="#desktop">在 Windows 或 Linux 上打开 →</a></p>
+      </section>
+      <section id="installer">
+        <h2>收到游戏安装包</h2>
+        <p>如果朋友发来的是带《冲洗小猪》的官方安装文件，可以直接安装或运行。请先核对文件和来源。</p>
+        <details class="guide-fold"><summary>Android · APK</summary><p>点按 APK，按系统提示安装。全新安装时会进入游戏；以后可以从<strong>本机</strong>页打开。当前文件使用测试签名，如果更新时签名不符，先保留原来的安装和进度。</p><!--ANDROID_PIG_FACTS--></details>
+        <details class="guide-fold"><summary>Windows · EXE</summary><p>运行小猪版 EXE 会打开游戏。该文件当前未签名。如果系统安全策略阻止运行，请保留保护设置，<a href="#support">报告遇到的问题</a>。</p><!--WINDOWS_PIG_FACTS--></details>
+      </section>
+      <section id="invite">
+        <h2>收到邀请链接或二维码</h2>
+        <ol><li>让两台设备连上同一个 Wi-Fi 或个人热点。</li><li>在浏览器打开邀请链接，或扫描二维码。</li><li>一起玩时，让发邀请的人保持作品运行。</li></ol>
+        <details class="guide-fold"><summary>邀请打不开</summary><p>重新打开对方设备显示的邀请地址。以 <code>127.0.0.1</code> 开头的地址只能在对方自己的设备上使用。公共 Wi-Fi 有时会隔离设备，可以试试个人热点。</p></details>
+        <p>想等对方离开后继续用，可以请朋友把作品文件也发给你。</p>
+      </section>
+      <section id="desktop">
+        <h2>在电脑上打开作品</h2>
+        <p>如果你已有图形客户端，启动 Lanlet，在<strong>本机</strong>页导入作品文件。Windows 启动标准版 EXE；Linux 先解压客户端，再运行 <code>./Launch-Lanlet</code>。</p>
+        <p>如果使用命令行，把作品文件和工具放在同一个文件夹，打开终端。将下面命令中的 <code>received-work.lanlet</code> 换成实际文件名。</p>
+        <!--OPEN_COMMANDS-->
+        <p>打开终端显示的本机地址，选择作品。使用期间保持终端打开。</p>
+      </section>
+      <section id="support">
+        <h2>还有问题？</h2>
+        <p>告诉我们你用的设备、作品名称，以及卡在哪一步。涉及账号、个人文件和私密地址的内容请留在自己手里。</p>
+        <!--SUPPORT_ACTION-->
+      </section>
+    </div>
+  </div>
 </div>
-
-<h2 id="file">在 Android 打开作品文件</h2>
-<h3>已经安装 Lanlet</h3>
-<ol>
-  <li>点击收到的文件，选择<strong>用 Lanlet 打开</strong>。</li>
-  <li>核对作品名称与版本，确认导入，再打开作品。</li>
-  <li>若 Android 没有显示 Lanlet，先保存文件；进入 Lanlet 作品库的<strong>本机</strong>页，再选择刚才保存的文件。</li>
-</ol>
-<p>打开同一作品 ID 的较新文件会更新作品。浏览器存储会继续使用，但旧数据迁移由作品自身负责。移除 Lanlet 前先备份：卸载会删除已安装作品和 Host 共享文件。</p>
-
-<h3>还没有安装 Lanlet</h3>
-<p>先取得经过核验的 Android 客户端，按 Android 系统提示安装，然后回到刚才收到的作品文件。当前 Android 交付件使用测试签名；覆盖更新必须使用兼容的签名证书。</p>
-<!--ANDROID_ACTION-->
-
-<h2 id="installer">如果收到的是游戏安装程序</h2>
-<h3>Android <code>Lanlet-Pig-Wash-0.4.5.apk</code></h3>
-<p>核对文件后，点击 APK 并按 Android 系统提示安装。全新安装时，本机 Host 就绪后会打开《冲洗小猪》；以后可在作品库的<strong>本机</strong>页选择作品。如果 Android 因签名不同拒绝更新，应停止操作，不要卸载并丢失本机内容。</p>
-<!--ANDROID_PIG_FACTS-->
-
-<h3>Windows <code>Lanlet-PigWash-Windows-x64-0.4.7.exe</code></h3>
-<p>核对文件，保持 Windows 安全保护开启，再打开 EXE。每次明确运行都会请求当前用户的 Lanlet 实例打开《冲洗小猪》。当前交付件没有 Authenticode 签名；若策略阻止运行，请报告结果，不要绕过保护。</p>
-<!--WINDOWS_PIG_FACTS-->
-
-<h2 id="invite">打开邀请</h2>
-<ol>
-  <li>与主持端连接同一个 Wi-Fi 或个人热点。</li>
-  <li>在浏览器打开邀请地址或扫描二维码。不要把地址换成 <code>127.0.0.1</code>；这个地址始终指当前手里的设备。</li>
-  <li>主持端保持作品运行，手机保持唤醒。公共 Wi-Fi 可能隔离设备；个人热点通常更容易排查。</li>
-</ol>
-<p>如果希望主持端离开后仍能保留作品，请索要作品文件，而不是邀请。</p>
-
-<h2 id="desktop">在桌面打开作品</h2>
-<h3>Windows 或 Linux 图形客户端</h3>
-<p>Windows 运行核验过的标准文件 <code>Lanlet-Windows-x64-0.4.7.exe</code>，在<strong>本机</strong>作品库导入作品文件。Linux 解压 <code>Lanlet-Linux-x64-0.4.7.tar.gz</code>，运行 <code>./Launch-Lanlet</code>，再从作品库导入。</p>
-<p>小猪首启版的行为不同：每次明确运行 <code>Lanlet-PigWash-Windows-x64-0.4.7.exe</code> 都会请求 Lanlet 打开《冲洗小猪》；<code>Lanlet-PigWash-Linux-x64-0.4.7.tar.gz</code> 只在全新资料库首次使用时打开小猪。返回作品库即可导入其他作品。</p>
-
-<h3>创作 CLI</h3>
-<p>即使没有可用的图形客户端，CLI 也能导入并运行收到的作品。下面假定 CLI 与 <code>received-work.lanlet</code> 位于当前目录。</p>
-
-<h4>Linux x64</h4>
-<!--LINUX_ACTION-->
-<pre><code>chmod +x ./lanlet-linux-x64
-./lanlet-linux-x64 install ./received-work.lanlet
-./lanlet-linux-x64 serve --port 0</code></pre>
-
-<h4>Windows x64 PowerShell</h4>
-<!--WINDOWS_ACTION-->
-<pre><code>.\lanlet-windows-x64.exe install .\received-work.lanlet
-.\lanlet-windows-x64.exe serve --port 0</code></pre>
-<p>打开 CLI 输出的目录地址，再选择作品。浏览器或防火墙提示针对本机 Host 连接；只允许自己计划使用的网络范围。</p>
-
-<h2>离线、进度与转交</h2>
-<ul>
-  <li>自包含作品可以离线运行；外部字体、API、脚本或媒体仍依赖原来的网络服务。</li>
-  <li>个人进度留在当前浏览器配置中。转发或导出程序不会转发个人进度。</li>
-  <li>文件让接收者取得可导入的副本；邀请只提供对正在运行的 Host 的临时浏览器访问。</li>
-</ul>
-
-<h2>仍然无法使用？</h2>
-<p>记录 Lanlet 版本、作品文件名和版本、设备或操作系统、预期结果、实际结果与最短复现步骤。发帖前移除邀请地址、私有路径与个人信息。</p>
-<!--SUPPORT_ACTION-->

@@ -1,66 +1,42 @@
-<div id="open" class="notice">
-  <strong>Start with what you received.</strong>
-  <p><a href="#file">Work file</a> · <a href="#installer">Game installer</a> · <a href="#invite">Invitation</a> · <a href="#desktop">Desktop CLI</a></p>
-  <p><strong>A work file</strong> imports a copy into Lanlet. <strong>A game installer</strong> installs or launches Lanlet with a bundled work. <strong>An invitation</strong> only joins another device’s running Host.</p>
+<div class="wrap help-page">
+  <div class="help-title" id="open"><h1>Open an app from a friend.</h1><p>Start with what they sent you. It might be an app file, an installer or an invitation.</p></div>
+  <div class="help-layout">
+    <nav class="help-index" aria-label="Help topics">
+      <a href="#file">App file</a><a href="#installer">Game installer</a><a href="#invite">Invite link or QR code</a><a href="#desktop">Open on a computer</a><a href="#support">Get help</a>
+    </nav>
+    <div class="help-articles guide-body">
+      <section id="file">
+        <h2>I have a .lanlet or .zip file</h2>
+        <p>This is a copy of the app you can keep. Save the file to your device and leave the package zipped.</p>
+        <h3>Open it on Android</h3>
+        <ol><li>Tap the file and choose <strong>Open with Lanlet</strong>.</li><li>Check the name and version, then confirm the import. The app will appear in your library under <strong>Local</strong>.</li></ol>
+        <details class="guide-fold"><summary>Lanlet doesn’t appear under “Open with”</summary><p>If Lanlet is installed, open the <strong>Local</strong> tab, choose Import and select the file you saved. If you still need Lanlet, check the Android download below.</p><!--ANDROID_ACTION--></details>
+        <p><a href="#desktop">Open it on Windows or Linux →</a></p>
+      </section>
+      <section id="installer">
+        <h2>I have a game installer</h2>
+        <p>If your friend sent an official installer with Pig Wash included, you can install or run it directly. Check the file and its source first.</p>
+        <details class="guide-fold"><summary>Android · APK</summary><p>Tap the APK and follow the Android prompts. A fresh installation opens the game. Next time, find it under <strong>Local</strong>. This file uses a test signing certificate. If Android detects a different signer during an update, keep your current installation and progress.</p><!--ANDROID_PIG_FACTS--></details>
+        <details class="guide-fold"><summary>Windows · EXE</summary><p>Run the Pig Wash EXE to open the game. This file is currently unsigned. If Windows blocks it, keep your security settings and <a href="#support">report the problem</a>.</p><!--WINDOWS_PIG_FACTS--></details>
+      </section>
+      <section id="invite">
+        <h2>I have a link or QR code</h2>
+        <ol><li>Join the same Wi-Fi network or personal hotspot as your friend.</li><li>Open their invitation link in a browser or scan the QR code.</li><li>Ask your friend to keep the app running while you use it together.</li></ol>
+        <details class="guide-fold"><summary>The invitation won’t open</summary><p>Use the invitation address shown on your friend’s device. An address starting with <code>127.0.0.1</code> only works on their device. Public Wi-Fi can block connections between devices. Try a personal hotspot.</p></details>
+        <p>If you want to keep using the app after your friend leaves, ask them for the app file.</p>
+      </section>
+      <section id="desktop">
+        <h2>Open an app on a computer</h2>
+        <p>If you already have the desktop client, start Lanlet and import the app from the <strong>Local</strong> tab. Run the standard EXE on Windows. On Linux, extract the client archive and run <code>./Launch-Lanlet</code>.</p>
+        <p>To use the command-line tool, save it in the same folder as the app and open a terminal there. Replace <code>received-work.lanlet</code> with the name of your file.</p>
+        <!--OPEN_COMMANDS-->
+        <p>Open the local address printed in the terminal and choose the app. Keep the terminal open while you use it.</p>
+      </section>
+      <section id="support">
+        <h2>Still need a hand?</h2>
+        <p>Tell us your device, the name of the app and where you got stuck. Keep account details, private files and local addresses to yourself.</p>
+        <!--SUPPORT_ACTION-->
+      </section>
+    </div>
+  </div>
 </div>
-
-<h2 id="file">Open a work file on Android</h2>
-<h3>If Lanlet is already installed</h3>
-<ol>
-  <li>Tap the received file and choose <strong>Open with Lanlet</strong>.</li>
-  <li>Check the app name and version, confirm the import, then open it.</li>
-  <li>If Android does not offer Lanlet, save the file first. In Lanlet, open the <strong>Local</strong> library tab and select the saved file.</li>
-</ol>
-<p>Opening a newer file with the same app ID updates that app. Its browser storage is reused, but the app itself is responsible for migrating old data. Keep a backup before removing Lanlet: uninstalling removes installed apps and Host shared files.</p>
-
-<h3>If Lanlet is not installed</h3>
-<p>Get the verified Android client first, install it using Android’s prompts, then return to the received app file. Current Android handoffs use test signing, so an update must have a compatible signing certificate.</p>
-<!--ANDROID_ACTION-->
-
-<h2 id="installer">If you received a game installer</h2>
-<h3>Android <code>Lanlet-Pig-Wash-0.4.5.apk</code></h3>
-<p>Verify the file, tap the APK and follow Android’s install prompt. On a fresh installation, it opens Pig Wash after the local Host is ready. Later, choose the work on the <strong>Local</strong> library tab. If Android refuses an update because the signer differs, stop rather than uninstalling and losing local content.</p>
-<!--ANDROID_PIG_FACTS-->
-
-<h3>Windows <code>Lanlet-PigWash-Windows-x64-0.4.7.exe</code></h3>
-<p>Verify the file, keep Windows security protections enabled, then open the EXE. Each explicit launch asks the current user’s Lanlet instance to open Pig Wash. This handoff is not Authenticode signed; report a policy block instead of bypassing it.</p>
-<!--WINDOWS_PIG_FACTS-->
-
-<h2 id="invite">Open an invitation</h2>
-<ol>
-  <li>Join the same Wi-Fi or personal hotspot as the host.</li>
-  <li>Open the invitation URL or scan its QR code in a browser. Do not replace its address with <code>127.0.0.1</code>; that address means the device you are holding.</li>
-  <li>Keep the host app running and the host phone awake. Public Wi-Fi may isolate devices; a personal hotspot is usually easier to diagnose.</li>
-</ol>
-<p>If you want a copy you can keep after the host leaves, ask for the app file instead of an invitation.</p>
-
-<h2 id="desktop">Open a work on desktop</h2>
-<h3>Graphical Windows or Linux app</h3>
-<p>On Windows, run the verified standard file <code>Lanlet-Windows-x64-0.4.7.exe</code>, open the <strong>Local</strong> library and import the work file. On Linux, extract <code>Lanlet-Linux-x64-0.4.7.tar.gz</code>, run <code>./Launch-Lanlet</code>, then import from the library.</p>
-<p>The Pig-first files behave differently: <code>Lanlet-PigWash-Windows-x64-0.4.7.exe</code> asks Lanlet to open Pig Wash every time it is explicitly launched; <code>Lanlet-PigWash-Linux-x64-0.4.7.tar.gz</code> opens Pig Wash only on first use of a fresh profile. Return to the library to import another work.</p>
-
-<h3>Creator CLI</h3>
-<p>The CLI can import and host a received work even when no graphical client is available. The commands below assume the CLI and <code>received-work.lanlet</code> are in the current directory.</p>
-
-<h4>Linux x64</h4>
-<!--LINUX_ACTION-->
-<pre><code>chmod +x ./lanlet-linux-x64
-./lanlet-linux-x64 install ./received-work.lanlet
-./lanlet-linux-x64 serve --port 0</code></pre>
-
-<h4>Windows x64 PowerShell</h4>
-<!--WINDOWS_ACTION-->
-<pre><code>.\lanlet-windows-x64.exe install .\received-work.lanlet
-.\lanlet-windows-x64.exe serve --port 0</code></pre>
-<p>Open the directory URL printed by the CLI, then choose the app. A browser warning or firewall prompt is about the local Host connection; allow only the network scope you intend to use.</p>
-
-<h2>Offline, progress and forwarding</h2>
-<ul>
-  <li>A self-contained app can run offline. External fonts, APIs, scripts or media still require their original network services.</li>
-  <li>Personal progress stays in the current browser profile. Forwarding or exporting the program does not forward that progress.</li>
-  <li>A file gives the recipient an installable copy. An invitation gives temporary browser access to a running Host.</li>
-</ul>
-
-<h2>Still stuck?</h2>
-<p>Record the Lanlet version, the app filename and version, device or operating system, what you expected, what happened, and the smallest reproducible steps. Remove invitation URLs, private paths and personal data before posting.</p>
-<!--SUPPORT_ACTION-->

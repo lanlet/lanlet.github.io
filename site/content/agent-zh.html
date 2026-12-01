@@ -1,70 +1,51 @@
-<noscript><p><a href="/kit/example.md">查看完整的两文件示例</a></p></noscript>
-<section class="prompt" hidden data-score-example data-saved="已保存在这台设备。" data-memory="浏览器存储不可用；本页关闭前仍可计分。">
-  <label for="score-name"><strong>小工具名称</strong></label>
-  <p><input id="score-name" data-score-name maxlength="60" value="厨房计分器" autocomplete="off"></p>
-  <h2 data-score-title>厨房计分器</h2>
-  <p><output data-score-output aria-live="polite">0</output></p>
-  <div class="actions">
-    <button class="button" type="button" data-score-add>加一分</button>
-    <button class="button light" type="button" data-score-reset>归零</button>
-  </div>
-  <p class="fine" data-score-status aria-live="polite">正在检查浏览器存储……</p>
-  <button class="button signal" type="button" data-score-download>保存我的可编辑 HTML</button>
-  <p class="fine">名称只留在当前浏览器，不会上传。在桌面浏览器打开保存的文件即可使用或编辑，也可以把 HTML 文件发给别人；全新副本从零开始。</p>
-  <p class="fine">需要变成 Lanlet 作品时，把保存的文件改名为 <code>index.html</code>，在 <code>manifest.json</code> 中填写自己的稳定 ID 与名称，再按<a href="/kit/example.md">两文件源码</a>和<a href="/kit/start.zh.md">中文快速指南</a>打包。保留个性化后的 HTML，不要换回原始示例。</p>
-  <!--SCORE_SOURCE-->
-</section>
+<div class="wrap creator-page">
+  <section class="maker-hero" data-score-example data-saved="分数保存在本机" data-memory="当前浏览器仅在本页打开时保留分数">
+    <div class="maker-intro">
+      <h1>做个计分器，<br>送给朋友。</h1>
+      <p>点一下就记一分。给它起个名字，保存下来，下次打球时和朋友一起用。</p>
+    </div>
+    <div class="maker-stage" data-interactive hidden>
+      <div class="score-pad">
+        <label for="score-name">计分器名称</label>
+        <input data-score-name id="score-name" maxlength="60" value="周末球局" autocomplete="off">
+        <div class="score-board"><span id="score-label">当前分数</span><output data-score-output aria-labelledby="score-label" aria-live="polite">0</output></div>
+        <div class="score-actions"><button type="button" data-score-add>加一分</button><button type="button" data-score-reset>归零</button></div>
+        <p data-score-status></p>
+      </div>
+    </div>
+    <div class="maker-save">
+      <button class="button" type="button" data-score-download data-interactive hidden>保存我的计分器</button>
+      <p class="maker-caption">保存为 HTML 文件。用桌面浏览器打开，朋友就能从零开始记分。</p>
+      <noscript><a href="/kit/example.md">查看计分器的完整源码</a></noscript>
+    </div>
+    <!--SCORE_SOURCE-->
+  </section>
 
-<h2>复用真实的两文件示例</h2>
-<ol>
-  <li>打开<a href="/kit/example.md">完整计分按钮源码</a>，把两个代码块分别保存为 <code>app/manifest.json</code> 与 <code>app/index.html</code>。</li>
-  <li>进入 <code>app/</code>，制作 ZIP 兼容的 Lanlet 文件并检查压缩包：</li>
-</ol>
-<pre><code>python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html
-python3 -m zipfile -t ../example.score-button-1.0.0.lanlet</code></pre>
-<p>这一步不需要 Lanlet CLI 就能产生功能包字节，但不能证明目标客户端可以导入或运行。继续按<a href="/kit/start.zh.md">中文快速指南</a>验证导入、存档、同 ID 更新、导出与全新接收者。</p>
+  <section class="guide-spread" id="prompt">
+    <div class="guide-heading"><h2>想做别的？<br>把想法告诉 AI。</h2><p>可以从这段话开始，把玩法换成你自己的主意。</p></div>
+    <div class="prompt-sheet">
+      <p id="prompt-text" tabindex="-1">帮我做一个两人共用一部手机的乒乓球计分器。每人一个加分按钮，可以撤销上一分，关掉再打开还能继续记分。请阅读 https://lanlet.org/kit/start.zh.md ，把网页和用到的资源打包成可离线打开的 Lanlet 作品。试用后，把作品文件和打开方法一起交给我。</p>
+      <div class="copy-actions"><button type="button" hidden data-copy-prompt>复制提示词</button><span role="status" data-copy-status data-copied="已复制" data-selected="已选中文字，可使用系统的复制操作。"></span></div>
+    </div>
+  </section>
 
-<h2>有创作 CLI 时完成端到端验证</h2>
-<p>下载所在平台准确的 CLI 文件，按<a href="/catalog.json">资源清单</a>核对 SHA-256，再运行完整检查。只有准确制品配置了官方 Release，本站才会显示文件链接。</p>
-
-<details><summary>Linux x64：<code>lanlet-linux-x64</code></summary>
-<!--LINUX_ACTION-->
-<pre><code>chmod +x ./lanlet-linux-x64
-./lanlet-linux-x64 pack app example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 check example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 --data test-library install example.score-button-1.0.0.lanlet
-./lanlet-linux-x64 --data test-library serve --port 0</code></pre>
-</details>
-
-<details><summary>Windows x64：<code>lanlet-windows-x64.exe</code></summary>
-<!--WINDOWS_ACTION-->
-<pre><code>.\lanlet-windows-x64.exe pack app example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe check example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe --data test-library install example.score-button-1.0.0.lanlet
-.\lanlet-windows-x64.exe --data test-library serve --port 0</code></pre>
-</details>
-
-<details>
-  <summary>可选：给 AI 一项具体任务</summary>
-  <div class="prompt">
-    <p>打开 https://lanlet.org/kit/start.zh.md 与 https://lanlet.org/kit/example.md。以两文件计分按钮为起点，制作一个两人共用一台手机、先得 11 分的乒乓球记分器。为双方各加一个按钮，支持撤销上一分，刷新后保留当前比分。把运行时资源全部放入功能包，使用新的稳定作品 ID。完成打包，用可用的 Lanlet CLI 校验，实测刷新及从 1.0.0 更新到 1.0.1，最后报告文件 SHA-256、实际测试环境与未能验证的条件。不要声称提供多人联机或远程 API。</p>
-  </div>
-</details>
-
-<h2>有价值的交付应当包含</h2>
-<ul>
-  <li>可导入文件、稳定 ID、版本与 SHA-256。</li>
-  <li>代码和素材的权利与署名，以及所有网络要求。</li>
-  <li>主要操作、断网刷新、存档、同 ID 更新与全新接收者配置的真实结果。</li>
-  <li>明确写出未验证条件，不用猜测补全。</li>
-</ul>
-
-<details>
-  <summary>进阶：兼容客户端、Host 与发现</summary>
-  <p>制作兼容导入器时阅读<a href="/kit/spec/pack.md">包格式</a>与<a href="/kit/manifest.schema.json">清单字段</a>。只有作品需要共享文件、WebSocket 或主持行为时才阅读 <a href="/kit/spec/host.md">Host 接口</a>；只有需要发现附近节点时才阅读<a href="/kit/spec/discovery.md">发现协议</a>。<a href="https://github.com/lanlet/lanlet">公开产品源码仓库</a>是产品构建与测试的准确入口。整体客户端派生版本必须替换应用身份、品牌与签名配置，不得表述为官方发行版。</p>
-</details>
-
-<h2>提问与可复现问题</h2>
-<p>遇到真实故障时，附上 CLI 或客户端版本、作品 ID 与版本、操作系统、准确命令、输出以及最小安全复现。不要附带第三方二进制或私密数据。</p>
-<!--SUPPORT_ACTION-->
+  <section class="guide-spread" id="share">
+    <div class="guide-heading"><h2>分享我的创作</h2><p>把做好的网页打成一份文件。朋友收到的是作品，自己的使用记录留在各自的设备上。</p></div>
+    <div class="guide-body">
+      <h3>准备作品文件夹</h3>
+      <p>将网页和用到的图片、字体、脚本放进 <code>app/</code>，保留原有目录结构。如果用的是刚才的计分器，把保存的 HTML 放进去，改名为 <code>index.html</code>。</p>
+      <p>照着<a href="/kit/example.md">两文件示例</a>添加 <code>manifest.json</code>，填上自己的作品名、固定 ID、版本和入口网页。以后更新时沿用这个 ID。</p>
+      <h3>打包，在自己的设备上试一次</h3>
+      <p>选择电脑系统，把命令行工具下载到 <code>app/</code> 的上一级目录。在这里打开终端，运行以下命令。</p>
+      <!--PACK_COMMANDS-->
+      <p>打开终端显示的本机地址，选择作品。试一试主要功能，断开互联网后刷新，确认图片、声音和进度都如你所愿。</p>
+      <h3>把文件发给朋友</h3>
+      <p>通过聊天附件、U 盘或你们习惯的方式发送 <code>my-app.lanlet</code>，附上<a href="/docs/#open">打开方法</a>。接收者先将文件存到设备，再用 Lanlet 导入。</p>
+      <details class="guide-fold"><summary>更多创作资料</summary>
+        <p><a href="/kit/start.zh.md">完整打包指南</a> · <a href="/kit/spec/pack.md">作品包格式</a> · <a href="/kit/manifest.schema.json">清单字段</a> · <a href="/kit/spec/host.md">Host 接口</a> · <a href="/kit/spec/discovery.md">设备发现</a></p>
+        <p><a href="https://github.com/lanlet/lanlet">Lanlet 产品源码</a></p>
+      </details>
+    </div>
+  </section>
+</div>
 <script src="/kit/score-example.js" defer></script>

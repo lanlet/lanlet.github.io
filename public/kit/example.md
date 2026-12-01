@@ -19,20 +19,35 @@ Create an empty directory named `app`. Save the following two files inside it wi
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>计分按钮 · Score button</title>
 <style>
-  body { max-width: 32rem; margin: 3rem auto; padding: 1rem; font: 1.25rem system-ui; }
-  output { display: block; font-size: 4rem; margin-block: 1rem; }
-  button { padding: .65rem 1.5rem; font: inherit; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fafaf8; color: #faf7ff; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(22rem, calc(100% - 2rem)); padding: 1.7rem; background: #2d293e; border-radius: 1rem; box-shadow: 0 15px 32px -20px #33264a90; }
+  h1 { margin: 0; padding-bottom: .6rem; border-bottom: 1px solid #61576e; font-size: 1.4rem; font-weight: 550; overflow-wrap: anywhere; }
+  output { display: block; padding: 1rem 0; font-size: 4.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .controls { display: grid; grid-template-columns: 1.6fr 1fr; gap: .55rem; }
+  button { min-height: 44px; padding: .5rem; border: 1px solid #665c72; border-radius: 6px; background: #393247; color: #ebe5f4; font: inherit; cursor: pointer; }
+  #point { background: #ded4ff; color: #332947; border-color: #ded4ff; }
+  button:focus-visible { outline: 2px solid #c7b8ff; outline-offset: 3px; }
+  #status { margin: .85rem 0 0; color: #c6bdd9; font-size: .78rem; }
 </style>
 <main>
   <h1>计分按钮 · Score button</h1>
-  <output id="score" aria-live="polite">0</output>
-  <button type="button" id="point">加一分 · Add a point</button>
-  <button type="button" id="reset">归零 · Reset</button>
-  <p id="status" aria-live="polite"></p>
+  <output id="score" aria-label="Score" aria-live="polite">0</output>
+  <div class="controls">
+    <button type="button" id="point">加一分</button>
+    <button type="button" id="reset">归零</button>
+  </div>
+  <p id="status"></p>
 </main>
 <script>
   const score = document.querySelector("#score")
   const status = document.querySelector("#status")
+  const isEnglish = document.documentElement.lang === "en"
+  score.setAttribute("aria-label", isEnglish ? "Score" : "当前分数")
+  if (isEnglish) {
+    document.querySelector("#point").textContent = "Add a point"
+    document.querySelector("#reset").textContent = "Reset"
+  }
   let points = 0
   let canSave = true
   try {
@@ -44,8 +59,8 @@ Create an empty directory named `app`. Save the following two files inside it wi
   const render = () => {
     score.textContent = points
     status.textContent = canSave
-      ? "已保存在这台设备 · Saved on this device"
-      : "无法保存；关闭前仍可计分 · Works until this page closes"
+      ? (isEnglish ? "Score saved on this device" : "分数保存在本机")
+      : (isEnglish ? "Score lasts until this page closes" : "当前分数仅在本页打开时保留")
   }
   const save = () => {
     if (canSave) {

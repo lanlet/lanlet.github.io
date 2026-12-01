@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "tools/build_site.py"
@@ -57,13 +57,28 @@ class SiteTests(unittest.TestCase):
             pages[page] = document
         for page, document in pages.items():
             for ref in document.refs:
-                path, _, anchor = ref.partition("#")
+                parsed = urlsplit(ref)
+                path, anchor = parsed.path, parsed.fragment
                 target = (self.output / path.lstrip("/")) if path else page
                 if target.is_dir():
                     target = target / "index.html"
                 self.assertTrue(target.is_file(), (page, ref))
                 if anchor and target in pages:
                     self.assertIn(anchor, pages[target].ids, (page, ref))
+
+    def test_home_narrative_and_share_destinations(self):
+        for prefix, title, works, create in (
+            ("", "软件，也可以像文件一样分享。", "小小的创意，大大的乐趣。", "有个想法？把它做出来。"),
+            ("/en", "Share software like a file.", "Little ideas. A lot of fun.", "Have an idea? Make it real."),
+        ):
+            home = (self.output / prefix.strip("/") / "index.html").read_text()
+            main = home.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+            self.assertIn(title, main.replace("<span>", "").replace("</span>", ""))
+            self.assertLess(main.index("hero-actions"), main.index("visitor-shortcuts"))
+            self.assertLess(main.index("visitor-shortcuts"), main.index(works))
+            self.assertLess(main.index(works), main.index(create))
+            self.assertEqual(main.count(f'href="{prefix}/agent/#share"'), 2)
+            self.assertIn(f'href="{prefix}/agent/"', main[main.index(create):])
 
     def test_no_software_artifacts_or_download_links(self):
         forbidden = {
@@ -184,7 +199,7 @@ class SiteTests(unittest.TestCase):
             (self.output / "en/download/index.html").read_text(),
         )
         contribute = (self.output / "docs/contribute/index.html").read_text()
-        self.assertIn("本次构建未配置产品源码入口", contribute)
+        self.assertIn('href="/llms.txt"', contribute)
         self.assertIn("https://github.com/lanlet/lanlet", contribute)
         privacy_zh = (self.output / "docs/privacy/index.html").read_text()
         privacy_en = (self.output / "en/docs/privacy/index.html").read_text()
@@ -343,10 +358,9 @@ class SiteTests(unittest.TestCase):
                 )
             )
             home = (output / "index.html").read_text()
-            self.assertIn("https://github.com/lanlet/community-site", home)
-            self.assertIn("https://github.com/lanlet/lanlet", home)
-            self.assertIn("官网源码", home)
-            self.assertIn("产品源码", home)
+            self.assertIn('href="/docs/contribute/"', home)
+            self.assertIn("开源项目", home)
+            self.assertNotIn('href="/catalog.json"', home)
             self.assertNotIn("官方 Release 尚未公布", home)
             home_en = (output / "en/index.html").read_text()
             self.assertIn('href="/en/works/pig-wash/"', home_en)
@@ -356,6 +370,7 @@ class SiteTests(unittest.TestCase):
             contribute_en = (output / "en/docs/contribute/index.html").read_text()
             self.assertIn("https://github.com/lanlet/lanlet", contribute)
             self.assertIn("https://github.com/lanlet/lanlet", contribute_en)
+            self.assertIn("https://github.com/lanlet/community-site", contribute)
             self.assertIn("产品源码仓库", contribute)
             self.assertIn("Product source repository", contribute_en)
             downloads = (output / "download/index.html").read_text()

@@ -38,13 +38,13 @@ def link(path, fragment, label, lang, style="textlink"):
     return f'<a class="{style}" href="{url(path, lang)}#{esc(fragment)}">{label}</a>'
 
 
-def asset_link(site, item, label, lang):
+def asset_link(site, item, label, lang, style="button"):
     rehearsal = (
         t("（本地演练）", " (local rehearsal)", lang)
         if site.args.preview_release_base
         else ""
     )
-    return f'<a class="button light" href="{esc(item["releaseUrl"])}">{esc(label + rehearsal)}</a>'
+    return f'<a class="{style}" href="{esc(item["releaseUrl"])}">{esc(label + rehearsal)}</a>'
 
 
 def runtime_for(site, pack, platform):
@@ -74,275 +74,268 @@ def available_platforms(site, pack):
     ]
 
 
+DESCRIPTIONS = {
+    "pig-wash": (
+        "把一只泥巴小猪洗得干干净净。",
+        "Wash a muddy little pig, one patch at a time.",
+    ),
+    "gomoku": (
+        "和身边的朋友来一局。",
+        "Sit down with a friend and line up five in a row.",
+    ),
+    "file-album": (
+        "手机和电脑之间，随手传个文件。",
+        "Send a file from your phone to your computer.",
+    ),
+    "live-im": (
+        "连上同一个 Wi-Fi，就能和身边的人聊天。",
+        "Chat with people on the same Wi-Fi, even without internet.",
+    ),
+    "snake-solo": (
+        "随时随地，玩上一局。",
+        "Pick up a quick game of Snake, even offline.",
+    ),
+}
+
+PLAY_TIPS = {
+    "pig-wash": (
+        "按住水枪，慢慢扫过小猪身上的泥巴。戴上耳机，还能听见水声。",
+        "Hold the sprayer and follow each muddy patch. Put on headphones to hear the water.",
+    ),
+    "gomoku": (
+        "在同一个 Wi-Fi 或热点上邀请朋友，轮流落子，先把五颗棋子连成一线的人获胜。",
+        "Invite a friend on the same Wi-Fi or hotspot. Take turns placing stones and be the first to line up five.",
+    ),
+    "file-album": (
+        "在一台设备上打开传送站，邀请同一网络中的另一台设备加入。选好文件，就能在对方的页面里取走。",
+        "Open Transfer station on one device, then invite another on the same network. Choose a file on one and pick it up on the other.",
+    ),
+    "live-im": (
+        "在同一个 Wi-Fi 或热点上开一个聊天室。朋友用浏览器打开邀请地址，就能加入对话。",
+        "Start a room on your Wi-Fi or hotspot. A friend can join the conversation by opening the invitation in a browser.",
+    ),
+    "snake-solo": (
+        "在手机上滑动，或在电脑上用方向键转弯，收集光点。",
+        "Swipe on a phone or steer with the arrow keys on a computer to collect the glowing dots.",
+    ),
+}
+
+
+def work_description(pack, lang):
+    copy = DESCRIPTIONS.get(pack["id"])
+    return t(*copy, lang) if copy else localized(pack["description"], lang)
+
+
+def work_art(pack, lang, eager=False):
+    name = esc(localized(pack["name"], lang))
+    key = pack["id"]
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    if key == "pig-wash":
+        frames = (
+            ("mud", "小猪身上沾满泥巴", "The pig covered in mud"),
+            (
+                "rinse",
+                "水枪冲开小猪背上的泥巴",
+                "The water jet washing mud off the pig",
+            ),
+        )
+        images = "".join(
+            f'<img src="/media/pig-wash-1.0.2-{frame}.jpg" alt="{t(zh, en, lang)}" width="720" height="1280" {loading}>'
+            for frame, zh, en in frames
+        )
+    else:
+        images = f'<img src="{esc(pack["image"])}" alt="{t(name + "界面", name + " screenshot", lang)}" width="1000" height="800" {loading}>'
+    return f'<div class="work-art art-{esc(key)}">{images}</div>'
+
+
 def work_actions(site, pack, lang):
-    """Never infer an available pack from an available client (or vice versa)."""
-    rows = []
+    routes = []
     missing = []
+    name = esc(localized(pack["name"], lang))
     for platform, label in PLATFORMS:
-        is_cli = False
         runtime, kind = runtime_for(site, pack, platform)
+        if not runtime:
+            missing.append(label)
+            continue
         if kind == "pig":
-            action = asset_link(
-                site,
-                runtime,
-                t(f"下载 {label} 小猪版", f"Get Pig Wash for {label}", lang),
-                lang,
-            )
-            note = t(
-                "已含游戏；安装后打开。", "Includes the game; install and open.", lang
-            )
-            if platform == "android":
-                note = t(
-                    "测试签名。全新安装后自动进入小猪；更新后从作品库打开。",
-                    "Test-signed. Fresh installs open Pig Wash; after an update, open it from the library.",
+            action = t(f"下载 {label} 小猪版", f"Get Pig Wash for {label}", lang)
+            note = {
+                "android": t(
+                    "测试签名。全新安装后打开小猪游戏。",
+                    "Test-signed. A fresh install opens Pig Wash.",
                     lang,
-                )
-            elif platform == "windows":
-                note = t(
-                    "未签名。运行 EXE 即打开小猪。",
+                ),
+                "windows": t(
+                    "未签名。运行 EXE 打开小猪游戏。",
                     "Unsigned. Run the EXE to open Pig Wash.",
                     lang,
-                )
-            else:
-                note = t(
-                    "解压并启动。全新资料库首次进入小猪；之后从作品库打开。",
-                    "Extract and launch. A fresh profile opens Pig Wash; later, open it from the library.",
-                    lang,
-                )
-            if pack["id"] != "pig-wash":
-                note += (
-                    t(
-                        " 此版本也已包含本作品；返回作品库，选择",
-                        " This edition also includes this work; return to the library and select ",
-                        lang,
-                    )
-                    + localized(pack["name"], lang)
-                    + t("。", ".", lang)
-                )
-        elif kind == "preinstalled":
-            action = asset_link(
-                site,
-                runtime,
-                t(
-                    f"下载 {label} 客户端（已含作品）",
-                    f"Get {label} client (work included)",
+                ),
+                "linux": t(
+                    "解压并启动。首次使用时打开小猪游戏。",
+                    "Extract and launch. A fresh profile opens Pig Wash.",
                     lang,
                 ),
+            }[platform]
+            if pack["id"] != "pig-wash":
+                note += t(
+                    f" 返回作品库即可打开{name}。",
+                    f" To open {name}, return to the library and select it.",
+                    lang,
+                )
+        elif kind == "preinstalled":
+            action = t(
+                f"下载 {label} 版（内含作品）",
+                f"Get {label} client (work included)",
                 lang,
             )
             note = t(
-                "安装后从作品库打开，无需另下作品包。",
-                "Install and open the work from the library; no separate pack needed.",
+                "在作品库里打开，无需另下作品包。",
+                "Open it in the library; no separate pack needed.",
                 lang,
             )
-            if platform == "android":
-                note += t(
-                    " 当前客户端使用测试签名。", " The client is test-signed.", lang
-                )
-            elif platform == "windows":
-                note += t(" 当前文件未签名。", " The file is unsigned.", lang)
-        elif kind in {"client", "cli"}:
-            is_cli = kind == "cli"
-            action = asset_link(
-                site,
-                runtime,
-                t(
-                    f"下载 {label}" + (" 命令行工具" if is_cli else " 客户端"),
-                    f"Get {label}" + (" CLI" if is_cli else " client"),
-                    lang,
-                ),
-                lang,
+        else:
+            action = (
+                t(f"下载 {label} 命令行工具", f"Get {label} CLI", lang)
+                if kind == "cli"
+                else t(f"下载 {label} 客户端", f"Get the {label} app", lang)
             )
             note = (
                 t(
-                    "下载上方作品包，按命令行步骤导入并运行。",
-                    "Get the pack above, then import and run it with the CLI steps.",
+                    "与作品包保存在同一文件夹。",
+                    "Save it in the same folder as the pack.",
                     lang,
                 )
-                if is_cli
+                if kind == "cli"
                 else t(
-                    "下载上方作品包，导入客户端。",
-                    "Get the pack above and import it into the client.",
-                    lang,
+                    "安装后导入作品包。", "Install Lanlet, then import the pack.", lang
                 )
             )
-            if platform == "android":
-                note += t(
-                    " 当前客户端使用测试签名。", " The client is test-signed.", lang
-                )
-            elif platform == "windows":
-                note += t(" 当前文件未签名。", " The file is unsigned.", lang)
-        else:
-            missing.append(label)
-            continue
-        help_anchor = "open" if platform == "android" else "desktop"
-        guide = link("docs", help_anchor, t("打开步骤", "Opening steps", lang), lang)
-        if is_cli:
-            guide = link(
+        if kind != "pig":
+            if platform == "windows":
+                note += t(" 此文件未签名。", " This file is unsigned.", lang)
+            elif platform == "android":
+                note += t(" 当前为测试签名。", " This build is test-signed.", lang)
+        guide = (
+            link(
                 "works/" + pack["id"],
                 "run-" + platform,
-                t("此作品的运行命令", "Commands for this work", lang),
+                t("运行命令", "Run commands", lang),
                 lang,
             )
-        rows.append(
-            f'<div class="work-route">{action}<p class="fine">{note} {guide}</p></div>'
-        )
-    if not rows:
-        unavailable = (
-            t(
-                "安卓、Windows 和 Linux 目前都没有公开游戏下载。",
-                "No public game download is available for Android, Windows or Linux yet.",
-                lang,
-            )
-            if pack["id"] == "pig-wash" and not pack.get("releaseUrl")
-            else t(
-                "Android、Windows 和 Linux 暂无可直接运行本作品的下载。",
-                "No ready-to-run download is available for Android, Windows or Linux yet.",
+            if kind == "cli"
+            else link(
+                "docs",
+                "open" if platform == "android" else "desktop",
+                t("打开步骤", "How to open", lang),
                 lang,
             )
         )
-        rows.append('<p class="notice">' + unavailable + "</p>")
-    elif missing:
-        rows.append(
-            '<p class="fine">'
-            + t("暂无可直接运行的下载：", "No ready-to-run download for: ", lang)
-            + ", ".join(missing)
-            + "</p>"
+        routes.append(
+            f"<li>{asset_link(site, runtime, action, lang, 'work-file-link')}<p>{note} {guide}</p></li>"
         )
-    if pack.get("releaseUrl"):
-        pack_action = asset_link(
-            site,
-            pack,
-            t("已有 Lanlet：下载作品包", "Have Lanlet? Get the pack", lang),
-            lang,
+
+    has_pack = bool(pack.get("releaseUrl"))
+    has_routes = bool(routes)
+    owner_help = link(
+        "docs", "open", t("打开朋友发来的文件", "Open a file from a friend", lang), lang
+    )
+    if has_pack:
+        primary = asset_link(site, pack, t("下载作品包", "Download pack", lang), lang)
+        offer = f'<div class="work-cta">{primary}<span>{t("用 Lanlet 打开", "Opens in Lanlet", lang)}</span></div>'
+    elif not has_routes:
+        state = (
+            t("游戏暂未开放下载。", "No public game download yet.", lang)
+            if pack["id"] == "pig-wash"
+            else t("作品暂未开放下载。", "No ready-to-run download yet.", lang)
         )
+        offer = f'<p class="work-state">{state}</p>'
+        if pack["id"] == "pig-wash":
+            offer += f'<div class="work-cta"><a class="button secondary" href="#gameplay">{t("看玩法录像", "Watch gameplay", lang)}</a></div>'
     else:
-        pack_action = (
-            '<p class="fine">'
+        offer = ""
+
+    if routes:
+        summary = t("选择设备下载 Lanlet", "Choose a Lanlet download", lang)
+        if missing:
+            routes.append(
+                '<li class="work-small">'
+                + t("暂未开放下载", "Not yet available", lang)
+                + " · "
+                + " / ".join(missing)
+                + "</li>"
+            )
+        if not has_pack:
+            routes.append(
+                '<li class="work-small">'
+                + t(
+                    "独立作品包暂未开放下载。",
+                    "Standalone pack: no public download yet.",
+                    lang,
+                )
+                + "</li>"
+            )
+        offer += f'<details class="work-devices" {"" if has_pack else "open"}><summary>{summary}</summary><ul>{"".join(routes)}</ul></details>'
+    elif has_pack:
+        offer += (
+            '<p class="work-small">'
             + t(
-                "独立作品包：暂无公开下载。",
-                "Standalone pack: no public download yet.",
+                "需要已安装的 Lanlet。当前没有可公开下载的配套客户端。",
+                "Requires an existing Lanlet installation. No ready-to-run download is available yet.",
                 lang,
             )
             + "</p>"
         )
-    existing = link(
-        "docs", "open", t("打开收到的文件", "Open a file you received", lang), lang
-    )
-    library = t(
-        "已安装带预装作品的 Lanlet？先在作品库中查找本作品。",
-        "Already have Lanlet with preinstalled works? Look for this work in your library first.",
-        lang,
-    )
-    pack_route = f'<div class="pack-route">{pack_action}<p>{existing}</p><p class="fine">{library}</p></div>'
-    ordered = (
-        pack_route + "".join(rows)
-        if pack.get("releaseUrl")
-        else "".join(rows) + pack_route
-    )
-    return '<div class="work-routes">' + ordered + "</div>"
+
+    return f'<div class="work-offer">{offer}<p class="work-help-link">{owner_help}</p></div>'
 
 
 def pack_details(pack, lang):
-    return f"""<details>
-<summary>{t("版本、权限与校验值", "Version, permissions & checksum", lang)}</summary>
+    return f"""<details class="work-spec"><summary>{t("版本与文件信息", "Version and file details", lang)}</summary>
 <p>{esc(localized(pack.get("permissions"), lang))}</p>
-<p>{t("作品版本", "Work version", lang)}: {esc(pack["version"])} · ID: {esc(pack.get("packageId", pack["id"]))}</p>
-<p>{t("维护者", "Maintainer", lang)}: {esc(localized(pack.get("creator"), lang))} · {t("许可", "License", lang)}: {esc(pack.get("license", ""))}</p>
-<p class="hash">SHA-256: {esc(pack["sha256"])}</p>
-<p>
-<a href="/kit/distribution{".zh" if lang == "zh" else ""}.md">{t("测试环境与交付说明", "Test environments and distribution notes", lang)}</a>
-</p>
-</details>"""
+<p>{t("版本", "Version", lang)} {esc(pack["version"])} · ID <code>{esc(pack["packageId"])}</code></p>
+<p>{t("许可", "License", lang)} · {esc(localized(pack.get("license"), lang))}</p>
+<p>SHA-256 <code class="work-digest">{esc(pack["sha256"])}</code></p>
+<p><a href="/kit/distribution{".zh" if lang == "zh" else ""}.md">{t("兼容性说明", "Compatibility notes", lang)}</a></p></details>"""
 
 
 def packages(site, lang):
-    content = site.head(
-        "OFFICIAL WORKS",
-        t("选一个作品，带到自己的设备。", "Choose a work for your device.", lang),
-        t(
-            "游戏、传文件、小工具。每个作品都列出现在可用的获取方式。",
-            "Games, file sharing and small tools. Each work shows its available download paths.",
-            lang,
-        ),
+    heading = t("官方作品", "Official works", lang)
+    subtitle = t(
+        "找一个想玩的游戏，或把顺手的小工具带走。",
+        "Find a game to play or a little tool to keep.",
         lang,
     )
-    content += (
-        '<div class="wrap"><p>'
-        + link(
-            "docs",
-            "open",
-            t(
-                "朋友已经发来文件？查看打开步骤",
-                "Got a file from a friend? Open it",
+    cards = []
+    packs = {pack["id"]: pack for pack in site.catalog["packages"]}
+    for index, key in enumerate(dict.fromkeys((*DESCRIPTIONS, *packs))):
+        if key not in packs:
+            continue
+        pack = packs[key]
+        dest = url("works/" + key, lang)
+        title = esc(localized(pack["name"], lang))
+        if pack.get("releaseUrl"):
+            links = asset_link(
+                site,
+                pack,
+                t("下载作品包", "Download pack", lang),
                 lang,
-            ),
-            lang,
-        )
-        + '</p><div class="grid catalog-grid">'
-    )
-    packs = sorted(
-        site.catalog["packages"],
-        key=lambda pack: (
-            not bool(available_platforms(site, pack) or pack.get("releaseUrl")),
-            pack["id"] != "pig-wash",
-        ),
-    )
-    for pack in packs:
-        destination = url("works/" + pack["id"], lang)
-        action = (
-            asset_link(site, pack, t("下载作品包", "Get the pack", lang), lang)
-            if pack.get("releaseUrl")
-            else '<p class="fine">'
-            + t(
-                "独立作品包尚无公开下载。",
-                "Standalone pack not publicly available yet.",
-                lang,
+                "work-file-link",
             )
-            + "</p>"
-        )
-        detail_label = (
-            t("选择设备并打开", "Choose a device and open", lang)
-            if pack.get("releaseUrl")
-            else t("获取方式", "Ways to get it", lang)
-        )
-        content += f'''<article class="card" data-package id="{esc(pack["id"])}">
-<img src="{esc(pack["image"])}" alt="{esc(localized(pack["name"], lang))}" loading="lazy" width="640" height="400">
-<div class="card-body">
-<h2>
-<a href="{destination}">{esc(localized(pack["name"], lang))}</a>
-</h2>
-<p>{esc(localized(pack["description"], lang))}</p>
-{action}<p>
-<a class="textlink" href="{destination}">{detail_label}</a>
-</p>
-</div>
-</article>'''
-        if pack["id"] != "pig-wash":
+        elif available_platforms(site, pack):
+            links = f'<a class="work-file-link" href="{dest}">{t("下载内含作品的 Lanlet", "Get Lanlet with this work", lang)}</a>'
+        else:
+            links = f'<span class="work-small">{t("暂未开放下载", "Download not available yet", lang)}</span>'
+        cards.append(f'''<article class="work-tile" data-package id="{esc(key)}">
+            <a class="art-link" href="{dest}" aria-label="{title}">{work_art(pack, lang, index < 2)}</a>
+            <h2><a href="{dest}">{title}</a></h2><p>{esc(work_description(pack, lang))}</p>
+            <div class="tile-links"><a href="{dest}">{t("作品详情", "Details", lang)} <span aria-hidden="true">→</span></a>{links}</div>
+        </article>''')
+        if key != "pig-wash":
             work_page(site, pack, lang)
-    content += (
-        '</div><section class="section"><h2>'
-        + t("想做自己的作品？", "Want to make your own?", lang)
-        + "</h2>"
-        + site.a(
-            "agent",
-            t("从一个示例开始", "Start with an example", lang),
-            lang,
-            "button light",
-        )
-        + "</section></div>"
-    )
-    site.page(
-        "packages",
-        t("官方作品", "Official works", lang),
-        t(
-            "选择官方作品，获取可用客户端和作品包，或打开已有文件。",
-            "Choose an official work, get an available client and pack, or open a file you already have.",
-            lang,
-        ),
-        content,
-        lang,
-    )
+    content = f"""<div class="wrap work-catalog">
+        <div class="works-intro"><h1>{heading}</h1><p>{subtitle}</p></div>
+        <div class="work-collection">{"".join(cards)}</div></div>"""
+    site.page("packages", heading, subtitle, content, lang)
 
 
 def cli_steps(site, pack, lang):
@@ -364,7 +357,7 @@ def cli_steps(site, pack, lang):
             commands[-1] += " --share " + pack["packageId"]
         content += f'<section id="run-{"windows" if windows else "linux"}"><h3>{"Windows PowerShell" if windows else "Linux"}</h3><p>{t("把命令行工具与上方作品包保存到同一文件夹，在该文件夹打开终端：", "Save the CLI and the pack above in the same folder, then open a terminal there:", lang)}</p><pre><code>{esc(chr(10).join(commands))}</code></pre><p>{t("保持终端运行，打开它打印的地址，从作品库选择", "Keep the terminal running, open the address it prints, and select", lang)} <strong>{esc(localized(pack["name"], lang))}</strong> · ID <code>{esc(pack["packageId"])}</code>.</p></section>'
     return (
-        '<details class="section"><summary>'
+        '<details class="work-spec"><summary>'
         + t("用命令行运行此作品", "Run this work with the CLI", lang)
         + "</summary>"
         + content
@@ -375,259 +368,157 @@ def cli_steps(site, pack, lang):
 
 
 def work_page(site, pack, lang):
-    name = localized(pack["name"], lang)
-    content = site.head(
-        "OFFICIAL WORK · " + esc(pack["version"]),
-        esc(name),
-        esc(localized(pack["description"], lang)),
-        lang,
-    )
-    content += (
-        '<div class="wrap"><div class="work-hero"><div>'
-        + work_actions(site, pack, lang)
-        + pack_details(pack, lang)
-        + "</div>"
-        + f'<img class="work-cover" src="{esc(pack["image"])}" alt="{esc(name)}" width="640" height="400"></div>'
-        + cli_steps(site, pack, lang)
-    )
-    if pack["id"] in {"gomoku", "live-im", "file-album"}:
-        content += (
-            "<p>"
-            + t(
-                "与同一网络的朋友使用时，开启分享并发送 Lanlet 显示的实际地址；不要发送 localhost 地址。",
-                "To use it with someone on the same network, enable sharing and send the actual address Lanlet shows; do not send a localhost address.",
-                lang,
-            )
-            + "</p>"
-        )
-    content += (
-        "<p>"
-        + site.a("packages", t("查看其他作品", "More works", lang), lang, "textlink")
-        + "</p></div>"
-    )
-    site.page(
-        "works/" + pack["id"], name, localized(pack["description"], lang), content, lang
-    )
+    key = pack["id"]
+    name = esc(localized(pack["name"], lang))
+    description = work_description(pack, lang)
+    previous = url("packages", lang)
+    content = f'''<div class="wrap product-detail">
+        <a class="work-back" href="{previous}">← {t("所有作品", "All works", lang)}</a>
+        <div class="detail-lead"><div class="detail-copy">
+            <h1>{name}</h1><p class="detail-summary">{esc(description)}</p>
+            {work_actions(site, pack, lang)}
+        </div>{work_art(pack, lang, eager=True)}</div>'''
+    if key == "pig-wash":
+        tip = t(*PLAY_TIPS[key], lang)
+        content += f'''<section class="pig-film" id="gameplay">
+            <div><h2>{t("听，水枪打开了。", "Turn on the water.", lang)}</h2><p>{tip}</p>
+            <a href="{DOUYIN_VIDEO}">{t("看人和 AI 的洗猪比赛（抖音）", "Watch the AI-and-human film on Douyin", lang)} →</a></div>
+            <video controls playsinline preload="none" poster="/media/pig-wash-1.0.2-rest.jpg" aria-label="{t("冲洗小猪实录", "Pig Wash gameplay", lang)}">
+            <source src="/media/pig-wash-1.0.2-gameplay.mp4" type="video/mp4"></video>
+        </section><details class="work-spec"><summary>{t("更多游戏画面", "More gameplay screens", lang)}</summary>
+        <div class="pig-frames">'''
+        for frame, zh, en in (
+            ("mud", "冲洗之前", "Before the wash"),
+            ("rinse", "冲掉泥巴", "Rinsing off the mud"),
+            ("rest", "歇一会儿", "Taking a break"),
+        ):
+            content += f'<figure><img src="/media/pig-wash-1.0.2-{frame}.jpg" width="720" height="1280" alt="{t(zh, en, lang)}" loading="lazy"><figcaption>{t(zh, en, lang)}</figcaption></figure>'
+        content += "</div></details>"
+    else:
+        tip = PLAY_TIPS.get(key)
+        if tip:
+            content += f'<section class="detail-instructions"><h2>{t("怎么玩", "How to play", lang) if key in ("snake-solo", "gomoku") else t("怎么用", "How to use it", lang)}</h2><p>{t(*tip, lang)}</p></section>'
+    content += cli_steps(site, pack, lang) + pack_details(pack, lang) + "</div>"
+    site.page("works/" + key, name, description, content, lang)
 
 
 def pig_wash(site, lang):
     pig = next(pack for pack in site.catalog["packages"] if pack["id"] == "pig-wash")
-    content = f'''<div class="wrap work-hero">
-<div>
-<div class="eyebrow">{t("官方作品", "OFFICIAL WORK", lang)} · {esc(pig["version"])}</div>
-<h1>{t("冲洗小猪", "Pig Wash ASMR", lang)}</h1>
-<p class="lead">{t("拖动水枪，把泥巴慢慢洗掉。戴上耳机，听水流和小猪的声音。", "Drag the spray and wash the mud away. Put on headphones and listen to the water and the pig.", lang)}</p>
-<h2>{t("在你的设备上玩", "Play on your device", lang)}</h2>{work_actions(site, pig, lang)}{pack_details(pig, lang)}</div>
-<img class="work-cover" src="/media/pig-wash-1.0.2-rest.jpg" alt="{t("《冲洗小猪》真实游戏画面", "Actual Pig Wash gameplay", lang)}" width="720" height="1280">
-</div>
-<section class="wrap section">
-<h2>{t("先看看玩法", "See the gameplay", lang)}</h2>
-<p>{t("以下是玩法录像，不是在线游戏。Windows Chrome 实际操作，未经剪辑、加速或状态注入。", "This is a gameplay recording, not an online game. Actual play in Windows Chrome, without cuts, acceleration or state injection.", lang)}</p>
-<div class="work-film">
-<video controls playsinline preload="none" poster="/media/pig-wash-1.0.2-rinse.jpg" aria-label="{t("冲洗小猪 1.0.2 真实玩法", "Pig Wash 1.0.2 actual gameplay", lang)}">
-<source src="/media/pig-wash-1.0.2-gameplay.mp4" type="video/mp4">
-</video>
-<div>
-<a href="{DOUYIN_VIDEO}">{t("观看 AI 与人同台的短片（抖音）", "Watch the AI-and-human film on Douyin", lang)}</a>
-<p class="fine">{t("AI 与人共同演出的创作短片；上方另附真实游戏操作录像。", "A creative film featuring AI and a human; the separate recording above shows actual gameplay.", lang)}</p>
-</div>
-</div>
-<details>
-<summary>{t("更多画面与分享说明", "More screens and sharing", lang)}</summary>
-<div class="work-gallery">'''
-    for frame, zh, en in (
-        ("mud", "冲洗开始前", "Before washing"),
-        ("rinse", "拖动水枪冲掉泥巴", "Drag the spray to rinse away mud"),
-        ("rest", "小猪在围栏中休息", "The pig resting in its pen"),
-    ):
-        content += f'<figure><img src="/media/pig-wash-1.0.2-{frame}.jpg" alt="{t(zh, en, lang)}" loading="lazy" width="720" height="1280"><figcaption>{t(zh, en, lang)}</figcaption></figure>'
-    content += (
-        "</div><p>"
-        + t(
-            "导出后可以把完整作品文件交给朋友；你的浏览器进度不会随文件转移，朋友从自己的进度开始。",
-            "Export the complete work and pass the file to a friend. Your browser progress stays with you; your friend starts with their own progress.",
-            lang,
-        )
-        + "</p></details>"
-        + cli_steps(site, pig, lang)
-        + "</section>"
-    )
-    site.page(
-        "works/pig-wash",
-        t("冲洗小猪", "Pig Wash ASMR", lang),
-        t(
-            "获取冲洗小猪，打开已有文件，或查看真实玩法。",
-            "Get Pig Wash, open a file you already have, or watch actual gameplay.",
-            lang,
-        ),
-        content,
-        lang,
-    )
+    work_page(site, pig, lang)
 
 
-def download_item(site, item, lang):
+def download_item(site, item, lang, published=True):
+    platform = item.get("platform", "")
+    name = localized(item["name"], lang)
+    if item["id"].endswith("-cli"):
+        name = t("命令行工具", "Command-line tool", lang)
     signing = (
-        t("当前文件：测试签名", "Current file: test-signed", lang)
-        if item.get("platform") == "Android"
-        else t("当前文件：未签名", "Current file: unsigned", lang)
-        if "Windows" in item.get("platform", "")
+        t("测试签名", "Test-signed", lang)
+        if platform == "Android"
+        else t("未签名", "Unsigned", lang)
+        if "Windows" in platform
         else ""
     )
-    action = site.download_control(item, lang)
-    if not item.get("releaseUrl"):
-        action = (
-            '<p class="fine">'
-            + t("暂无公开下载。", "No public download yet.", lang)
-            + "</p>"
-        )
-    variant = ""
-    if item["id"].endswith("-pig"):
-        variant = t(
-            "已含冲洗小猪。Android 全新安装、Linux 全新资料库首次启动进入小猪；Windows 每次显式启动进入小猪。",
-            "Includes Pig Wash. Android fresh installs and Linux fresh profiles open the game on first use; Windows opens it on every explicit launch.",
-            lang,
-        )
-    elif item["id"] in {"android", "windows", "linux"}:
-        variant = t(
-            "进入作品库，可导入已有的作品文件。",
-            "Opens your library; import a work file you already have.",
-            lang,
-        )
-    return f'<article class="download-box"><h3>{esc(localized(item["name"], lang))}</h3><p>{esc(item["version"])} · {item["bytes"] / 1048576:.1f} MiB</p><p>{variant}</p><p class="fine">{signing}</p>{action}<details><summary>{t("文件与 SHA-256", "File & SHA-256", lang)}</summary><p>{esc(item["assetName"])}</p><p class="hash">{esc(item["sha256"])}</p></details></article>'
+    size = item["bytes"] / 1048576
+    size_label = f"{size:.1f} MiB" if size >= 1 else f"{item['bytes'] / 1024:.1f} KiB"
+    extension = item["assetName"].rsplit(".", 1)[-1].upper()
+    label = t("下载", "Download", lang)
+    if item["id"].endswith("-cli"):
+        label = t("下载命令行工具", "Download CLI", lang)
+    elif extension in {"APK", "EXE"}:
+        label += " " + extension
+    action = asset_link(site, item, label, lang) if published else ""
+    facts = " · ".join(filter(None, (esc(item["version"]), size_label, signing)))
+    notes = ""
+    if item.get("releasePage"):
+        notes = f'<p><a href="{esc(item["releasePage"])}">{t("版本说明", "Release notes", lang)}</a></p>'
+    return f"""<article class="platform-file">
+        <h3>{esc(name)}</h3><p class="file-meta">{facts}</p>{action}
+        <details><summary>{t("文件与校验值", "File and checksum", lang)}</summary>
+        <p><code>{esc(item["assetName"])}</code></p>
+        <p>SHA-256 <code class="work-digest">{esc(item["sha256"])}</code></p>{notes}</details>
+    </article>"""
 
 
 def downloads(site, lang):
-    content = site.head(
-        "GET LANLET",
-        t("选择你的设备。", "Choose your device.", lang),
-        t(
-            "这里列出当前能取得的客户端与命令行工具；已有文件可直接查看打开步骤。",
-            "Find available clients and command-line tools, or go straight to opening a file you already have.",
-            lang,
-        ),
+    title = t("下载 Lanlet", "Download Lanlet", lang)
+    description = t(
+        "选择你的设备，打开朋友分享的作品。",
+        "Choose your device to open something a friend shared.",
         lang,
     )
-    content += (
-        '<div class="wrap"><nav class="actions" aria-label="'
-        + t("选择平台", "Choose a platform", lang)
-        + '">'
-        + "".join(
-            link("download", platform, label, lang, "button light")
-            for platform, label in PLATFORMS
-        )
-        + "</nav><p>"
-        + link(
-            "docs",
-            "open",
-            t(
-                "已下载或朋友发来文件？查看打开步骤",
-                "Downloaded or received a file? See how to open it",
-                lang,
-            ),
-            lang,
-        )
-        + '</p><p class="fine">'
-        + t(
-            "macOS / iOS 暂无客户端。没有按钮的文件暂无公开下载。",
-            "No macOS or iOS client is available yet. Entries without a button have no public download.",
-            lang,
-        )
-        + "</p>"
-    )
-    for platform, label in PLATFORMS:
-        items = [
+    sections = []
+    choices = []
+    items = site.catalog["downloads"]
+    for platform, label in (
+        ("windows", "Windows"),
+        ("linux", "Linux"),
+        ("android", "Android"),
+    ):
+        variants = [
             item
-            for item in site.catalog["downloads"]
-            if item["id"] in {platform, platform + "-pig", platform + "-cli"}
+            for item in items
+            if item["id"] in {platform, platform + "-cli", platform + "-pig"}
         ]
-        available = [item for item in items if item.get("releaseUrl")]
-        pending = [item for item in items if not item.get("releaseUrl")]
-        content += f'<section class="section" id="{platform}"><h2>{label}</h2>'
-        if available:
-            content += (
-                '<div class="download-grid">'
-                + "".join(download_item(site, item, lang) for item in available)
-                + "</div>"
-            )
-            if any(item["id"].endswith("-cli") for item in available):
-                content += (
-                    "<p>"
-                    + t(
-                        "命令行工具需要另取作品包。选择一个作品，页面会给出对应的下载和运行命令。",
-                        "The CLI needs a separate pack. Choose a work for its downloads and exact run commands.",
-                        lang,
-                    )
-                    + " "
-                    + site.a(
-                        "packages",
-                        t("选择作品", "Choose a work", lang),
-                        lang,
-                        "textlink",
-                    )
-                    + "</p>"
-                )
-        if pending:
-            names = ", ".join(localized(item["name"], lang) for item in pending)
-            content += (
-                '<p class="fine">'
-                + t("暂无公开下载：", "Not publicly available yet: ", lang)
-                + esc(names)
-                + "</p>"
-            )
-            content += (
-                "<details><summary>"
-                + t(
-                    "查看待发布文件的版本与校验值",
-                    "Versions and checksums of pending files",
-                    lang,
-                )
-                + '</summary><div class="download-grid">'
-                + "".join(download_item(site, item, lang) for item in pending)
-                + "</div></details>"
-            )
-        content += (
-            "<p>"
-            + link(
-                "docs",
-                "open" if platform == "android" else "desktop",
-                t("安装和打开步骤", "Installation and opening steps", lang),
+        public = [item for item in variants if item.get("releaseUrl")]
+        pending = [item for item in variants if not item.get("releaseUrl")]
+        choices.append(link("download", platform, label, lang, "platform-jump"))
+        title_line = (
+            f"<h2>{label}{' <small>x64</small>' if platform != 'android' else ''}</h2>"
+        )
+        files = "".join(download_item(site, item, lang) for item in public)
+        if public and all(item["id"].endswith("-cli") for item in public):
+            status = t(
+                "可使用命令行工具运行作品，图形客户端暂未开放下载。",
+                "Run works from the command line. The desktop app is not available yet.",
                 lang,
             )
-            + "</p></section>"
-        )
-    content += (
-        '<section class="section" id="creator-tools"><h2>'
-        + t("创作素材", "Creator resources", lang)
-        + "</h2><p>"
-        + site.a(
-            "agent", t("制作第一个作品", "Make your first work", lang), lang, "textlink"
-        )
-        + "</p><details><summary>"
-        + t("Agent Skill 与源代码示例", "Agent Skill and source examples", lang)
-        + '</summary><div class="download-grid">'
-    )
-    content += "".join(
-        download_item(site, item, lang)
-        for item in site.catalog["downloads"]
-        if item["id"]
-        not in {
-            platform + suffix
-            for platform, _ in PLATFORMS
-            for suffix in ("", "-pig", "-cli")
-        }
-    )
-    content += "</div></details></section>" + evidence(lang) + "</div>"
-    site.page(
-        "download",
-        t("下载 Lanlet", "Download Lanlet", lang),
-        t(
-            "按设备获取 Lanlet 客户端，核对签名和校验值，查看安装步骤。",
-            "Get a Lanlet client for your device, check signing and checksums, and find installation steps.",
+        elif public:
+            status = t(
+                "下载后按系统提示打开。", "Download a file below to get started.", lang
+            )
+        else:
+            status = t(
+                "客户端暂未开放下载。",
+                "The app is not available to download yet.",
+                lang,
+            )
+        if pending:
+            files += f'<details class="pending-files"><summary>{t("查看未发布文件信息", "Unreleased file details", lang)}</summary>'
+            files += (
+                "".join(download_item(site, item, lang, False) for item in pending)
+                + "</details>"
+            )
+        help_link = link(
+            "docs",
+            "open" if platform == "android" else "desktop",
+            t("已有文件？查看打开方法", "Already have a file? Open it", lang),
             lang,
-        ),
-        content,
-        lang,
-    )
+        )
+        sections.append(
+            f'<section class="device-panel" id="{platform}">{title_line}<p class="device-status">{status}</p>{files}<p class="device-help">{help_link}</p></section>'
+        )
+    other_items = [
+        item for item in items if item["id"] in ("agent-skill", "developer-examples")
+    ]
+    creator_files = ""
+    for item in other_items:
+        published = bool(item.get("releaseUrl"))
+        if not published:
+            creator_files += f'<p class="work-small">{esc(localized(item["name"], lang))} · {t("暂未开放下载", "Not available yet", lang)}</p>'
+        creator_files += download_item(site, item, lang, published)
+    content = f'''<div class="wrap client-download">
+        <div class="works-intro"><h1>{title}</h1><p>{description}</p></div>
+        <nav class="platform-nav" aria-label="{t("跳转到设备", "Jump to device", lang)}">{"".join(choices)}</nav>
+        <div class="device-list">{"".join(sections)}</div>
+        <p class="system-footnote">{t("iPhone、iPad 和 Mac 暂无 Lanlet 客户端。", "Lanlet is not available for iPhone, iPad or Mac yet.", lang)}</p>
+        <div class="download-resources"><h2>{t("创作与帮助", "Create and explore", lang)}</h2>
+        <div class="resource-links">
+        <a href="{url("agent", lang)}">{t("做一个自己的小工具", "Make your own tool", lang)} →</a>
+        <a href="{url("packages", lang)}">{t("浏览官方作品", "Browse official works", lang)} →</a></div>
+        <details id="creator-tools"><summary>{t("Agent Skill 与开发示例", "Agent skill and source examples", lang)}</summary>{creator_files}</details>
+        {evidence(lang)}</div></div>'''
+    site.page("download", title, description, content, lang)
 
 
 def evidence(lang):
@@ -665,7 +556,7 @@ def evidence(lang):
         ),
     )
     content = (
-        '<section class="section"><details><summary>'
+        '<section class="download-evidence"><details><summary>'
         + t(
             "查看实际产品画面与测试环境",
             "View actual product screens and test environments",
@@ -677,7 +568,7 @@ def evidence(lang):
             "Each screenshot identifies its version; the current download versions and SHA-256 values are listed above.",
             lang,
         )
-        + '</p><div class="platform-gallery">'
+        + '</p><div class="evidence-shots">'
     )
     content += "".join(
         f'<figure><img src="/media/{name}" alt="{esc(t(zh, en, lang))}" loading="lazy"><figcaption>{t(zh, en, lang)}</figcaption></figure>'
