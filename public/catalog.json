@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "snapshot": "2026-12-01-formal-launch-handoff-r2",
-  "releaseStatus": "awaiting-public-release",
+  "releaseStatus": "source-inventory",
   "downloads": [
     {
       "id": "android",
@@ -13,12 +13,12 @@
       "sha256": "9af05cdb27ba139ccaabeb0ecff67a7a7499aa9554439a7e58667b2c4b96e23f",
       "version": "0.4.5+15",
       "platform": "Android",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "Lanlet-Android-0.4.5.apk",
       "approvalGroup": "android-0.4.5",
       "firstLaunch": "library-on-fresh-install",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -31,12 +31,12 @@
       "sha256": "5ba61039bf0a0a36afe2c389822bbb55b1da22a797777a066351d70cd0318baf",
       "version": "0.4.5+15",
       "platform": "Android",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "Lanlet-Pig-Wash-0.4.5.apk",
       "approvalGroup": "android-0.4.5",
       "firstLaunch": "pig-wash-asmr-on-fresh-install-only",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -49,12 +49,12 @@
       "sha256": "f0ae5229dc9c234526440194a196f303e1d0332829c74ce14ce0e5d75da61f18",
       "version": "0.4.7",
       "platform": "Windows x64",
-      "status": "verified handoff · unsigned · awaiting public release",
+      "status": "verified handoff · unsigned",
       "assetName": "Lanlet-Windows-x64-0.4.7.exe",
       "approvalGroup": "desktop-0.4.7",
       "firstLaunch": "library-on-every-explicit-launch",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -67,12 +67,12 @@
       "sha256": "7d4a77692c9291f15ad7a67c29aba5dd55acfb689801152eefbf4929712be794",
       "version": "0.4.7",
       "platform": "Windows x64",
-      "status": "verified handoff · unsigned · awaiting public release",
+      "status": "verified handoff · unsigned",
       "assetName": "Lanlet-PigWash-Windows-x64-0.4.7.exe",
       "approvalGroup": "desktop-0.4.7",
       "firstLaunch": "pig-wash-asmr-on-every-explicit-launch",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -85,12 +85,12 @@
       "sha256": "1cd500e127f59c3bf56045b6e27b24da1f2a551b191c66ee9ebc4e391a652b47",
       "version": "0.4.7",
       "platform": "Linux x64",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "Lanlet-Linux-x64-0.4.7.tar.gz",
       "approvalGroup": "desktop-0.4.7",
       "firstLaunch": "library-on-fresh-profile",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -103,68 +103,80 @@
       "sha256": "7637a9527574f18f8b28db6478b67bb7303a114fa6bb2fdcbf1b2e4f74b67189",
       "version": "0.4.7",
       "platform": "Linux x64",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "Lanlet-PigWash-Linux-x64-0.4.7.tar.gz",
       "approvalGroup": "desktop-0.4.7",
       "firstLaunch": "pig-wash-asmr-on-fresh-profile-only",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
       "id": "linux-cli",
-      "name": {"zh": "Linux 创作工具", "en": "Linux creator CLI"},
+      "name": {
+        "zh": "Linux 创作工具",
+        "en": "Linux creator CLI"
+      },
       "bytes": 11138752,
       "sha256": "6780006bbfbffb8d4406c76c39cdb3c09aac897b7f0ed1a78aae5f15dba4feb8",
       "version": "0.4.7",
       "platform": "Linux x64",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "lanlet-linux-x64",
       "approvalGroup": "developer-tools-2026-12-01",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
       "id": "windows-cli",
-      "name": {"zh": "Windows 创作工具", "en": "Windows creator CLI"},
+      "name": {
+        "zh": "Windows 创作工具",
+        "en": "Windows creator CLI"
+      },
       "bytes": 10668544,
       "sha256": "32f3e0967397b1c908d854436a2d93b85fcb2455d68071f26924436a0c66df9e",
       "version": "0.4.7",
       "platform": "Windows x64",
-      "status": "verified handoff · unsigned · awaiting public release",
+      "status": "verified handoff · unsigned",
       "assetName": "lanlet-windows-x64.exe",
       "approvalGroup": "developer-tools-2026-12-01",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
       "id": "agent-skill",
-      "name": {"zh": "Lanlet Agent Skill", "en": "Lanlet Agent Skill"},
+      "name": {
+        "zh": "Lanlet Agent Skill",
+        "en": "Lanlet Agent Skill"
+      },
       "bytes": 13651,
       "sha256": "7ec8572bdc148f4a0ff4dc6a168eaff829d6f3f76815b2f572adc7a78af72960",
       "version": "2026-12-01 18:35 +08:00 handoff",
       "platform": "Agent package",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "lanlet-skill.zip",
       "approvalGroup": "developer-tools-2026-12-01",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
       "id": "developer-examples",
-      "name": {"zh": "开发示例", "en": "Developer examples"},
+      "name": {
+        "zh": "开发示例",
+        "en": "Developer examples"
+      },
       "bytes": 26642,
       "sha256": "ab7b758ee466ada08b7aaf0055256771d7baac7a3dd8e698cd7af63c10b4783a",
       "version": "2026-12-01 18:35 +08:00 handoff",
       "platform": "Source examples",
-      "status": "verified handoff · awaiting public release",
+      "status": "verified handoff",
       "assetName": "developer-examples.zip",
       "approvalGroup": "developer-tools-2026-12-01",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     }
   ],
@@ -197,7 +209,7 @@
       "assetName": "file-album.zip",
       "approvalGroup": "official-packs",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -228,7 +240,7 @@
       "assetName": "gomoku.zip",
       "approvalGroup": "official-packs",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -259,7 +271,7 @@
       "assetName": "live-im.zip",
       "approvalGroup": "official-packs",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -290,7 +302,7 @@
       "assetName": "snake-solo.zip",
       "approvalGroup": "official-packs",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     },
     {
@@ -321,7 +333,7 @@
       "assetName": "Pig-Wash-ASMR-v1.0.2.lanlet",
       "approvalGroup": "official-packs",
       "releaseUrl": null,
-      "availability": "awaiting-public-release",
+      "availability": "see-published-catalog",
       "official": true
     }
   ],
@@ -455,5 +467,7 @@
     "bytes": 121600,
     "sha256": "81b8d60195160ff1720dda0b6d438222a0fe6eeaae6970d956678f507effc786",
     "approvalGroup": "universal-notices"
-  }
+  },
+  "publishedCatalog": "https://lanlet.org/catalog.json",
+  "officialReleases": "https://github.com/lanlet/lanlet.github.io/releases"
 }

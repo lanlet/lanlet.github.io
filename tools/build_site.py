@@ -170,6 +170,7 @@ class Site:
             if args.release_repo and args.release_tag
             else args.preview_release_base.rstrip("/")
         )
+        self.catalog["releaseStatus"] = "awaiting-public-release"
         if self.release_base:
             release_page = None
             status = "local-release-rehearsal"
