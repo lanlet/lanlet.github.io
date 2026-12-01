@@ -5,8 +5,9 @@ import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from tools.verify_release import required_assets, stage_batch, verified_map, verify
+from tools.verify_release import read_json, required_assets, stage_batch, verified_map, verify
 
 
 class ReleaseTests(unittest.TestCase):
@@ -94,3 +95,16 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs"):
                 stage_batch(self.catalog, assets, root, root / "incomplete")
             self.assertFalse((root / "incomplete").exists())
+
+    def test_rate_limited_cli_fallback_only_reads_public_releases(self):
+        url = "https://api.github.com/repos/fixture/project/releases/tags/v1"
+        exhausted = HTTPError(url, 403, "quota", {"X-RateLimit-Remaining": "0"}, None)
+        with patch("tools.verify_release.urlopen", side_effect=exhausted), patch(
+            "tools.verify_release.shutil.which", return_value="gh"
+        ):
+            with patch("tools.verify_release.subprocess.check_output", return_value="true") as cli:
+                with self.assertRaisesRegex(ValueError, "public repository"):
+                    read_json(url)
+                self.assertEqual(cli.call_count, 1)
+            with patch("tools.verify_release.subprocess.check_output", side_effect=["false", b'{"id": 7}']):
+                self.assertEqual(read_json(url), {"id": 7})

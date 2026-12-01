@@ -20,6 +20,7 @@ jobs:
       - name: Build the site
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
           COMMUNITY_REPO: ${{ github.repository }}
           RELEASE_REPO: ${{ vars.LANLET_RELEASE_REPO }}
           RELEASE_TAG: ${{ vars.LANLET_RELEASE_TAG }}

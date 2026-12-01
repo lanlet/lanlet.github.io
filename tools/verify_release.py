@@ -6,11 +6,12 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from urllib.error import URLError
-from urllib.parse import quote
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 if __package__:
@@ -24,8 +25,24 @@ def read_json(url):
         "Accept": "application/vnd.github+json",
         "User-Agent": "LanletCommunity-release-verification",
     })
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+    try:
+        with urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code != 403 or error.headers.get("X-RateLimit-Remaining") != "0" or not shutil.which("gh"):
+            raise
+        # A shared runner or proxy may have exhausted its anonymous API quota.
+        # Check public visibility before using authenticated metadata.
+        parsed = urlsplit(url)
+        if parsed.hostname != "api.github.com":
+            raise
+        path = parsed.path.strip("/")
+        repo_path = "/".join(path.split("/")[:3])
+        public = subprocess.check_output(["gh", "api", repo_path, "--jq", ".private"], text=True)
+        if public.strip() != "false":
+            raise ValueError("A website release must belong to a public repository")
+        endpoint = path + ("?" + parsed.query if parsed.query else "")
+        return json.loads(subprocess.check_output(["gh", "api", endpoint]))
 
 
 def selected_records(catalog, assets=None):
@@ -151,7 +168,7 @@ def main():
             print(f"{args.repository} {args.tag}: verified {count} published assets against the site catalog")
         else:
             parser.error("Supply OWNER/REPO TAG, --batches FILE --output FILE, or --stage-from DIR --asset NAME --output DIR")
-    except (URLError, OSError, KeyError, ValueError) as error:
+    except (URLError, OSError, KeyError, ValueError, subprocess.CalledProcessError) as error:
         sys.exit(f"Release verification failed: {error}")
 
 
