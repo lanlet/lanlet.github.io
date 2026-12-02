@@ -2,7 +2,7 @@
   <div class="help-title" id="open"><h1>Open an app from a friend.</h1><p>Start with what they sent you. It might be an app file, an installer or an invitation.</p></div>
   <div class="help-layout">
     <nav class="help-index" aria-label="Help topics">
-      <a href="#file">App file</a><a href="#installer">Game installer</a><a href="#invite">Invite link or QR code</a><a href="#desktop">Open on a computer</a><a href="#support">Get help</a>
+      <a href="#file">App file</a><a href="#installer">Game installer</a><a href="#invite">Invite link or QR code</a><a href="#desktop">Open on a computer</a><a href="#uninstall">Back up or uninstall Lanlet</a><a href="#support">Get help</a>
     </nav>
     <div class="help-articles guide-body">
       <section id="file">
@@ -31,6 +31,21 @@
         <p>To use the command-line tool, save it in the same folder as the app and open a terminal there. Replace <code>received-work.lanlet</code> with the name of your file.</p>
         <!--OPEN_COMMANDS-->
         <p>Open the local address printed in the terminal and choose the app. Keep the terminal open while you use it.</p>
+      </section>
+      <section id="uninstall">
+        <h2>Back up or uninstall Lanlet</h2>
+        <p>Check the version and filename you use before removing it. Desktop editions and Android keep their files in different places.</p>
+        <details class="guide-fold" id="uninstall-portable"><summary>Single-file portable edition, Windows or Linux, starting with 0.6.2</summary>
+          <ol><li>In Settings, turn off <strong>Start automatically at sign-in</strong> to remove its registration. On Windows, you can separately confirm removal of this copy’s desktop shortcuts under <strong>Backup and removal</strong>. Then choose <strong>Quit Lanlet</strong> in the notification area. On Linux press Ctrl+C in its terminal or run <code>./Lanlet-Linux-x64 --quit</code> from the program folder. Close all Lanlet browser windows.</li><li>Back up the entire <code>lanlet_data</code> folder next to the program to keep the library, node identity and portable browser data. Delete only the executable to retain your data. To remove the data and runtime as well, delete that folder too. For a move, keep it beside the executable.</li></ol>
+        </details>
+        <details class="guide-fold" id="uninstall-legacy"><summary>Earlier Windows EXEs, Linux archives and CLI builds</summary>
+          <p>Turn off sign-in startup and quit the old copy. On Windows remove its EXE or extracted program folder, its Start menu entry if you created one, and the <code>%LOCALAPPDATA%\LanletRuntime</code> cache. On Linux, if you installed a user service for this copy, run its original <code>./lanlet-service uninstall</code> before removing the extracted folder. Press Ctrl+C for a foreground CLI.</p>
+          <p>The old data folder defaults to <code>%LOCALAPPDATA%\Lanlet</code> on Windows and <code>~/.lanlet</code> on Linux. The standalone Windows CLI defaults to <code>%USERPROFILE%\.lanlet</code>. If you set <code>--data</code> or <code>LANLET_DATA</code>, use that folder. To migrate, stop both copies and copy the entire contents of the old folder into an empty <code>lanlet_data</code> beside the new executable. Keep the original until you have checked the library. To erase old data, back it up first. Remove old Lanlet passwords from the Linux keyring and individual Lanlet sites from the old browser’s site-data settings separately.</p>
+        </details>
+        <details class="guide-fold" id="uninstall-android"><summary>Android phones</summary>
+          <p>Use each app’s save options for files or progress to keep. An exported pack contains the software. Long-press the main Lanlet icon and choose Uninstall, or uninstall from the Android app-info screen. Android removes private packs, node identity, credentials and WebView data. Delete received files in Downloads, exports and the downloaded APK separately. Long-press any remaining home screen shortcut to remove it.</p>
+        </details>
+        <p>Your desktop shortcuts, backups, downloads and exports can be removed separately. Other browsers, visitors’ devices and the operating system manage their own data and activity logs.</p>
       </section>
       <section id="support">
         <h2>Still need a hand?</h2>

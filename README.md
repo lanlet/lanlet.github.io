@@ -6,6 +6,9 @@ Lanlet 让网页作品成为一份可以运行、保存和转交的文件。这�
 
 Lanlet lets people run and pass on self-contained web apps. This repository builds the bilingual website and carries the pack, host and discovery specifications. The site runs independently of the clients.
 
+
+[备份与卸载](https://lanlet.org/docs/#uninstall) · [Backup and removal](https://lanlet.org/en/docs/#uninstall)
+
 ## 从这里开始 / Start here
 
 - **体验官方作品 / Play Pig Wash** — [《冲洗小猪》玩家页](https://lanlet.org/works/pig-wash/) · [Pig Wash in English](https://lanlet.org/en/works/pig-wash/)。查看玩法、实录和获取说明。已发布的软件见[官方 Releases](https://github.com/lanlet/lanlet.github.io/releases)，文件摘要见[清单](public/catalog.json)。
