@@ -495,8 +495,9 @@ def downloads(site, lang):
             t("已有文件？查看打开方法", "Already have a file? Open it", lang),
             lang,
         )
+        uninstall = link("docs", "uninstall", t("备份与卸载", "Backup and removal", lang), lang)
         sections.append(
-            f'<section class="device-panel" id="{platform}">{title_line}<p class="device-status">{status}</p>{files}<p class="device-help">{help_link}</p></section>'
+            f'<section class="device-panel" id="{platform}">{title_line}<p class="device-status">{status}</p>{files}<p class="device-help">{help_link} · {uninstall}</p></section>'
         )
     other_items = [
         item for item in items if item["id"] in ("agent-skill", "developer-examples")

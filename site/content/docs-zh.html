@@ -2,7 +2,7 @@
   <div class="help-title" id="open"><h1>打开朋友发来的作品。</h1><p>看看你收到的是作品文件、安装包，还是一条邀请链接。</p></div>
   <div class="help-layout">
     <nav class="help-index" aria-label="选择需要的帮助">
-      <a href="#file">作品文件</a><a href="#installer">游戏安装包</a><a href="#invite">邀请链接或二维码</a><a href="#desktop">在电脑上打开</a><a href="#support">遇到了问题</a>
+      <a href="#file">作品文件</a><a href="#installer">游戏安装包</a><a href="#invite">邀请链接或二维码</a><a href="#desktop">在电脑上打开</a><a href="#uninstall">备份与卸载 Lanlet</a><a href="#support">遇到了问题</a>
     </nav>
     <div class="help-articles guide-body">
       <section id="file">
@@ -31,6 +31,21 @@
         <p>如果使用命令行，把作品文件和工具放在同一个文件夹，打开终端。将下面命令中的 <code>received-work.lanlet</code> 换成实际文件名。</p>
         <!--OPEN_COMMANDS-->
         <p>打开终端显示的本机地址，选择作品。使用期间保持终端打开。</p>
+      </section>
+      <section id="uninstall">
+        <h2>备份与卸载 Lanlet</h2>
+        <p>先查看你正在用的版本和程序文件名。桌面程序与手机的清理步骤不同。</p>
+        <details class="guide-fold" id="uninstall-portable"><summary>0.6.2 起的单文件便携版 · Windows / Linux</summary>
+          <ol><li>在设置中关闭「登录时自动启动」，让 Lanlet 移除自己的系统启动登记。Windows 可在「备份与卸载」中单独确认移除这份程序创建的桌面快捷方式，然后在托盘选择 <strong>Quit Lanlet</strong>。Linux 在启动终端按 Ctrl+C，或在程序所在目录运行 <code>./Lanlet-Linux-x64 --quit</code>。关闭所有 Lanlet 浏览器窗口。</li><li>把程序旁边整个 <code>lanlet_data</code> 复制到安全位置，即可备份资料库、节点身份和便携浏览器资料。只删程序会留下资料；要清除资料与运行时，再删除这个目录。迁移时把程序和资料目录放在一起。</li></ol>
+        </details>
+        <details class="guide-fold" id="uninstall-legacy"><summary>旧版 EXE、Linux 压缩包及 CLI</summary>
+          <p>先关旧版的登录自启并退出。在 Windows 删除旧 EXE 或解压的程序目录、自己的开始菜单入口及 <code>%LOCALAPPDATA%\LanletRuntime</code> 缓存。在 Linux，若曾手动安装用户服务，确认是该安装后先运行原目录的 <code>./lanlet-service uninstall</code>，再移除解压目录；前台 CLI 用 Ctrl+C 退出。</p>
+          <p>Windows 旧资料默认在 <code>%LOCALAPPDATA%\Lanlet</code>，Linux 在 <code>~/.lanlet</code>；旧独立 Windows CLI 默认使用 <code>%USERPROFILE%\.lanlet</code>。指定过 <code>--data</code> 或 <code>LANLET_DATA</code> 时，以配置的目录为准。要迁移，停止两份程序，将旧资料目录的内容完整复制到新程序旁的空 <code>lanlet_data</code>，保留原副本直到确认资料可用。要清空，先备份再删除自己的资料目录。旧 Linux 钥匙串中保存的 Lanlet 密码和旧浏览器中的 Lanlet 站点存档可分别从系统密码管理器和浏览器站点数据设置清理。</p>
+        </details>
+        <details class="guide-fold" id="uninstall-android"><summary>Android 手机</summary>
+          <p>先从各应用另存要保留的资料；导出的功能包仅含软件。长按 Lanlet 主图标选择「卸载」，或在系统设置的应用信息中卸载。私有安装包、节点身份、密码和 WebView 存档随应用移除。下载目录的收件、导出文件及 APK 可自行删除；残留的桌面快捷图标可长按移除。</p>
+        </details>
+        <p>自己创建的快捷方式、备份、下载和导出文件按保存位置另行管理。其他浏览器的记录、来访者设备上的资料及系统日志由相应的软件和设备管理。</p>
       </section>
       <section id="support">
         <h2>还有问题？</h2>
