@@ -253,6 +253,8 @@ class Site:
         )
         langlink = url(path, "en" if lang == "zh" else "zh")
         canonical = self.base + url(path, lang)
+        brand_name = t("Lanlet 邻站", "Lanlet", lang)
+        page_title = title if "Lanlet" in title else f"{title} · {brand_name}"
         structured = {
             "@context": "https://schema.org",
             "@type": "Article" if article else "WebPage",
@@ -283,6 +285,7 @@ class Site:
         footer_links = [
             (url("download", lang), t("下载", "Downloads", lang)),
             (url("docs", lang), t("使用帮助", "Help", lang)),
+            (url("blog", lang), t("短片与笔记", "Films and notes", lang)),
             (url("community", lang), t("社区", "Community", lang)),
             (url("docs/contribute", lang), t("开源项目", "Open source", lang)),
             ("/kit/start.zh.md" if lang == "zh" else "/kit/start.md", t("开发文档", "Developer guide", lang)),
@@ -305,12 +308,12 @@ class Site:
         doc = f'''<!doctype html>
 <html lang="{language}"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)} · Lanlet</title><meta name="description" content="{esc(description)}">
+  <title>{esc(page_title)}</title><meta name="description" content="{esc(description)}">
   <meta name="robots" content="{robots}"><link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="zh-CN" href="{self.base + url(path, "zh")}">
   <link rel="alternate" hreflang="en" href="{self.base + url(path, "en")}">
   <link rel="alternate" hreflang="x-default" href="{self.base + url(path, "zh")}">
-  <meta property="og:title" content="{esc(title)} · Lanlet"><meta property="og:description" content="{esc(description)}">
+  <meta property="og:title" content="{esc(page_title)}"><meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="{"article" if article else "website"}"><meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{self.base}{esc(share_image)}"><meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">

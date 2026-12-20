@@ -346,16 +346,32 @@ def cli_steps(site, pack, lang):
         if item["id"] not in {"linux-cli", "windows-cli"} or not item.get("releaseUrl"):
             continue
         windows = item["id"] == "windows-cli"
-        executable = ".\\lanlet-windows-x64.exe" if windows else "./lanlet-linux-x64"
-        commands = [] if windows else ["chmod +x ./lanlet-linux-x64"]
+        executable = (".\\" if windows else "./") + item["assetName"]
+        commands = [] if windows else [f"chmod +x {executable}"]
         commands += [
             f"{executable} check {pack['assetName']}",
             f"{executable} --data ./lanlet-library install {pack['assetName']}",
             f"{executable} --data ./lanlet-library serve --port 0",
         ]
+        sharing = ""
         if pack["id"] in {"gomoku", "live-im", "file-album"}:
             commands[-1] += " --share " + pack["packageId"]
-        content += f'<section id="run-{"windows" if windows else "linux"}"><h3>{"Windows PowerShell" if windows else "Linux"}</h3><p>{t("把命令行工具与上方作品包保存到同一文件夹，在该文件夹打开终端：", "Save the CLI and the pack above in the same folder, then open a terminal there:", lang)}</p><pre><code>{esc(chr(10).join(commands))}</code></pre><p>{t("保持终端运行，打开它打印的地址，从作品库选择", "Keep the terminal running, open the address it prints, and select", lang)} <strong>{esc(localized(pack["name"], lang))}</strong> · ID <code>{esc(pack["packageId"])}</code>.</p></section>'
+            sharing = t(
+                "最后一行开启共享，能连接的人可以下载原包并访问共享文件。请用可信网络，朋友打开终端中 LAN 行的地址。只在本机用时，删去 --share 及后面的作品 ID。",
+                "The last line shares the pack, its download and shared files. On a trusted network, friends can open the LAN address. For local use, omit --share and the app ID after it.",
+                lang,
+            )
+        platform = "windows" if windows else "linux"
+        setup = link("download", platform, t("工具下载与校验", "Download and verify the CLI", lang), lang)
+        content += (
+            f'<section id="run-{platform}"><h3>{"Windows PowerShell" if windows else "Linux"}</h3>'
+            f'<p>{setup} · {t("把工具和作品包放在同一文件夹，在这里打开终端。", "Open a terminal in the folder with both the CLI and the pack.", lang)}</p>'
+            + (f"<p>{sharing}</p>" if sharing else "")
+            + f'<pre><code>{esc(chr(10).join(commands))}</code></pre>'
+            f'<p>{t("保持终端运行，在浏览器打开本机地址，选择", "Keep the terminal open, visit the local address in your browser and choose", lang)} '
+            f'<strong>{esc(localized(pack["name"], lang))}</strong> · ID <code>{esc(pack["packageId"])}</code>. '
+            f'{t("用完按 Ctrl+C 停止。", "Press Ctrl+C to stop.", lang)}</p></section>'
+        )
     return (
         '<details class="work-spec"><summary>'
         + t("用命令行运行此作品", "Run this work with the CLI", lang)
@@ -407,6 +423,23 @@ def pig_wash(site, lang):
     work_page(site, pig, lang)
 
 
+def cli_setup(item, lang, digest):
+    windows = item["id"] == "windows-cli"
+    name = item["assetName"]
+    terminal = "PowerShell" if windows else t("终端", "a terminal", lang)
+    checksum = f"Get-FileHash .\\{name} -Algorithm SHA256" if windows else f"sha256sum ./{name}"
+    start = f".\\{name} version" if windows else f"chmod +x ./{name}\n./{name} version"
+    return (
+        f'<details class="cli-setup"><summary>{t("校验与首次运行", "Verify and run the CLI", lang)}</summary>'
+        f'<p>{t(f"无需安装。打开下载文件夹，在这里启动 {terminal}，先运行", f"No installer needed. Open {terminal} in your download folder and run", lang)}</p>'
+        f'<pre><code>{esc(checksum)}</code></pre>'
+        f'{digest}<p>{t("逐位比对上面的校验值。确认一致后再运行", "Compare the result with the checksum above. Only if it matches, run", lang)}</p>'
+        f'<pre><code>{esc(start)}</code></pre>'
+        f'<p>{t("看到版本号", "Look for version", lang)} {esc(item["version"])} · '
+        f'{link("docs", "desktop", t("导入并打开作品", "Import and open an app", lang), lang)}</p>'
+    )
+
+
 def download_item(site, item, lang, published=True):
     platform = item.get("platform", "")
     name = localized(item["name"], lang)
@@ -428,23 +461,49 @@ def download_item(site, item, lang, published=True):
     elif extension in {"APK", "EXE"}:
         label += " " + extension
     action = asset_link(site, item, label, lang) if published else ""
+    digest = f'<p>SHA-256 <code class="work-digest">{esc(item["sha256"])}</code></p>'
+    if published and item["id"].endswith("-cli"):
+        details = cli_setup(item, lang, digest)
+    else:
+        details = (
+            f'<details><summary>{t("文件与校验值", "File and checksum", lang)}</summary>'
+            f'<p><code>{esc(item["assetName"])}</code></p>{digest}'
+        )
     facts = " · ".join(filter(None, (esc(item["version"]), size_label, signing)))
     notes = ""
     if item.get("releasePage"):
         notes = f'<p><a href="{esc(item["releasePage"])}">{t("版本说明", "Release notes", lang)}</a></p>'
     return f"""<article class="platform-file">
         <h3>{esc(name)}</h3><p class="file-meta">{facts}</p>{action}
-        <details><summary>{t("文件与校验值", "File and checksum", lang)}</summary>
-        <p><code>{esc(item["assetName"])}</code></p>
-        <p>SHA-256 <code class="work-digest">{esc(item["sha256"])}</code></p>{notes}</details>
+        {details}{notes}</details>
     </article>"""
+
+
+def pack_downloads(site, lang):
+    rows = []
+    for pack in site.catalog["packages"]:
+        if not pack.get("releaseUrl"):
+            continue
+        title = esc(localized(pack["name"], lang))
+        guide = url("works/" + pack["id"], lang)
+        rows.append(
+            f'<li><a href="{guide}">{title}</a> <small>{esc(pack["version"])}</small>'
+            f'{asset_link(site, pack, t("下载", "Download", lang) + " " + pack["assetName"], lang, "work-file-link")}</li>'
+        )
+    if not rows:
+        return ""
+    return (
+        f'<section id="packs"><h2>{t("官方作品包", "Official app packs", lang)}</h2>'
+        f'<p>{t("先下载对应系统的 Lanlet，再选作品包。保留原文件，无需解压。点作品名查看运行命令、许可和校验值。", "Get Lanlet for your system, then choose a pack. Leave it zipped. Open the app name for commands, licensing and checksums.", lang)}</p>'
+        f'<ul>{"".join(rows)}</ul></section>'
+    )
 
 
 def downloads(site, lang):
     title = t("下载 Lanlet", "Download Lanlet", lang)
     description = t(
-        "选择你的设备，打开朋友分享的作品。",
-        "Choose your device to open something a friend shared.",
+        "按设备查看正式下载、校验值和运行步骤。已有作品文件也可以直接导入 Lanlet。",
+        "Find the available downloads, checksums and setup steps for your device, or open a pack you already have.",
         lang,
     )
     sections = []
@@ -499,6 +558,9 @@ def downloads(site, lang):
         sections.append(
             f'<section class="device-panel" id="{platform}">{title_line}<p class="device-status">{status}</p>{files}<p class="device-help">{help_link} · {uninstall}</p></section>'
         )
+    packs = pack_downloads(site, lang)
+    if packs:
+        choices.append(link("download", "packs", t("作品包", "App packs", lang), lang, "platform-jump"))
     other_items = [
         item for item in items if item["id"] in ("agent-skill", "developer-examples")
     ]
@@ -510,12 +572,13 @@ def downloads(site, lang):
         creator_files += download_item(site, item, lang, published)
     content = f'''<div class="wrap client-download">
         <div class="works-intro"><h1>{title}</h1><p>{description}</p></div>
-        <p class="device-help"><a href="{url("create", lang)}">{t("已有网页？让 AI 帮你打包、测试和分享", "Already have a web app? Package, test and share it with AI", lang)} →</a></p>
         <nav class="platform-nav" aria-label="{t("跳转到设备", "Jump to device", lang)}">{"".join(choices)}</nav>
         <div class="device-list">{"".join(sections)}</div>
         <p class="system-footnote">{t("iPhone、iPad 和 Mac 暂无 Lanlet 客户端。", "Lanlet is not available for iPhone, iPad or Mac yet.", lang)}</p>
+        {packs}
         <div class="download-resources"><h2>{t("创作与帮助", "Create and explore", lang)}</h2>
         <div class="resource-links">
+        <a href="{url("create", lang)}">{t("打包自己的网页", "Package your web app", lang)} →</a>
         <a href="{url("agent", lang)}">{t("做一个自己的小工具", "Make your own tool", lang)} →</a>
         <a href="{url("packages", lang)}">{t("浏览官方作品", "Browse official works", lang)} →</a></div>
         <p><a href="/kit/SKILL.md">{t("在线 Agent 指南", "Online agent guide", lang)}</a> · <a href="{url("create#examples", lang)}">{t("可运行的源码和升级示例", "Editable examples and upgrade tests", lang)}</a></p>

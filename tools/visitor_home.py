@@ -30,8 +30,8 @@ def home(site, lang):
     first_line = t("数字生活，", "Digital life ", lang)
     second_line = t("不止于互联网。", "beyond the Internet.", lang)
     subtitle = t(
-        "把你做好的网页变成一个文件，朋友拿到就能用 Lanlet 打开。想一起下五子棋？电脑开局，朋友用浏览器连到这台电脑，同一热点下没有互联网也能玩。",
-        "Turn your web app into a file friends can open with Lanlet. Want to play Gomoku together? Host on your computer. Friends can join in a browser on the same hotspot, even without internet.",
+        "用 Lanlet 邻站打开朋友发来的应用，或在电脑上开一局五子棋、传文件、建聊天室。朋友连上同一热点，用浏览器访问你的电脑，没有互联网也能一起用。",
+        "Open an app a friend sent you, or host Gomoku, a file exchange or a chat on your computer. Friends on the same hotspot can join in a browser while your computer is reachable, even without internet.",
         lang,
     )
     purposes = (
@@ -53,8 +53,8 @@ def home(site, lang):
             "create",
             "我想分享自己做的应用",
             "I made an app to share",
-            "让 AI 帮我打包和测试",
-            "Test it with AI",
+            "打包和分享网页",
+            "Package a web app",
         ),
     )
     shortcuts = "".join(
@@ -83,7 +83,7 @@ def home(site, lang):
           <p>{subtitle}</p>
           <div class="hero-actions">
             <a class="button" href="{url("download", lang)}">{t("下载 Lanlet", "Download Lanlet", lang)}</a>
-            <a class="button secondary" href="{url("create", lang)}">{t("用 AI 交付我的网页", "Package my web app", lang)}</a>
+            <a class="button secondary" href="{url("packages", lang)}">{t("浏览官方作品", "Explore apps", lang)}</a>
           </div>
           <small class="hero-platforms" aria-label="{t("支持的平台", "Supported platforms", lang)}">{platform_hint}</small>
         </div>
@@ -112,4 +112,5 @@ def home(site, lang):
         </div>
       </section>
     </div>'''
-    site.page("", first_line + second_line, subtitle, content, lang)
+    title = t("局域网共享与离线应用", "Local network sharing and offline apps", lang)
+    site.page("", title, subtitle, content, lang)

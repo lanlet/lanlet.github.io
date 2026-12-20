@@ -139,6 +139,22 @@ class WorkJourneyTests(unittest.TestCase):
         packages(site, "en")
         self.assertNotIn("work-routes", site.pages[("packages", "en")])
 
+    def test_download_page_follows_verified_assets_and_explains_first_run(self):
+        site = SiteFixture(["windows-cli", "linux-cli", "gomoku"])
+        for lang, prefix in (("zh", ""), ("en", "/en")):
+            downloads(site, lang)
+            html = site.pages[("download", lang)]
+            self.assertIn(f'href="{prefix}/download/#packs"', html)
+            self.assertIn(f'href="{prefix}/works/gomoku/"', html)
+            self.assertIn(site.pack("gomoku")["releaseUrl"], html)
+            self.assertNotIn("/download/v1/file-album.zip", html)
+            for exe, check in (("./lanlet-linux-x64", "sha256sum"), (".\\lanlet-windows-x64.exe", "Get-FileHash")):
+                self.assertLess(html.index(f"{check} {exe}"), html.index(f"{exe} version"))
+            empty = SiteFixture()
+            downloads(empty, lang)
+            self.assertNotIn("#packs", empty.pages[("download", lang)])
+            self.assertNotIn('class="cli-setup"', empty.pages[("download", lang)])
+
     def test_unavailable_detail_has_one_conclusion_and_no_old_story_promotion(self):
         site = SiteFixture()
         pig_wash(site, "en")

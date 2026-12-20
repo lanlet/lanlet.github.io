@@ -84,7 +84,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(headline, "".join(document.text))
 
             links = iter(document.links)
-            for action in ("download/", "create/", "docs/#open", "packages/", "create/"):
+            for action in ("download/", "packages/", "docs/#open", "packages/", "create/"):
                 self.assertIn(f"{prefix}/{action}", links)
             after_shortcuts = list(links)
             works = after_shortcuts[:after_shortcuts.index(f"{prefix}/agent/")]
