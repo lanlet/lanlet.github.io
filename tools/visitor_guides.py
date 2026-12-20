@@ -125,13 +125,20 @@ def create(site, lang):
     copy = t("复制提示词", "Copy prompt", lang)
     done = t("已复制", "Copied", lang)
     fallback = t("已选中文字，请用系统复制操作。", "Text selected. Use your device’s Copy command.", lang)
-    controls = (
-        f'<div class="copy-actions"><button type="button" hidden data-copy-prompt>{copy}</button>'
-        f'<span role="status" data-copy-status data-copied="{done}" data-selected="{fallback}"></span></div>'
-    )
+    def controls(guide=False):
+        download = ""
+        if guide:
+            label = t("下载指南给助手", "Download guide for your agent", lang)
+            download = f'<a href="/kit/SKILL.md" download="SKILL.md">{label}</a>'
+        return (
+            f'<div class="copy-actions"><button type="button" hidden data-copy-prompt>{copy}</button>'
+            f'{download}<span role="status" data-copy-status data-copied="{done}" data-selected="{fallback}"></span></div>'
+        )
+
     content = (
         _content("create", lang)
-        .replace("<!--COPY-->", controls)
+        .replace("<!--COPY_GUIDE-->", controls(guide=True))
+        .replace("<!--COPY-->", controls())
         .replace("<!--OPEN_COMMANDS-->", _command_folds(site, files, lang, pack=False))
         .replace("<!--SHARE_COMMANDS-->", _library_commands(files, lang, share=True))
     )

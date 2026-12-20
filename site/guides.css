@@ -159,6 +159,7 @@
 .delivery-intro p { max-width: 27em; margin-top: 1.35rem; color: var(--muted); font-size: clamp(1rem, 1.32vw, 1.22rem); }
 .delivery-intro .jump-links { font-weight: 550; font-size: .96rem; }
 .delivery .first-prompt { padding: clamp(1.5rem, 3vw, 2.7rem); border: 0; background: var(--tint); border-radius: 16px; }
+.first-prompt .copy-actions a { font-size: .9rem; font-weight: 550; }
 .first-prompt h2 { margin-bottom: .85rem; font-size: 1.35rem; }
 .first-prompt .copy-actions button { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-size: 1rem; }
 .first-prompt .copy-actions button:hover { background: var(--accent-hover); }

@@ -99,5 +99,6 @@ class CreatorJourneyTests(unittest.TestCase):
                 self.assertEqual(create.count("data-copy-prompt"), 4)
                 self.assertEqual(create.count("https://lanlet.org/kit/SKILL.md"), 4)
                 self.assertIn("serve --port 0 --share myclass.quiz", create)
+                self.assertIn('href="/kit/SKILL.md" download="SKILL.md"', create)
                 self.assertIn('href="/kit/get-kit.js" download', create)
                 self.assertIn("export myclass.quiz", (root / "docs/index.html").read_text())
