@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;background:#0b1531;color:#eef2ff;display:grid;place-items:center;min-height:100svh;font:16px/1.6 system-ui,sans-serif}main{width:min(94%,650px);background:#152446;border:1px solid #354467;border-radius:24px;overflow:hidden;box-shadow:0 20px 90px #030b1c88}header,footer{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:13px;color:#bdccee}header{padding:19px 6%}b{font-size:17px;color:#ffdd9b}img{width:100%;display:block}section{padding:0 6% 5%}h1{font-size:clamp(18px,5vw,29px);font-weight:600;margin:7% 0 5%}#answers{display:flex;gap:3%}button{flex:1;border:1px solid #778fbc;background:#20355f;color:inherit;font:600 18px system-ui;padding:13px 0;border-radius:14px;cursor:pointer}button:hover,button:focus-visible{border-color:#ffc470}button.on{background:#ffcf81;border-color:#ffcf81;color:#142342}p{color:#8ee4d0;min-height:3.2em;margin:5% 0 0}footer{border-top:1px solid #375079;padding-top:4%}
+
+details { margin-top: 1.25rem; font-size: .93rem }
+summary { cursor: pointer; color: #ffdd9b }
+details p { color: #bdccee; min-height: auto; margin: .5rem 0 }
+details input { width: 100%; padding: .6rem; border: 0; border-radius: .5rem; margin: .25rem 0 }
+details a { display: inline-block; padding: .6rem 0; color: #8ee4d0 }
+[hidden] { display: none }
+button:disabled { cursor: default }
+#saves button { padding: .6rem .9rem; font-size: .95rem; border-radius: .6rem }
+#saves textarea { display: block; width: 100%; border: 0; padding: .6rem; border-radius: .5rem; margin-top: .6rem }
+#saves a { margin-left: .5rem }

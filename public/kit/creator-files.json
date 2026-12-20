@@ -1,0 +1,177 @@
+[
+  {
+    "path": "spec/delivery.md",
+    "file": "spec/delivery.md",
+    "sha256": "6e1b412229fe25b3008d7b2ce5ce699f24a5fa27964d57500d06831dd842d098",
+    "upstreamSha256": "864f6585896c6115e214188616df40ab366aacb8916a083307b2f72477faa4d7"
+  },
+  {
+    "path": "spec/discovery.md",
+    "file": "spec/discovery.md",
+    "sha256": "fad0831e0e2afee86843403a7ddc6d9914c17b303420696b31c3a68559528079"
+  },
+  {
+    "path": "spec/host.md",
+    "file": "spec/host.md",
+    "sha256": "72f9e73eb9dce2cbe79bfb3ee2046b8bcd464adbffd2c94e2db3447aa1d5a10c",
+    "upstreamSha256": "04c5d396165850ae8dc4c381e06c92702b4499677d33700e8dc69412aea8c6e3"
+  },
+  {
+    "path": "spec/multiplayer.md",
+    "file": "spec/multiplayer.md",
+    "sha256": "80910a3fff9f2c62de96cdd995a661113d418513b35595a7ec34289d856a621a",
+    "upstreamSha256": "633a920b506b53aa14cd3ad6b3ed2aaba8c2fd963a34ae7936bab334531ac6ec"
+  },
+  {
+    "path": "spec/pack.md",
+    "file": "spec/pack.md",
+    "sha256": "7e12c7f002295113db568230cb43526fb8abedaf6c8ad384451fdf17b83035de",
+    "upstreamSha256": "d16f63caef05e94e488cab4ab77e638fae4d21626cda393533cb447fe07d78dc"
+  },
+  {
+    "path": "scripts/package.json",
+    "file": "scripts/package.json",
+    "sha256": "beab7ea441f343bdb5036ce8c265cd677a697bf8aa5f3d51b6a4963047519f3d"
+  },
+  {
+    "path": "scripts/package-lock.json",
+    "file": "scripts/package-lock.json",
+    "sha256": "9bcd4f3cfbd954be2ee9f9e4be9acd9338991c09cdbede0d6b4cf757a9a9b884"
+  },
+  {
+    "path": "scripts/deliver.js",
+    "file": "scripts/deliver.js",
+    "sha256": "c353e281322b43d0f916b2376668eac2c38e446e1c0a853bcfe9523e9aeac1cd",
+    "upstreamSha256": "9fa12cfaffa4fc3a24077bba8d7b2f6d7f9d51b9746253cc98a6fc05ccde0128"
+  },
+  {
+    "path": "scripts/resources.js",
+    "file": "scripts/resources.js",
+    "sha256": "b95818aa4c1b818d96840015ba3c7254ca1f81b176becd38a69d6b5533432703"
+  },
+  {
+    "path": "scripts/runtime.js",
+    "file": "scripts/runtime.js",
+    "sha256": "6aa3cc3dcc2529a47c9292682d853ece91eae890482fc041759c11a5aa73b47d"
+  },
+  {
+    "path": "examples/astro/index.html.txt",
+    "file": "examples/astro/index.html",
+    "sha256": "8eb3056eef663bb684d02a1b6c43f99d21b84681dbf90b51adbc03980efd295b"
+  },
+  {
+    "path": "examples/astro/manifest.json",
+    "file": "examples/astro/manifest.json",
+    "sha256": "6daf154088ef62c17d2f55a7470b705d9e13bca19f7afa6a589da53c26f954bf"
+  },
+  {
+    "path": "examples/astro/LICENSE.txt",
+    "file": "examples/astro/LICENSE.txt",
+    "sha256": "88dbda43c8fa58a33c9e6c105418ee44f301b28f2cf24aaeb972570cff78cfc6"
+  },
+  {
+    "path": "examples/astro/assets/style.css",
+    "file": "examples/astro/assets/style.css",
+    "sha256": "f75462a69cdb8862c40be357e6f06dc255f9245f3947529ed1e82f16fc6c6f59"
+  },
+  {
+    "path": "examples/astro/assets/quiz.js",
+    "file": "examples/astro/assets/quiz.js",
+    "sha256": "2bcfda72e141e6ab5daa8054f747d9103416bcc072c45b066f283eff76a0c0ba"
+  },
+  {
+    "path": "examples/astro/assets/orbit.svg",
+    "file": "examples/astro/assets/orbit.svg",
+    "sha256": "7f0e4e90d5b2fd84bc22f5d47db87c62597aefa53ff20a126c52292f23c3e4e4"
+  },
+  {
+    "path": "examples/astro/assets/lanlet-room.js",
+    "file": "examples/astro/assets/lanlet-room.js",
+    "sha256": "b05cb622d028dfcf5fb48a17d45a3e43349843313aeb6c8f0df8df6fdf3f5ada"
+  },
+  {
+    "path": "examples/astro/assets/progress.js",
+    "file": "examples/astro/assets/progress.js",
+    "sha256": "646a39ef040200dad08076cf4351af71657dedbc1c3e93a5aa9f42a64faaa8a1"
+  },
+  {
+    "path": "examples/astro/LICENSE.txt",
+    "file": "examples/astro-v1/LICENSE.txt",
+    "sha256": "88dbda43c8fa58a33c9e6c105418ee44f301b28f2cf24aaeb972570cff78cfc6"
+  },
+  {
+    "path": "examples/astro/assets/orbit.svg",
+    "file": "examples/astro-v1/assets/orbit.svg",
+    "sha256": "7f0e4e90d5b2fd84bc22f5d47db87c62597aefa53ff20a126c52292f23c3e4e4"
+  },
+  {
+    "path": "examples/astro-v1/assets/quiz.js",
+    "file": "examples/astro-v1/assets/quiz.js",
+    "sha256": "56bf4c00b608468ef9fa911c30af640ab8ef61ff8f87ab2c32edb09ad7372ec9"
+  },
+  {
+    "path": "examples/astro-v1/assets/style.css",
+    "file": "examples/astro-v1/assets/style.css",
+    "sha256": "e96f41bee64541dadf3fe2fb9aae9f12767f20b009f58339b13196249a1dd230"
+  },
+  {
+    "path": "examples/astro-v1/index.html.txt",
+    "file": "examples/astro-v1/index.html",
+    "sha256": "0935f756e3d086ebdcacee09a2295dcff33632dfaa258ad62cfdc84549a23d30"
+  },
+  {
+    "path": "examples/astro-v1/manifest.json",
+    "file": "examples/astro-v1/manifest.json",
+    "sha256": "2b557fd8303c3e013573b70034b2bf2158781dc0ec932f8af5ff985df99f08b4"
+  },
+  {
+    "path": "first.json",
+    "file": "first.json",
+    "sha256": "5f8916b7f63dc362eb811ee7c386430d5b1695fd5f560e6f3cc867530e3f4fdf"
+  },
+  {
+    "path": "update.json",
+    "file": "update.json",
+    "sha256": "a34b69c2d53c005bd3546af703a14144ee195bb8d5f4faa03d0f67f271c218e1"
+  },
+  {
+    "path": "LICENSE.txt",
+    "file": "LICENSE.txt",
+    "sha256": "88dbda43c8fa58a33c9e6c105418ee44f301b28f2cf24aaeb972570cff78cfc6"
+  },
+  {
+    "path": "example.md",
+    "file": "example.md",
+    "sha256": "9072bdc0bfd933846fbc15ad6dbe7d3f1877d953d9fe65441d54c8226dde3484"
+  },
+  {
+    "path": "manifest.schema.json",
+    "file": "manifest.schema.json",
+    "sha256": "3102085b646361a318d699827abe07f333e8b7f43b165753fcd71248cabfb982"
+  },
+  {
+    "file": "start.md",
+    "path": "start.md",
+    "sha256": "aceae9b2dbd2483df12d6b90ca1d64e4fece95322f8c544d2c2cd7486e2d092d"
+  },
+  {
+    "file": "start.zh.md",
+    "path": "start.zh.md",
+    "sha256": "37508991b12bb97e69ba3e5e374212157147edd91a3b26af8b54c137ff6eec6c"
+  },
+  {
+    "file": "SKILL.md",
+    "path": "SKILL.md",
+    "sha256": "f2e944a1fbc8626f41de25d48c4e60b9561e0a0ccce69f8f28d0d45e7106d2ea"
+  },
+  {
+    "file": "distribution.md",
+    "path": "distribution.md",
+    "sha256": "5ad4530b2e847542bc0bb44727ac18e7d3ec2aa037afa1a0c702a18095be184a"
+  },
+  {
+    "file": "distribution.zh.md",
+    "path": "distribution.zh.md",
+    "sha256": "4e0430b980e25a7590d80eb1ed2f3db896506ec99b30b37ef2fd862bdf173489"
+  }
+]

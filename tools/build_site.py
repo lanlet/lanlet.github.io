@@ -16,7 +16,8 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(ROOT))
 
 from tools.site_text import esc, t, url
-from tools.visitor_guides import agent, docs
+from tools.check_creator_kit import build_sources
+from tools.visitor_guides import agent, create, docs
 from tools.visitor_home import home
 from tools.visitor_works import downloads, packages, pig_wash
 
@@ -243,11 +244,11 @@ class Site:
     def page(self, path, title, description, content, lang, article=False):
         nav = [
             ("packages", "作品", "Works"),
-            ("agent", "创作", "Create"),
+            ("create", "创作", "Create"),
             ("docs", "帮助", "Help"),
         ]
         navhtml = "".join(
-            f'<a href="{url(p, lang)}" {"aria-current=page" if path == p or (p == "packages" and path.startswith("works/")) else ""}>{t(z, e, lang)}</a>'
+            f'<a href="{url(p, lang)}" {"aria-current=page" if path == p or (p == "create" and path == "agent") or (p == "packages" and path.startswith("works/")) else ""}>{t(z, e, lang)}</a>'
             for p, z, e in nav
         )
         langlink = url(path, "en" if lang == "zh" else "zh")
@@ -294,9 +295,11 @@ class Site:
             page_css = "home"
         elif path in ("packages", "download") or path.startswith("works/"):
             page_css = "works"
-        elif path in ("docs", "agent"):
+        elif path in ("docs", "agent", "create"):
             page_css = "guides"
         stylesheet = f'<link rel="stylesheet" href="{self.asset_urls[page_css + ".css"]}">' if page_css else ""
+        if path in ("agent", "create"):
+            content += f'<script src="{self.asset_urls["kit/copy-prompt.js"]}" defer></script>'
         if path == "agent":
             content = content.replace('src="/kit/score-example.js"', f'src="{self.asset_urls["kit/score-example.js"]}"')
         doc = f'''<!doctype html>
@@ -335,11 +338,16 @@ class Site:
         return f'<div class="wrap"><div class="page-head"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="lead">{text}</p></div></div>'
 
     def community_page(self, lang):
-        title = t("社区", "Community", lang)
-        description = t("问个问题，聊聊用法，或告诉我们哪里可以做得更好。", "Ask a question, trade tips, or tell us what could work better.", lang)
+        title = t("Lanlet 社区", "Lanlet Community", lang)
+        description = t(
+            "没有互联网时，你想和身边的人一起做什么？欢迎用中文或英文分享一次经历、一个作品，或一个还没实现的想法。",
+            "What would you like to do with the people around you when there is no Internet? Share an experience, an app you made or an idea in English or Chinese.",
+            lang,
+        )
         choices = [
             ("discussions/categories/q-a", "我有一个问题", "Ask a question", "说说你想做什么，卡在了哪一步。", "Tell us what you’re trying to do and where you got stuck."),
-            ("discussions/categories/ideas", "聊聊想法和用法", "Share an idea", "聊聊你做工具的办法，或还没找到的那个工具。", "Share a way of making something, or a tool you wish you had."),
+            ("discussions/categories/general", "聊聊使用和创作经历", "Share something you tried", "说说你用过或做过的作品，别人可以怎样试试你的做法。", "Tell us about an app you used or made and how someone else could try your approach."),
+            ("discussions/categories/ideas", "提个想法", "Suggest an idea", "你希望能用身边的设备做什么？这会帮到谁？", "What would you like to do with nearby devices? Who would it help?"),
             ("issues/new/choose", "报告故障", "Report a problem", "附上设备、操作步骤和你看到的结果。", "Include your device, what you did and what happened."),
             ("security", "私下报告安全问题", "Report a security concern", "通过私密渠道联系维护者。", "Contact the maintainers privately."),
         ]
@@ -349,7 +357,12 @@ class Site:
         ) if self.community else f'<p>{t("社区讨论入口暂未开放。", "Community discussions are not available here yet.", lang)}</p>'
         content = f'''<div class="wrap support-spread"><div class="support-intro">
 <h1>{title}</h1><p class="lead">{description}</p>
-{self.a("docs", t("查阅使用帮助", "Browse help", lang), lang, "textlink")}
+<div class="actions">{self.a("docs", t("查阅使用帮助", "Browse help", lang), lang, "textlink")}{self.a("agent", t("试做一个作品", "Make your first app", lang), lang, "textlink")}</div>
+<details><summary>{t("社区的愿景与使命", "Our vision and mission", lang)}</summary>
+<p><strong>{t("愿景", "Vision", lang)}</strong><br>{t("一个软件可以自由流动、数字服务可以在身边自然发生的世界。", "A world where software flows freely and digital services happen naturally around us.", lang)}</p>
+<p><strong>{t("使命", "Mission", lang)}</strong><br>{t("让数字生活不再依赖互联网。", "Make digital life independent of the Internet.", lang)}</p>
+<p>{t("做好的软件可以直接交给朋友，也可以在自己的网站发布。在哪里分享、是否收费，都由创作者决定。", "Pass your app to a friend or publish it on your own website. You choose where to share it and whether to charge.", lang)}</p>
+<a class="textlink" href="/community/MISSION.md" download="Lanlet-Community.md">{t("保存完整双语章程（Markdown）", "Save the bilingual charter (Markdown)", lang)}</a></details>
 </div><section class="support-options" aria-label="{t("联系社区", "Contact the community", lang)}">{rows}
 <p class="fine">{t("社区讨论和反馈使用 GitHub 账号。", "You’ll need a GitHub account to post.", lang) if self.community else ""}</p></section></div>'''
         self.page("community", title, description, content, lang)
@@ -489,11 +502,15 @@ class Site:
         for name in ("style.css", "home.css", "works.css", "guides.css"):
             shutil.copy2(ROOT / "site" / name, self.out / name)
             self.generated.add(name)
-        for asset in ("style.css", "home.css", "works.css", "guides.css", "kit/score-example.js"):
+        build_sources(self.out / "kit")
+        self.generated.update(("kit/get-kit.js", "kit/get-kit.sha256.txt"))
+        for asset in ("style.css", "home.css", "works.css", "guides.css", "kit/score-example.js", "kit/copy-prompt.js"):
             digest = hashlib.sha256((self.out / asset).read_bytes()).hexdigest()[:12]
             self.asset_urls[asset] = f"/{asset}?v={digest}"
-        for source in (ROOT / "brand/licenses").glob("*-LICENSE.txt"):
-            rel = Path("brand/licenses") / source.name
+        documents = [ROOT / "community/MISSION.md"]
+        documents.extend((ROOT / "brand/licenses").glob("*-LICENSE.txt"))
+        for source in documents:
+            rel = source.relative_to(ROOT)
             (self.out / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, self.out / rel)
             self.generated.add(rel.as_posix())
@@ -509,6 +526,7 @@ class Site:
             self.community_page(lang)
             docs(self, lang)
             agent(self, lang)
+            create(self, lang)
             self.supporting_docs(lang)
             self.blog(lang)
         sitemap = (

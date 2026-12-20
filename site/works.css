@@ -195,6 +195,7 @@
 .pig-frames figure, .evidence-shots figure { margin: 0; }
 .pig-frames img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: 50% 46%; border-radius: 5px; }
 .pig-frames figcaption, .evidence-shots figcaption { color: var(--muted, #686871); font-size: 13px; }
+.client-download > .device-help { margin-bottom: 1.5rem; }
 .platform-nav {
   display: flex;
   flex-wrap: wrap;

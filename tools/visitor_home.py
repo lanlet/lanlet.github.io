@@ -1,10 +1,10 @@
-"""Product home, with a real game, its file and the library that opens it."""
+"""Product home, with a shared board, its app file and the library that opens it."""
 
 from tools.site_text import esc, localized, t, url
 from tools.visitor_works import available_platforms, work_description
 
 
-FEATURED_WORKS = ("pig-wash", "gomoku", "file-album", "live-im", "snake-solo")
+FEATURED_WORKS = ("gomoku", "file-album", "live-im", "pig-wash", "snake-solo")
 
 
 def work_tile(site, pack, lang):
@@ -27,15 +27,11 @@ def work_tile(site, pack, lang):
 
 
 def home(site, lang):
-    title = t("软件，也可以像文件一样分享。", "Share software like a file.", lang)
-    title_lines = t(
-        "软件，也可以<span>像文件一样分享。</span>",
-        "Share software <span>like a file.</span>",
-        lang,
-    )
+    first_line = t("数字生活，", "Digital life ", lang)
+    second_line = t("不止于互联网。", "beyond the Internet.", lang)
     subtitle = t(
-        "用 AI 做个游戏、做个小工具，送给朋友，让他们在自己的设备上使用。",
-        "Make a game or a little tool with AI. Send it to a friend to use on their own device.",
+        "把你做好的网页变成一个文件，朋友拿到就能用 Lanlet 打开。想一起下五子棋？电脑开局，朋友用浏览器连到这台电脑，同一热点下没有互联网也能玩。",
+        "Turn your web app into a file friends can open with Lanlet. Want to play Gomoku together? Host on your computer. Friends can join in a browser on the same hotspot, even without internet.",
         lang,
     )
     purposes = (
@@ -48,17 +44,17 @@ def home(site, lang):
         ),
         (
             "packages",
-            "我想找点好玩的",
-            "I want something fun",
-            "浏览游戏和实用工具",
-            "Browse games and tools",
+            "我想和朋友一起用",
+            "I want to try this with a friend",
+            "挑一个作品",
+            "Choose an app",
         ),
         (
-            "agent#share",
+            "create",
             "我想分享自己做的应用",
             "I made an app to share",
-            "从 AI 创作到作品分享",
-            "Create and share",
+            "让 AI 帮我打包和测试",
+            "Test it with AI",
         ),
     )
     shortcuts = "".join(
@@ -72,16 +68,24 @@ def home(site, lang):
         for key in FEATURED_WORKS
         if key in packages
     )
+    platforms = []
+    released = {item["id"] for item in site.catalog["downloads"] if item.get("releaseUrl")}
+    for platform, label in (("windows", "Windows"), ("linux", "Linux"), ("android", "Android")):
+        if platform in released:
+            platforms.append(label)
+        elif platform + "-cli" in released:
+            platforms.append(label + " x64 CLI")
+    platform_hint = " <span>·</span> ".join(platforms) or t("查看各平台开放情况", "Check platform availability", lang)
     content = f'''<div class="lanlet-home">
       <section class="wrap product-hero" aria-labelledby="product-title">
         <div class="hero-message">
-          <h1 id="product-title">{title_lines}</h1>
+          <h1 id="product-title">{first_line}<span>{second_line}</span></h1>
           <p>{subtitle}</p>
           <div class="hero-actions">
             <a class="button" href="{url("download", lang)}">{t("下载 Lanlet", "Download Lanlet", lang)}</a>
-            <a class="button secondary" href="{url("agent#share", lang)}">{t("分享我的创作", "Share my creation", lang)}</a>
+            <a class="button secondary" href="{url("create", lang)}">{t("用 AI 交付我的网页", "Package my web app", lang)}</a>
           </div>
-          <small class="hero-platforms" aria-label="{t("支持的平台", "Supported platforms", lang)}">Android <span>·</span> Windows <span>·</span> Linux</small>
+          <small class="hero-platforms" aria-label="{t("支持的平台", "Supported platforms", lang)}">{platform_hint}</small>
         </div>
         <figure class="product-object" role="img" aria-label="{t("电脑上的双人五子棋、gomoku.zip 作品文件和手机中的 Lanlet 作品库", "Gomoku on a computer, the gomoku.zip app file, and the Lanlet library on a phone", lang)}">
           <div class="object-set" aria-hidden="true">
@@ -97,15 +101,15 @@ def home(site, lang):
       </section>
       <nav class="wrap visitor-shortcuts" aria-label="{t("按用途浏览", "Find your way", lang)}">{shortcuts}</nav>
       <section class="wrap works-collection" aria-labelledby="official-title">
-        <h2 id="official-title">{t("小小的创意，大大的乐趣。", "Little ideas. A lot of fun.", lang)}</h2>
+        <h2 id="official-title">{t("从一个作品开始", "Choose an app to try", lang)}</h2>
         <div class="official-grid">{tiles}</div>
       </section>
       <section class="make-invitation" aria-labelledby="creator-title">
         <div class="wrap make-inner">
           <div><h2 id="creator-title">{t("有个想法？把它做出来。", "Have an idea? Make it real.", lang)}</h2>
-          <p>{t("给孩子做个小游戏，给朋友做个计分器，给自己做个顺手的小工具。有了 AI，创作软件不一定需要会编程。", "A game for your child. A score counter for a friend. A handy tool just for you. With AI, you can make software even if you’ve never written code.", lang)}</p></div>
+          <p>{t("下次打球，用自己做的计分器。先试试示例，再自己改，或者请 AI 按你们的规则改。做好就可以把文件交给一起打球的人。", "Make a score counter for your next match. Try the example, then change the rules yourself or ask AI to help. Pass the finished file to the people you play with.", lang)}</p></div>
           <a class="button" href="{url("agent", lang)}">{t("开始创作", "Start creating", lang)} <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </div>'''
-    site.page("", title, subtitle, content, lang)
+    site.page("", first_line + second_line, subtitle, content, lang)

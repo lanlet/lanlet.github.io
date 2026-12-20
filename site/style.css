@@ -119,6 +119,8 @@ summary::marker { color: var(--muted); font-size: .86em; }
 .reading-links { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .support-spread { display: grid; grid-template-columns: 4fr 5fr; gap: min(9vw, 140px); padding-block: clamp(58px, 8vw, 116px) clamp(40px, 6vw, 90px); }
 .support-intro p { margin: 20px 0 28px; max-width: 22em; }
+.support-intro details { margin-top: 14px; }
+.support-intro details p { margin: 4px 0 16px; }
 .support-options { border-top: 1px solid var(--line); }
 .support-options > a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 22px 2px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .support-options strong { display: block; font-size: clamp(1.1rem, 1.45vw, 1.32rem); font-weight: 620; }
@@ -157,8 +159,11 @@ summary::marker { color: var(--muted); font-size: .86em; }
 }
 @media (max-width: 374px) {
   :root { --inset: 17px; }
-  .nav { gap: 10px; }
-  .navlinks { gap: 9px; }
+  .nav { gap: 8px; }
+  .navlinks { gap: 8px; }
+  .nav-download span { display: none; }
+  .nav .button { padding-inline: 7px; }
+  .navlinks a, .lang { font-size: 12px; }
 }
 @media (max-width: 420px) {
   html:lang(en) .nav-download span { display: none; }

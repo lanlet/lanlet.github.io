@@ -43,8 +43,8 @@ python3 tools/build-portable.py --platform linux --version 0.4.7 \
 - Android、Windows、Linux 分别复验接收、散列、安装／解压、首次启动、返回应用库、重复启动、导出、同 ID 更新、存档保留和删除。模拟器、WSL 和软件渲染只按对应环境陈述。
 - SHA-256 只证明字节相同，不证明发布者。记录运行时版本、应用 ID、功能包身份、签名状态、构建环境、许可和素材来源。
 
-## Phase 2 派生与兼容实现
+## 派生项目与兼容实现
 
-Phase 2 整体客户端派生先运行 `git clone https://github.com/lanlet/lanlet.git`，再运行仓库测试和 README 中的目标平台构建，然后替换应用/包 ID、桌面集成标识、品牌和签名配置。也可只依据 [Function Package 1.0](spec/pack.md)、[Host Service 1.0](spec/host.md) 和 [Host Discovery 1.0](spec/discovery.md) 独立实现兼容客户端。两条路径的最低验收都包括原字节导入／导出、每个 ID 的稳定 Origin、同 ID 高版本更新保留存档、全新接收者、恶意路径／归档拒绝及真实能力声明。MIT 源码授权不授予商标、官方包名、签名身份、独立游戏或宣传媒体。
+派生完整客户端时，先运行 `git clone https://github.com/lanlet/lanlet.git`，再运行仓库测试和 README 中的目标平台构建，然后替换应用/包 ID、桌面集成标识、品牌和签名配置。也可只依据 [Function Package 1.0](spec/pack.md)、[Host Service 1.0](spec/host.md) 和 [Host Discovery 1.0](spec/discovery.md) 独立实现兼容客户端。两条路径的最低验收都包括原字节导入／导出、每个 ID 的稳定 Origin、同 ID 高版本更新保留存档、全新接收者、恶意路径／归档拒绝及真实能力声明。MIT 源码授权不授予商标、官方包名、签名身份、独立游戏或宣传媒体。
 
 [English](distribution.md)

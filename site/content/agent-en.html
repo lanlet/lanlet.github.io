@@ -3,6 +3,7 @@
     <div class="maker-intro">
       <h1>Make a counter of your own.</h1>
       <p>Start with one button for your next game. Give it a name, add a point and send a copy to a friend.</p>
+      <p><a href="/en/create/">Have a web app? Package, test and deliver it with AI →</a></p>
     </div>
     <div class="maker-stage" data-interactive hidden>
       <div class="score-pad">
@@ -24,23 +25,26 @@
   <section class="guide-spread" id="prompt">
     <div class="guide-heading"><h2>Have another idea?<br>Try it with AI.</h2><p>Copy this prompt and change the game or the rules to suit the person you have in mind.</p></div>
     <div class="prompt-sheet">
-      <p id="prompt-text" tabindex="-1">Build a table tennis scorer for two people sharing one phone. Give each player a button, let us undo the last point, and remember the score when we close the app. Read https://lanlet.org/kit/start.md and package the page with its assets so it works offline in Lanlet. Try it yourself, then give me the app file and instructions for opening it.</p>
+      <p id="prompt-text" tabindex="-1">Build a table tennis scorer for two people sharing one phone. Give each player a button, let us undo the last point, and remember the score when we close the app. Read https://lanlet.org/kit/SKILL.md and package the page with its assets so it works offline in Lanlet. Try it yourself, then give me the app file and instructions for opening it.</p>
       <div class="copy-actions"><button type="button" hidden data-copy-prompt>Copy prompt</button><span role="status" data-copy-status data-copied="Copied" data-selected="Text selected. Use your device’s Copy command."></span></div>
     </div>
   </section>
 
   <section class="guide-spread" id="share">
-    <div class="guide-heading"><h2>Share your creation</h2><p>Send a finished web app as a file. Each person keeps their own copy and their own progress.</p></div>
+    <div class="guide-heading"><h2>Share your creation</h2><p>Turn a finished web app into a pack you can send as a file. With this counter, your friend starts a new match and your score stays with you.</p></div>
     <div class="guide-body">
+      <p><a href="/en/create/">Have a web app? Package, test and deliver it with AI →</a></p>
+      <h3>Already have a web project?</h3>
+      <p>Give Codex or Claude Code your project and the last file you sent. Ask it to follow the <a href="/kit/SKILL.md">delivery guide</a>, check the images and scripts, and try the main activity. Your progress should survive the update and a new recipient should start fresh. <a href="/kit/start.md">See the walkthrough</a></p>
       <h3>Gather your app files</h3>
-      <p>Put your page, images, fonts and scripts in a folder named <code>app/</code>. Keep their paths intact. For the counter above, put your saved HTML file in the folder and rename it <code>index.html</code>.</p>
+      <p>Put your page, images, fonts and scripts in a folder named <code>app/</code>. Keep their paths intact. Leave runtime libraries, private data and secrets outside. For the counter above, put your saved HTML file in the folder and rename it <code>index.html</code>.</p>
       <p>Add a <code>manifest.json</code> using the <a href="/kit/example.md">two-file example</a>. Give your app a name, a stable ID, a version and an entry page. Keep the same ID for updates.</p>
       <h3>Pack it and try it</h3>
-      <p>Choose your system and save the command-line tool next to the <code>app/</code> folder. Open a terminal there and run these commands.</p>
+      <p>Choose your system and save the command-line tool next to the <code>app/</code> folder. Check its source and SHA-256, open a terminal there and run these commands.</p>
       <!--PACK_COMMANDS-->
       <p>Open the local address printed in the terminal and choose your app. Try its main action, then disconnect from the internet and reload. Check that the images, sounds and saved progress still work.</p>
       <h3>Send the file</h3>
-      <p>Send <code>my-app.lanlet</code> as an attachment or pass it over on a USB drive. Include the <a href="/en/docs/#open">opening instructions</a> so your friend can save the file and import it into Lanlet.</p>
+      <p>Send <code>my-app.lanlet</code> as an attachment, hand it over on a USB drive or publish it on your own website. Include the <a href="/en/docs/#open">opening instructions</a> so your friend can save the file and import it into Lanlet. You can do this without submitting your work to the official site.</p>
       <details class="guide-fold"><summary>More for developers</summary>
         <p><a href="/kit/start.md">Packaging guide</a> · <a href="/kit/spec/pack.md">Package format</a> · <a href="/kit/manifest.schema.json">Manifest fields</a> · <a href="/kit/spec/host.md">Host API</a> · <a href="/kit/spec/discovery.md">Device discovery</a></p>
         <p><a href="https://github.com/lanlet/lanlet">Lanlet product source</a></p>

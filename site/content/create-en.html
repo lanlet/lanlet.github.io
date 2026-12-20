@@ -1,0 +1,87 @@
+<div class="wrap creator-page delivery">
+  <section class="delivery-hero">
+    <div class="delivery-intro">
+      <h1>Send your web app<br>as a file.</h1>
+      <p>Open your project in an AI agent that can edit files and run commands. Paste this prompt to get a <code>.lanlet</code> file your friend can keep, open and pass on.</p>
+      <p class="jump-links"><a href="#phone">Try on a phone</a> · <a href="#update">Update</a> · <a href="#examples">Get source</a></p>
+    </div>
+    <div class="prompt-sheet first-prompt">
+      <h2>First delivery</h2>
+      <p tabindex="-1">Read https://lanlet.org/kit/SKILL.md and turn this project into a Lanlet pack. Get and verify the published tools, check images, styles and scripts, and try the main activity. Test offline use, import and re-export as a new user. Give me the pack, editable source, checksum, results and instructions I can forward. Keep it private.</p>
+      <!--COPY-->
+    </div>
+  </section>
+
+  <section class="guide-spread" id="runtime">
+    <div class="guide-heading">
+      <h2>Open it on your computer</h2>
+      <p>Start with a single HTML file or a whole project. Initial setup usually needs internet. Ask your agent which features still depend on cloud services.</p>
+    </div>
+    <div class="guide-body">
+      <p>Have your agent import the file on your computer and open the local address. Try the main activity yourself. For a quiz, answer a question and check what happens when you reload.</p>
+      <p>To open it yourself, save the tool beside your app. Replace <code>received-work.lanlet</code> with your filename. Check the source and SHA-256 before running these commands in that folder.</p>
+      <!--OPEN_COMMANDS-->
+      <details class="guide-fold" id="offline"><summary>Checks pass but the lesson goes blank offline?</summary>
+        <p><code>check</code> verifies the archive and manifest. Fonts, scripts and other assets may still need the internet. Give your agent this prompt too.</p>
+        <div class="prompt-sheet">
+          <p tabindex="-1">Use https://lanlet.org/kit/SKILL.md to fix this blank offline lesson. Inspect remote fonts, scripts and import maps. If using Three.js, bundle matching versions of three and three/addons/ with their relative dependencies and licenses. Simulate a new recipient in a clean browser profile without internet. Drag or interact with the scene and verify a visible change before delivery.</p>
+          <!--COPY-->
+        </div>
+      </details>
+      <p><a href="/en/download/">All runtimes</a> · <a href="/en/agent/#share">Package by hand</a> · <a href="/en/agent/#prompt">Start with an idea</a></p>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="phone">
+    <div class="guide-heading">
+      <h2>Missing images on your phone?</h2>
+      <p>Try your own multi-file app. Your computer hosts it and your phone joins in a browser. Keep the computer running and reachable. Students can try the lesson individually. To use it after class they need the pack and a compatible runtime.</p>
+    </div>
+    <div class="guide-body">
+      <div class="prompt-sheet">
+        <p tabindex="-1">Follow https://lanlet.org/kit/SKILL.md to package my entire web project. Check filename case, images, styles and buttons. Import and test locally. Give me commands to start and stop sharing just this app, steps to join on my phone, and a way to check images and tap feedback. Leave sharing off.</p>
+        <!--COPY-->
+      </div>
+      <ol>
+        <li>Choose trusted Wi-Fi or a hotspot. People who can connect can also download the original pack and access shared files. Only share content you have permission to distribute.</li>
+        <li>Stop the previous server and run the command from your agent on the computer. Open the printed <strong>LAN</strong> address on your phone. Choose your app, check the pictures and layout, then tap a button.</li>
+        <li>If the list loads but the app will not open, check whether the network allows the app port. For a missing image, tell the agent the filename and page, rebuild and retry.</li>
+      </ol>
+      <details class="guide-fold"><summary>ZIP import cannot find the start page</summary>
+        <p>Put <code>manifest.json</code> at the ZIP root and include its entry. For a plain web ZIP the root needs <code>index.html</code>. Remove any enclosing folder. Use a stable manifest ID for updates.</p>
+        <p>Ask your agent to pack the inner folder containing the entry. Exercise each screen. Keep runtime libraries and private backups outside your app folder.</p>
+      </details>
+      <details class="guide-fold"><summary>Start and stop sharing manually</summary><!--SHARE_COMMANDS--></details>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="update">
+    <div class="guide-heading">
+      <h2>Pass it on</h2>
+      <p>A file works independently with a compatible runtime. An invitation needs the original device to stay available.</p>
+    </div>
+    <div class="guide-body">
+      <p>Send the <code>.lanlet</code> file with <a href="/en/docs/#open">opening instructions</a>, version, checksum, network needs and sharing terms. Friends can also choose “Download package” in the shared directory and import the ZIP on their own host. Personal progress stays in each browser.</p>
+      <h3>Keep progress across an update</h3>
+      <p>Give your agent the previous file and the updated project. Send the tested update and ask friends to back up first, import into the same library and use the same browser profile.</p>
+      <div class="prompt-sheet">
+        <p tabindex="-1">Read https://lanlet.org/kit/SKILL.md and test this update against the last file I sent. Preserve the ID and storage keys and increase the version. Exercise the old app, check the visible change and the saved data, then test a fresh library, browser profile and re-export. Keep the old file. Deliver the new pack, checksum, results and upgrade instructions.</p>
+        <!--COPY-->
+      </div>
+      <p><a href="/en/docs/#relay">How a recipient can forward the file →</a></p>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="examples">
+    <div class="guide-heading"><h2>Explore a complete app</h2><p>Keep the MIT license with the source and scenarios. Use your own ID for a fork and distribute it where you choose.</p></div>
+    <div class="guide-body">
+      <p><a class="button" href="/kit/get-kit.js" download>Download editable source · get-kit.js</a></p>
+      <p>Check the <a href="/kit/get-kit.sha256.txt">file digest</a> and run <code>node get-kit.js</code> in an empty folder using Node.js 20+. It only writes local source files. Open <code>lanlet-kit/</code>.</p>
+      <h3>Static app with local saves</h3>
+      <p>Open <code>examples/score/index.html</code>, edit the title, add a point and reload. Or <a href="/en/agent/">try it online and save the HTML</a>.</p>
+      <h3>One astronomy lesson, two complete versions</h3>
+      <p>Start with 1.0.0 in <code>examples/astro-v1</code>. Choose Mercury (水星), then upgrade to 1.1.0 in <code>examples/astro</code>. The score stays at 1. The new version supports backups and lets classmates joining on the same network see the current tally.</p>
+      <p><a href="/kit/SKILL.md#reproduce-the-examples-or-add-nearby-use">Run both versions</a> · <a href="/kit/spec/multiplayer.md">Multiplayer (中文)</a> · <a href="/kit/SKILL.md">Agent guide</a> · <a href="/kit/start.md">Developer guide</a> · <a href="/kit/spec/pack.md">Pack format</a> · <a href="/kit/spec/host.md">Host</a> · <a href="/kit/spec/discovery.md">Discovery</a></p>
+    </div>
+  </section>
+</div>

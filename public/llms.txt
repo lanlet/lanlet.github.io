@@ -1,7 +1,15 @@
 # Lanlet / 邻站
-> Start with a local web app. Ship a self-contained ZIP that someone can open in Lanlet, use offline and pass on as a file. The community website is optional at runtime.
+> Digital life beyond the Internet. A Lanlet function pack is a web app you can keep and pass on as a file. A device running a Host can also serve an app to people who can reach it on the local network. Creators choose how to distribute their work. Running a pack does not require the community website.
+
+Start with the person who will use the app. For offline use, include its assets in the pack and test the intended activity without internet access. For shared activities, state how the participants reach the host device and which Host features the app uses.
+
+[Community mission · 社区愿景与使命](../community/MISSION.md)
 
 ## Build a pack
+- [Deliver your own app](./en/create/) · [把已有网页交付给朋友](./create/) · [同网手机试用](./create/#phone)
+- [Editable source and test scenarios](./kit/get-kit.js) · [SHA-256](./kit/get-kit.sha256.txt). After verification, run `node get-kit.js` with Node.js 20+. Includes a static counter and the same lesson before and after a saved-data upgrade. Use the published CLI 0.4.7 and the directory for LAN invites and original ZIP downloads.
+- [Deliver an existing project](./kit/SKILL.md#automated-delivery-from-an-existing-project): Use a verified CLI with the [source files and hashes](./kit/creator-files.json). Exercise a real workflow, update and check a separate recipient.
+- [自动交付与恢复](./kit/spec/delivery.md) · [可复用的多人课堂](./kit/spec/multiplayer.md)
 - [Creator quick start](./kit/start.md): Tool selection, a working reference app, packaging, offline checks, updates and delivery.
 - [Agent Skill source](./kit/SKILL.md): Machine-oriented workflow for HTML/JavaScript/CSS packs, Relay/shared files, lifecycle checks and truthful handoff.
 - [Whole-distribution composition](./kit/distribution.md): Owner-controlled Android/Windows/Linux composition, first-run options, signing boundaries and compatible second implementations.
@@ -14,9 +22,9 @@
 - [Score button source example](./kit/example.md): Two complete files to type or copy, with persistent browser state.
 - [Live release inventory](https://lanlet.org/catalog.json): verified download URLs per asset. The [source inventory](./catalog.json) pins file names, versions and hashes; a checked-in copy has no live links. [Official GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases) carries the approved files and SHA256SUMS.txt.
 - [Product source](https://github.com/lanlet/lanlet): MIT-licensed Host, Client, CLI and packaging tools. Clone with `git clone https://github.com/lanlet/lanlet.git`; follow its README for the tested Android, Windows and Linux builds. The approved source snapshot has immutable root `4a4e1358a31a3a16094988f28541b7228e2d05ec`.
-- [Creator shelf](./en/agent/): Human-readable entry.
+- [Make a counter](./en/agent/) · [做一个计分器](./agent/): Try the interactive example and save a copy.
 
 ## Implement a compatible client or node
-Start with the Function Package spec and the two-file source example above. Import the example in an empty local library, exercise it in a browser, then export and compare the original archive bytes. Include a same-ID higher-version update and a fresh recipient profile in the test. Implement Host Service for hosting or visiting packs. Use Host Discovery when adding nearby-node discovery. State the versions, environment and counterpart actually tested. A proposed future website node has no published service endpoint here.
+Start with the Function Package spec and the two-file source example above. Import the example in an empty local library, exercise it in a browser, then export and compare the original archive bytes. Include a same-ID higher-version update and a fresh recipient profile in the test. Implement Host Service for hosting or visiting packs. Use Host Discovery when adding nearby-node discovery. For interoperability claims, name the protocol version, environment and actual peers tested.
 
-For Phase 2 whole-client work, start from the public product repository instead of reconstructing the client from this website. Run the repository tests and platform build documented in its README, then replace application IDs, branding and signing configuration before publishing a fork. Source availability does not grant official Lanlet identity, signing material, independent games or promotional media.
+For a whole-client fork, start from the public product repository instead of reconstructing the client from this website. Run the repository tests and platform build documented in its README, then replace application IDs, branding and signing configuration before publishing a fork. Source availability does not grant official Lanlet identity, signing material, independent games or promotional media.

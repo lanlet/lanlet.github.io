@@ -2,16 +2,16 @@
   <div class="help-title" id="open"><h1>打开朋友发来的作品。</h1><p>看看你收到的是作品文件、安装包，还是一条邀请链接。</p></div>
   <div class="help-layout">
     <nav class="help-index" aria-label="选择需要的帮助">
-      <a href="#file">作品文件</a><a href="#installer">游戏安装包</a><a href="#invite">邀请链接或二维码</a><a href="#desktop">在电脑上打开</a><a href="#uninstall">备份与卸载 Lanlet</a><a href="#support">遇到了问题</a>
+      <a href="#file">作品文件</a><a href="#installer">游戏安装包</a><a href="#invite">邀请链接或二维码</a><a href="#desktop">在电脑上打开</a><a href="#relay">更新和转发</a><a href="#uninstall">备份与卸载 Lanlet</a><a href="#support">遇到了问题</a>
     </nav>
     <div class="help-articles guide-body">
       <section id="file">
         <h2>收到 .lanlet 或 .zip 文件</h2>
-        <p>这是可以留下的作品。先把朋友发来的文件保存到设备，作品包无需解压。</p>
-        <h3>在 Android 手机上打开</h3>
+        <p>先确认来源和摘要，保存文件，无需解压。<a href="#desktop">用 Windows 或 Linux 命令行打开 →</a></p>
+        <h3>已有 Android 客户端</h3>
+        <!--ANDROID_ACTION-->
         <ol><li>点按文件，选择<strong>用 Lanlet 打开</strong>。</li><li>核对作品名称及版本，确认导入。以后可以在 Lanlet 的<strong>本机</strong>页找到它。</li></ol>
-        <details class="guide-fold"><summary>打开方式里找不到 Lanlet</summary><p>如果已经安装 Lanlet，打开<strong>本机</strong>页的导入入口，选取保存好的作品文件。如果还没安装，先查看 Android 客户端。</p><!--ANDROID_ACTION--></details>
-        <p><a href="#desktop">在 Windows 或 Linux 上打开 →</a></p>
+        <details class="guide-fold"><summary>打开方式里找不到 Lanlet</summary><p>如果已经安装 Lanlet，打开<strong>本机</strong>页的导入入口，选取保存好的作品文件。</p></details>
       </section>
       <section id="installer">
         <h2>收到游戏安装包</h2>
@@ -21,26 +21,34 @@
       </section>
       <section id="invite">
         <h2>收到邀请链接或二维码</h2>
-        <ol><li>让两台设备连上同一个 Wi-Fi 或个人热点。</li><li>在浏览器打开邀请链接，或扫描二维码。</li><li>一起玩时，让发邀请的人保持作品运行。</li></ol>
+        <p>如果朋友邀请你下五子棋或加入聊天室，棋盘或房间就在朋友的设备上。即使热点没有互联网连接，你们也能一起用。</p>
+        <ol><li>让两台设备连上同一个 Wi-Fi 或个人热点。</li><li>在浏览器打开邀请链接，或扫描二维码。</li><li>让发邀请的人保持设备唤醒、作品运行，直到你们用完。</li></ol>
         <details class="guide-fold"><summary>邀请打不开</summary><p>重新打开对方设备显示的邀请地址。以 <code>127.0.0.1</code> 开头的地址只能在对方自己的设备上使用。公共 Wi-Fi 有时会隔离设备，可以试试个人热点。</p></details>
-        <p>想等对方离开后继续用，可以请朋友把作品文件也发给你。</p>
+        <p>下次想自己开局，可以请朋友把作品文件也发给你，再按<a href="#file">作品文件的打开方法</a>导入 Lanlet。</p>
       </section>
       <section id="desktop">
         <h2>在电脑上打开作品</h2>
-        <p>如果你已有图形客户端，启动 Lanlet，在<strong>本机</strong>页导入作品文件。Windows 启动标准版 EXE；Linux 先解压客户端，再运行 <code>./Launch-Lanlet</code>。</p>
-        <p>如果使用命令行，把作品文件和工具放在同一个文件夹，打开终端。将下面命令中的 <code>received-work.lanlet</code> 换成实际文件名。</p>
+        <p>如果你已有图形客户端，启动 Lanlet，在<strong>本机</strong>页导入作品文件。Windows 启动标准版 EXE；Linux 压缩包版先解压，再运行 <code>./Launch-Lanlet</code>。</p>
+        <p>使用命令行时，先核对来源和 SHA-256。把作品文件和工具放在同一个文件夹，打开终端。将下面命令中的 <code>received-work.lanlet</code> 换成实际文件名。</p>
         <!--OPEN_COMMANDS-->
         <p>打开终端显示的本机地址，选择作品。使用期间保持终端打开。</p>
+      </section>
+      <section id="relay">
+        <h2>收到新版，或想再发给朋友</h2>
+        <p>先备份进度，停掉原服务。在原目录把上方命令的文件名换成新版，确认来源、ID 一致，版本更高，再安装并启动。用同一浏览器配置打开同一作品地址。存档能否继续使用还取决于作品兼容性。</p>
+        <p>按作者的许可转发原文件，也可以从原资料库导出。将导出件的摘要与原包核对。功能包不带走浏览器进度或共享文件。</p>
+        <details class="guide-fold"><summary>从命令行导出原文件</summary><!--RELAY_COMMANDS--></details>
+        <p><a href="/create/#update">我是作者，准备交付新版 →</a></p>
       </section>
       <section id="uninstall">
         <h2>备份与卸载 Lanlet</h2>
         <p>先查看你正在用的版本和程序文件名。桌面程序与手机的清理步骤不同。</p>
-        <details class="guide-fold" id="uninstall-portable"><summary>0.6.2 起的单文件便携版 · Windows / Linux</summary>
+        <details class="guide-fold" id="uninstall-portable"><summary>已有的单文件便携版 · Windows / Linux 0.6.2 起</summary>
           <ol><li>在设置中关闭「登录时自动启动」，让 Lanlet 移除自己的系统启动登记。Windows 可在「备份与卸载」中单独确认移除这份程序创建的桌面快捷方式，然后在托盘选择 <strong>Quit Lanlet</strong>。Linux 在启动终端按 Ctrl+C，或在程序所在目录运行 <code>./Lanlet-Linux-x64 --quit</code>。关闭所有 Lanlet 浏览器窗口。</li><li>把程序旁边整个 <code>lanlet_data</code> 复制到安全位置，即可备份资料库、节点身份和便携浏览器资料。只删程序会留下资料；要清除资料与运行时，再删除这个目录。迁移时把程序和资料目录放在一起。</li></ol>
         </details>
-        <details class="guide-fold" id="uninstall-legacy"><summary>旧版 EXE、Linux 压缩包及 CLI</summary>
+        <details class="guide-fold" id="uninstall-legacy"><summary>公开 CLI 0.4.7、旧版 EXE 和 Linux 压缩包</summary>
           <p>先关旧版的登录自启并退出。在 Windows 删除旧 EXE 或解压的程序目录、自己的开始菜单入口及 <code>%LOCALAPPDATA%\LanletRuntime</code> 缓存。在 Linux，若曾手动安装用户服务，确认是该安装后先运行原目录的 <code>./lanlet-service uninstall</code>，再移除解压目录；前台 CLI 用 Ctrl+C 退出。</p>
-          <p>Windows 旧资料默认在 <code>%LOCALAPPDATA%\Lanlet</code>，Linux 在 <code>~/.lanlet</code>；旧独立 Windows CLI 默认使用 <code>%USERPROFILE%\.lanlet</code>。指定过 <code>--data</code> 或 <code>LANLET_DATA</code> 时，以配置的目录为准。要迁移，停止两份程序，将旧资料目录的内容完整复制到新程序旁的空 <code>lanlet_data</code>，保留原副本直到确认资料可用。要清空，先备份再删除自己的资料目录。旧 Linux 钥匙串中保存的 Lanlet 密码和旧浏览器中的 Lanlet 站点存档可分别从系统密码管理器和浏览器站点数据设置清理。</p>
+          <p>Windows 旧资料默认在 <code>%LOCALAPPDATA%\Lanlet</code>，Linux 在 <code>~/.lanlet</code>；独立 Windows CLI 默认使用 <code>%USERPROFILE%\.lanlet</code>。指定过 <code>--data</code> 或 <code>LANLET_DATA</code> 时，以配置的目录为准。要迁移，停止两份程序，将旧资料目录的内容完整复制到新程序旁的空 <code>lanlet_data</code>，保留原副本直到确认资料可用。要清空，先备份再删除自己的资料目录。旧 Linux 钥匙串中保存的 Lanlet 密码和旧浏览器中的 Lanlet 站点存档可分别从系统密码管理器和浏览器站点数据设置清理。</p>
         </details>
         <details class="guide-fold" id="uninstall-android"><summary>Android 手机</summary>
           <p>先从各应用另存要保留的资料；导出的功能包仅含软件。长按 Lanlet 主图标选择「卸载」，或在系统设置的应用信息中卸载。私有安装包、节点身份、密码和 WebView 存档随应用移除。下载目录的收件、导出文件及 APK 可自行删除；残留的桌面快捷图标可长按移除。</p>

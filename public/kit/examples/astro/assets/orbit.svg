@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218">
+<defs><radialGradient id="sun"><stop stop-color="#fff3b1"/><stop offset=".78" stop-color="#ffc963"/><stop offset="1" stop-color="#ff8852"/></radialGradient><pattern id="space" width="91" height="61" patternUnits="userSpaceOnUse"><circle cx="15" cy="13" r="1" fill="#8499aa"/><circle cx="70" cy="44" r="1.3" fill="#eee"/></pattern></defs>
+<rect width="640" height="218" fill="#091330"/><rect width="640" height="218" fill="url(#space)"/>
+<g fill="none" stroke="#394c72" stroke-width="1.6"><circle cy="110" r="178"/><circle cy="110" r="290"/><circle cy="110" r="416"/><circle cy="110" r="553"/></g>
+<circle cy="110" r="107" fill="#ffab50" opacity=".18"/><circle cy="110" r="92" fill="url(#sun)"/>
+<circle cx="176" cy="84" r="15" fill="#c5bbb0"/><circle cx="181" cy="79" r="4" fill="#918784"/><circle cx="287" cy="151" r="28" fill="#edaf69"/><path d="M260 145q20 6 49-10m-43 33q29-3 48-14" stroke="#ffd996" stroke-width="6" fill="none"/>
+<circle cx="415" cy="79" r="32" fill="#59adf5"/><path d="M394 55q19-13 35-4l1 15-14 3-6 13-13-9zM415 83l22 1-7 17-12 6z" fill="#89e5c1"/><circle cx="552" cy="135" r="21" fill="#e47b62"/><path d="M536 122q15-15 32 0" fill="#ffe2c9"/></svg>

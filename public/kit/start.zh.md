@@ -1,20 +1,26 @@
 # 把做好的小工具交给下一位朋友
 
-给 Agent 一个具体用途。例如，两位球友共用一台手机记分，希望下次打开还能接着记，而转交给朋友的是一份可以从零开始的记分器。请它交付可运行的文件、校验值和试用记录。
+两位球友可以共用一台手机记分。把记分器发给另一组朋友，他们就能从零开始记自己的比赛。你可以用 HTML 和 JavaScript 自己写，也可以把需求告诉 AI。先从这个[两文件示例](example.md)取到页面和清单。
+
+## 已有网页，交给 Agent 验收
+
+把工程、以前发出的文件（首次发行可省略）和希望验证的一项操作交给 Codex 或 Claude Code。可以直接说「阅读 https://lanlet.org/kit/SKILL.md ，把现有课件做成可离线交付的 Lanlet 包。答题后关掉再开，升级后还能看到原答案。另一位用户可以自己答题并转发。给我文件、摘要和测试结果。」
+
+Agent 可按[源文件索引](https://lanlet.org/kit/creator-files.json)相对索引地址取 path，校验 SHA-256 后在独立目录按 file 保存。另保留[许可](LICENSE.txt)。[自动交付步骤](spec/delivery.md)含场景示例和恢复方法，[多人课堂](spec/multiplayer.md)演示同一热点下加入、重连和保存完整软件。首次准备 CLI、Node 依赖与浏览器一般需要联网。接收者只需兼容客户端。下载页若没有合适的图形版，可用已发布的桌面 CLI 运行。不要把内部测试版当作公开下载。
+
+可直接[下载包含源码的脚本](https://lanlet.org/kit/get-kit.js)，核对[摘要](https://lanlet.org/kit/get-kit.sha256.txt)，在空目录用 Node.js 20+ 运行 `node get-kit.js`。进入 `lanlet-kit/`，`examples/score` 是静态计分器，`examples/astro-v1` 和 `examples/astro` 是两版课件。用下方命令把 app 替换成对应目录，按清单替换 ID 和版本。改编时请另选 ID 并保留许可。
 
 ## 准备工具
 
-Agent 还应读取[可安装工作流源码](SKILL.md)。完整 Android、Windows 或 Linux 客户端的组合交付涉及独立的身份、签名和首次启动边界，见[中文整包组合说明](distribution.zh.md)；普通创作者通常只需交付 Function Package。
+打开[线上发行清单](https://lanlet.org/catalog.json)，按系统选 `linux-cli`（Linux x64）或 `windows-cli`（Windows x64）。已发布文件的 releaseUrl 指向获授权的下载地址。也可以按[源文件清单](https://github.com/lanlet/lanlet.github.io/blob/main/public/catalog.json)中的文件名到[官方 GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases)获取。
 
-如果要修改 Lanlet 本身，运行 `git clone https://github.com/lanlet/lanlet.git` 克隆[公开产品源码](https://github.com/lanlet/lanlet)。该仓库 README 是恢复依赖、运行 Core 和 UI 测试，以及从中性源码树构建 Android、Windows、Linux 的准确入口。其中计数器是源码构建输入，不是官方游戏。派生版本对外发布前须替换官方应用身份、品牌和签名配置。
+运行前核对完整的 SHA-256。Linux 使用 `sha256sum lanlet-linux-x64`，在新的工作目录中把核验后的程序保存为 `lanlet`，运行 `chmod +x ./lanlet`。Windows 在 PowerShell 中使用 `Get-FileHash .\lanlet-windows-x64.exe -Algorithm SHA256`。以下命令以 Linux 为例，Windows 可将 `./lanlet` 换成 `.\lanlet-windows-x64.exe`，比较文件时用 `Get-FileHash` 比对摘要。
 
-在[源文件清单](../catalog.json)按系统选 `linux-cli` 或 `windows-cli`，核对文件名和 SHA-256。从仓库开始时，请从[官方 GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases)取得已发布文件；[线上发行清单](https://lanlet.org/catalog.json)还提供逐项核验的 releaseUrl。如果手里暂时没有 CLI，也能用标准 ZIP 打包[两文件示例](example.md)。在 `app` 目录运行 `python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html`，再用 `python3 -m zipfile -t ../example.score-button-1.0.0.lanlet` 检查 ZIP 可读性。较大作品要按原相对路径加入全部素材。Host 导入和设备行为仍需用所选 Lanlet 版本另行实测。内部演练的单独本机发行入口会明确标注。Linux x64 用 `sha256sum lanlet-linux-x64`，Windows x64 用 `Get-FileHash .\lanlet-windows-x64.exe -Algorithm SHA256`，与清单完整的 SHA-256 比对。先看清清单中的发行状态。
-
-下面以 Linux 为例，在空目录将核对过的程序保存为 `lanlet`，运行 `chmod +x ./lanlet`。Windows PowerShell 使用本地磁盘目录，并将 `./lanlet` 换成 `.\lanlet-windows-x64.exe`。可以先复制[计分按钮示例](example.md)，它包含完整的 HTML 和清单。产品规范附有[快照许可文本](LICENSE.txt)。
+没有 CLI 时也能用 Python 打包两文件示例。在 `app/` 目录运行 `python3 -m zipfile -c ../example.score-button-1.0.0.lanlet manifest.json index.html`，再运行 `python3 -m zipfile -t ../example.score-button-1.0.0.lanlet` 检查 ZIP 可读性。如有其他素材，保留原相对路径一并加入。导入和使用效果请用目标版本的 Lanlet 实测。
 
 ## 从网页到可转交的文件
 
-1. 把构建好的 HTML、脚本、样式、断网所需的全部资源及许可放入 `app/`。在根目录放入 `manifest.json`。自己的作品使用独立 ID，例如 `{"id":"friends.score","name":"球友记分器","version":"1.0.0","entry":"index.html"}`。
+1. 把构建好的 HTML、脚本、样式、断网所需的全部资源及许可放入 `app/`。在根目录放入 `manifest.json`。自己的作品使用独立 ID。直接使用两文件示例时，下文命令中的 ID 请换成示例的 `example.score-button`。以下演示使用 `{"id":"friends.score","name":"球友记分器","version":"1.0.0","entry":"index.html"}`。
 2. 打包、检查并安装，在独立数据目录启动 Host。参数 `--port 0` 会选一个空闲的目录端口。
 
    ```sh
@@ -24,9 +30,9 @@ Agent 还应读取[可安装工作流源码](SKILL.md)。完整 Android、Window
    ./lanlet --data library-a serve --port 0
    ```
 
-3. 打开终端中的目录地址，再进入作品。完成一次实际操作，记录状态。保留本机连接、在浏览器阻断外部请求，再刷新检查结果。个人进度用 localStorage 或 IndexedDB。多人作品另外参考 [Host 接口](spec/host.md)，用两个浏览器会话验证加入、同步与重连。
-4. 保持 ID 和存档键不变，提高版本到 `1.0.1`，做一处可见改动，重新打包、检查并安装到 `library-a`。回到原地址确认旧存档仍在。同一台电脑启动第二个同 ID 的 Host 前，先停止第一个。
-5. 导出新版，核对原文件与导出件字节一致，再用新的数据目录和浏览器配置模拟下一位接收者。
+3. 打开终端中的目录地址，再进入作品。完成一次实际操作，记录状态。保留本机连接、在浏览器阻断外部请求，再刷新检查结果。个人进度用 localStorage 或 IndexedDB。多人使用时，一台设备可以主持，另一台通过能互通的本地网络加入。共享文件或使用 WebSocket 前请查阅 [Host 接口](spec/host.md)，用两个浏览器会话验证加入、同步与重连。
+4. 用 Ctrl+C 停止原 Host。保持 ID 和存档键不变，提高版本到 `1.0.1`，做一处可见改动，用新文件名重新打包、检查并安装到 `library-a`，重新运行 serve。回到原作品地址确认旧存档仍在。同一台电脑启动第二个同 ID 的 Host 前，先停止第一个。
+5. 停止原 Host，导出新版，核对原文件与导出件字节一致，再用新的数据目录和浏览器配置模拟下一位接收者。
 
    ```sh
    ./lanlet --data library-a export friends.score to-friend.lanlet
@@ -36,6 +42,10 @@ Agent 还应读取[可安装工作流源码](SKILL.md)。完整 Android、Window
    ./lanlet --data library-b serve --port 0
    ```
 
-6. 交付导出文件、ID、版本、SHA-256、素材及转发许可、网络条件和实测平台。Android 接收者安装好 Lanlet 后打开文件，确认导入即可。如果文件管理器没有显示 Lanlet，保存到手机，再从「我的应用」选取文件。个人进度留在各自设备上。传输渠道需要普通 ZIP 时，可把同一文件的扩展名改为 `.zip`。
+6. 可以把导出的文件直接交给朋友，也可以通过自己的网站、GitHub 或其他渠道发行。你为自己的作品决定使用条款及是否收费。随文件附上 ID、版本、SHA-256、素材及转发许可、网络条件和实测平台。已有兼容 Android 客户端的接收者打开文件，确认导入即可。如果文件管理器没有显示 Lanlet，保存到手机，再从已安装客户端的导入入口选取文件。个人进度留在各自设备上。传输渠道需要普通 ZIP 时，可把同一文件的扩展名改为 `.zip`。
 
-[完整包规范](spec/pack.md) · [机器可读字段](manifest.schema.json) · [English](start.md)
+## 给开发者与 Agent
+
+Agent 可以按[功能包交付工作流](SKILL.md)操作。独立开发兼容实现可从[完整交付说明](distribution.zh.md)找到包、Host 与发现协议。若要修改客户端本身，运行 `git clone https://github.com/lanlet/lanlet.git` 克隆[产品源码](https://github.com/lanlet/lanlet)，按仓库 README 构建 Android、Windows 或 Linux 版本。发行派生版本时请使用自己的应用身份、品牌与签名配置。
+
+[规范许可](LICENSE.txt) · [完整包规范](spec/pack.md) · [机器可读字段](manifest.schema.json) · [English](start.md)

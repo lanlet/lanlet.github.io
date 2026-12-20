@@ -1,0 +1,87 @@
+<div class="wrap creator-page delivery">
+  <section class="delivery-hero">
+    <div class="delivery-intro">
+      <h1>把做好的网页，<br>交到朋友手里。</h1>
+      <p>在能读写文件、运行命令的 AI 助手里打开你的工程，贴上这段提示词。你会拿到一份可以保存、导入和再分享的 <code>.lanlet</code> 文件。</p>
+      <p class="jump-links"><a href="#phone">在手机上试一试</a> · <a href="#update">更新作品</a> · <a href="#examples">下载源码</a></p>
+    </div>
+    <div class="prompt-sheet first-prompt">
+      <h2>第一次交付</h2>
+      <p tabindex="-1">请阅读 https://lanlet.org/kit/SKILL.md ，把当前工程做成 Lanlet 功能包。自行准备并核验公开工具，检查图片、样式和脚本，实际完成一次主要操作，验证断网表现和新用户导入、再次导出。交给我成品、可改源码、校验值、实测结果和能转给朋友的打开说明。不要代我发布。</p>
+      <!--COPY-->
+    </div>
+  </section>
+
+  <section class="guide-spread" id="runtime">
+    <div class="guide-heading">
+      <h2>先在电脑上打开</h2>
+      <p>单个 HTML 或整个 Web 工程都可以。第一次准备工具通常需要联网。网页依赖云服务时，让助手说明哪些功能需要联网。</p>
+    </div>
+    <div class="guide-body">
+      <p>让助手在你的电脑上导入成品并打开本机地址。自己试一次最重要的操作，比如答完一题，再刷新看看答案是否还在。</p>
+      <p>想手动打开？把工具与作品放在一起，将下面的 <code>received-work.lanlet</code> 换成实际文件名。先核对来源和 SHA-256，再在该目录运行命令。</p>
+      <!--OPEN_COMMANDS-->
+      <details class="guide-fold" id="offline"><summary>检查通过，断网后课件却白屏？</summary>
+        <p><code>check</code> 能核对包和清单。远程字体、脚本和素材可能仍在联网加载。把下面这段一起交给助手。</p>
+        <div class="prompt-sheet">
+          <p tabindex="-1">请按 https://lanlet.org/kit/SKILL.md 修复课件离线白屏。查找外部字体和脚本，检查 import map。如果用了 Three.js，把同版本的 three、three/addons/ 及其相对依赖按许可带齐。用新浏览器配置模拟收件人，断外网重开，实际拖动或操作一次，核验画面变化后再交付。</p>
+          <!--COPY-->
+        </div>
+      </details>
+      <p><a href="/download/">查看全部运行环境</a> · <a href="/agent/#share">手动打包现有网页</a> · <a href="/agent/#prompt">只有想法，从头做</a></p>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="phone">
+    <div class="guide-heading">
+      <h2>电脑能跑，手机却少了图？</h2>
+      <p>用自己的多文件网页试一遍。电脑主持，手机用浏览器访问。两台设备需要能互访，电脑要保持运行。课堂上，同学可以各自操作。下课后想自己打开，还需带走作品包并准备兼容的运行环境。</p>
+    </div>
+    <div class="guide-body">
+      <div class="prompt-sheet">
+        <p tabindex="-1">按 https://lanlet.org/kit/SKILL.md 把我的整个网页工程做成 Lanlet 包，检查路径大小写、图片、样式和按钮。先在本机导入并实测。给我只共享这一个作品的启动和停止命令、手机访问步骤，以及验证图片和点击反馈的方法。不要自动开放共享。</p>
+        <!--COPY-->
+      </div>
+      <ol>
+        <li>选可信的 Wi-Fi 或热点。开启共享后，能访问的人也能下载原包和访问共享文件。只共享有权公开的内容。</li>
+        <li>停掉之前的服务，在电脑上运行助手给的命令。用手机打开终端 <strong>LAN</strong> 行的地址，点作品名，确认图片、排版和点击反馈。</li>
+        <li>若目录能打开而作品打不开，检查网络是否允许访问作品端口。缺图时，把文件名和出错页面告诉助手，重新打包再试。</li>
+      </ol>
+      <details class="guide-fold"><summary>ZIP 导入时找不到首页</summary>
+        <p>打开 ZIP，应当直接看到 <code>manifest.json</code> 及入口文件。普通网页 ZIP 的 <code>index.html</code> 也要在根目录，去掉外面多套的文件夹。需要更新时先做固定 ID 的清单。</p>
+        <p>让助手直接打包含入口的内层目录。不要把运行资料库或私人备份放进网页目录。</p>
+      </details>
+      <details class="guide-fold"><summary>手动启动和停止共享</summary><!--SHARE_COMMANDS--></details>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="update">
+    <div class="guide-heading">
+      <h2>把作品交出去</h2>
+      <p>发文件，朋友可以独立使用。发邀请地址，需要原设备一直提供服务。</p>
+    </div>
+    <div class="guide-body">
+      <p>把 <code>.lanlet</code> 和<a href="/docs/#open">打开方法</a>一起发给朋友，附上版本、摘要、联网要求和转发许可。朋友也可以从共享目录点「下载功能包」，用自己的运行环境导入 ZIP。个人存档留在各自的浏览器里。</p>
+      <h3>有改动，怎么保留进度？</h3>
+      <p>把上次发出的文件和改好的工程交给助手。验证后再把新版发给朋友，请他们先备份，在原资料库导入新版，用原浏览器打开。</p>
+      <div class="prompt-sheet">
+        <p tabindex="-1">请按 https://lanlet.org/kit/SKILL.md 用上次发出的文件验证这次更新。保留原 ID 和存档键，提高版本，先在旧版操作，再验证新版变化和原进度。另用空库和新浏览器验证独立使用和转发。交给我新版文件、摘要、测试记录和升级说明，保留旧文件。</p>
+        <!--COPY-->
+      </div>
+      <p><a href="/docs/#relay">收件人如何再次转发 →</a></p>
+    </div>
+  </section>
+
+  <section class="guide-spread" id="examples">
+    <div class="guide-heading"><h2>拆开一个完整作品</h2><p>源码与测试场景采用 MIT 许可。保留许可，给改编作品取自己的 ID。发行渠道由你选择。</p></div>
+    <div class="guide-body">
+      <p><a class="button" href="/kit/get-kit.js" download>下载可改源码 · get-kit.js</a></p>
+      <p>核对<a href="/kit/get-kit.sha256.txt">文件摘要</a>，在空目录运行 <code>node get-kit.js</code>（Node.js 20+）。脚本只在本地展开源码。进入 <code>lanlet-kit/</code>。</p>
+      <h3>静态网页和本机存档</h3>
+      <p>直接打开 <code>examples/score/index.html</code>，改标题、加分再刷新。也可以<a href="/agent/">在线试做并保存 HTML</a>。</p>
+      <h3>行星小课堂，两版完整工程</h3>
+      <p>从 <code>examples/astro-v1</code> 的 1.0.0 升到 <code>examples/astro</code> 的 1.1.0。选水星答对一次，更新后累计仍是 1。新版可备份进度，同网加入的同学能看到本轮统计。</p>
+      <p><a href="/kit/spec/delivery.md">实跑两版</a> · <a href="/kit/spec/multiplayer.md">同网多人</a> · <a href="/kit/SKILL.md">Agent 指南</a> · <a href="/kit/start.zh.md">开发指南</a> · <a href="/kit/spec/pack.md">包规范</a> · <a href="/kit/spec/host.md">Host</a> · <a href="/kit/spec/discovery.md">发现协议</a></p>
+    </div>
+  </section>
+</div>

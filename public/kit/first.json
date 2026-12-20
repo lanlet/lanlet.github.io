@@ -1,0 +1,27 @@
+{
+  "first": [
+    {
+      "click": "#answers button:first-child"
+    },
+    {
+      "text": "累计答对 1 次"
+    },
+    {
+      "reload": true
+    },
+    {
+      "text": "累计答对 1 次"
+    }
+  ],
+  "recipient": [
+    {
+      "text": "累计答对 0 次"
+    },
+    {
+      "click": "#answers button:first-child"
+    },
+    {
+      "text": "累计答对 1 次"
+    }
+  ]
+}

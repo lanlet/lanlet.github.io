@@ -2,16 +2,16 @@
   <div class="help-title" id="open"><h1>Open an app from a friend.</h1><p>Start with what they sent you. It might be an app file, an installer or an invitation.</p></div>
   <div class="help-layout">
     <nav class="help-index" aria-label="Help topics">
-      <a href="#file">App file</a><a href="#installer">Game installer</a><a href="#invite">Invite link or QR code</a><a href="#desktop">Open on a computer</a><a href="#uninstall">Back up or uninstall Lanlet</a><a href="#support">Get help</a>
+      <a href="#file">App file</a><a href="#installer">Game installer</a><a href="#invite">Invite link or QR code</a><a href="#desktop">Open on a computer</a><a href="#relay">Update and forward</a><a href="#uninstall">Back up or uninstall Lanlet</a><a href="#support">Get help</a>
     </nav>
     <div class="help-articles guide-body">
       <section id="file">
         <h2>I have a .lanlet or .zip file</h2>
-        <p>This is a copy of the app you can keep. Save the file to your device and leave the package zipped.</p>
-        <h3>Open it on Android</h3>
+        <p>Check the source and checksum, then save the file without extracting it. <a href="#desktop">Open it with the Windows or Linux CLI →</a></p>
+        <h3>Already have the Android client?</h3>
+        <!--ANDROID_ACTION-->
         <ol><li>Tap the file and choose <strong>Open with Lanlet</strong>.</li><li>Check the name and version, then confirm the import. The app will appear in your library under <strong>Local</strong>.</li></ol>
-        <details class="guide-fold"><summary>Lanlet doesn’t appear under “Open with”</summary><p>If Lanlet is installed, open the <strong>Local</strong> tab, choose Import and select the file you saved. If you still need Lanlet, check the Android download below.</p><!--ANDROID_ACTION--></details>
-        <p><a href="#desktop">Open it on Windows or Linux →</a></p>
+        <details class="guide-fold"><summary>Lanlet doesn’t appear under “Open with”</summary><p>If Lanlet is installed, open the <strong>Local</strong> tab, choose Import and select the file you saved.</p></details>
       </section>
       <section id="installer">
         <h2>I have a game installer</h2>
@@ -21,24 +21,32 @@
       </section>
       <section id="invite">
         <h2>I have a link or QR code</h2>
-        <ol><li>Join the same Wi-Fi network or personal hotspot as your friend.</li><li>Open their invitation link in a browser or scan the QR code.</li><li>Ask your friend to keep the app running while you use it together.</li></ol>
+        <p>If a friend invites you to play Gomoku or join a chat, their device hosts the board or chat room. You can use it together even when the hotspot has no Internet connection.</p>
+        <ol><li>Join the same Wi-Fi network or personal hotspot as your friend.</li><li>Open their invitation link in a browser or scan the QR code.</li><li>Ask your friend to keep the device awake and the app running until you’re both done.</li></ol>
         <details class="guide-fold"><summary>The invitation won’t open</summary><p>Use the invitation address shown on your friend’s device. An address starting with <code>127.0.0.1</code> only works on their device. Public Wi-Fi can block connections between devices. Try a personal hotspot.</p></details>
-        <p>If you want to keep using the app after your friend leaves, ask them for the app file.</p>
+        <p>To host it yourself next time, ask your friend for a copy and follow the <a href="#file">app file instructions</a> to import it into Lanlet.</p>
       </section>
       <section id="desktop">
         <h2>Open an app on a computer</h2>
-        <p>If you already have the desktop client, start Lanlet and import the app from the <strong>Local</strong> tab. Run the standard EXE on Windows. On Linux, extract the client archive and run <code>./Launch-Lanlet</code>.</p>
-        <p>To use the command-line tool, save it in the same folder as the app and open a terminal there. Replace <code>received-work.lanlet</code> with the name of your file.</p>
+        <p>If you already have the desktop client, start Lanlet and import the app from the <strong>Local</strong> tab. Run the standard EXE on Windows. For an older Linux archive, extract the client and run <code>./Launch-Lanlet</code>.</p>
+        <p>For the CLI, check the source and SHA-256 first. Save it in the same folder as the app and open a terminal there. Replace <code>received-work.lanlet</code> with the name of your file.</p>
         <!--OPEN_COMMANDS-->
         <p>Open the local address printed in the terminal and choose the app. Keep the terminal open while you use it.</p>
+      </section>
+      <section id="relay">
+        <h2>Apply an update or forward your copy</h2>
+        <p>Back up progress and stop the server first. From the original folder use the new filename above. Check the source, same ID and higher version before installing and starting again. Reopen the same app address in your original browser profile. The app must still support the saved format.</p>
+        <p>With permission, pass on the original file or export it and compare its checksum. Browser progress and shared files stay behind.</p>
+        <details class="guide-fold"><summary>Export the original with the CLI</summary><!--RELAY_COMMANDS--></details>
+        <p><a href="/en/create/#update">I’m the creator. Prepare an update →</a></p>
       </section>
       <section id="uninstall">
         <h2>Back up or uninstall Lanlet</h2>
         <p>Check the version and filename you use before removing it. Desktop editions and Android keep their files in different places.</p>
-        <details class="guide-fold" id="uninstall-portable"><summary>Single-file portable edition, Windows or Linux, starting with 0.6.2</summary>
+        <details class="guide-fold" id="uninstall-portable"><summary>Existing single-file Windows or Linux installations, 0.6.2 and later</summary>
           <ol><li>In Settings, turn off <strong>Start automatically at sign-in</strong> to remove its registration. On Windows, you can separately confirm removal of this copy’s desktop shortcuts under <strong>Backup and removal</strong>. Then choose <strong>Quit Lanlet</strong> in the notification area. On Linux press Ctrl+C in its terminal or run <code>./Lanlet-Linux-x64 --quit</code> from the program folder. Close all Lanlet browser windows.</li><li>Back up the entire <code>lanlet_data</code> folder next to the program to keep the library, node identity and portable browser data. Delete only the executable to retain your data. To remove the data and runtime as well, delete that folder too. For a move, keep it beside the executable.</li></ol>
         </details>
-        <details class="guide-fold" id="uninstall-legacy"><summary>Earlier Windows EXEs, Linux archives and CLI builds</summary>
+        <details class="guide-fold" id="uninstall-legacy"><summary>Public CLI 0.4.7, older Windows EXEs and Linux archives</summary>
           <p>Turn off sign-in startup and quit the old copy. On Windows remove its EXE or extracted program folder, its Start menu entry if you created one, and the <code>%LOCALAPPDATA%\LanletRuntime</code> cache. On Linux, if you installed a user service for this copy, run its original <code>./lanlet-service uninstall</code> before removing the extracted folder. Press Ctrl+C for a foreground CLI.</p>
           <p>The old data folder defaults to <code>%LOCALAPPDATA%\Lanlet</code> on Windows and <code>~/.lanlet</code> on Linux. The standalone Windows CLI defaults to <code>%USERPROFILE%\.lanlet</code>. If you set <code>--data</code> or <code>LANLET_DATA</code>, use that folder. To migrate, stop both copies and copy the entire contents of the old folder into an empty <code>lanlet_data</code> beside the new executable. Keep the original until you have checked the library. To erase old data, back it up first. Remove old Lanlet passwords from the Linux keyring and individual Lanlet sites from the old browser’s site-data settings separately.</p>
         </details>

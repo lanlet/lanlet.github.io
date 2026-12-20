@@ -114,7 +114,7 @@
 .guide-file { margin: .65rem 0 1rem; padding: 0; border: 0; font-size: .82rem; color: var(--muted, #686871); }
 .guide-file summary { cursor: pointer; }
 .guide-file p { overflow-wrap: anywhere; }
-.guide-note { color: var(--muted, #686871); }
+.guide-note { color: var(--muted, #686871); font-size: .9rem; overflow-wrap: anywhere; }
 .help-title { padding: clamp(3rem, 6vw, 6rem) 0 clamp(2rem, 3.6vw, 3.6rem); }
 .help-layout { grid-template-columns: minmax(12rem, .55fr) minmax(0, 1.45fr); }
 .help-index {
@@ -146,4 +146,28 @@
   .maker-stage { background: #352f43; }
   .score-pad { box-shadow: 0 16px 26px -16px #0c0a1290, inset 0 1px 0 #584e67; }
   .guide-body pre { background: #282634; color: #efebf7; }
+}
+
+.delivery-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6.5vw, 6rem);
+  align-items: center;
+}
+.delivery-intro h1 { font-size: clamp(2.4rem, 4.55vw, 4.25rem); line-height: 1.16; }
+.delivery-intro p { max-width: 27em; margin-top: 1.35rem; color: var(--muted); font-size: clamp(1rem, 1.32vw, 1.22rem); }
+.delivery-intro .jump-links { font-weight: 550; font-size: .96rem; }
+.delivery .first-prompt { padding: clamp(1.5rem, 3vw, 2.7rem); border: 0; background: var(--tint); border-radius: 16px; }
+.first-prompt h2 { margin-bottom: .85rem; font-size: 1.35rem; }
+.first-prompt .copy-actions button { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-size: 1rem; }
+.first-prompt .copy-actions button:hover { background: var(--accent-hover); }
+.delivery .guide-body .prompt-sheet { margin-block: 1.25rem; }
+.delivery .guide-body .prompt-sheet:first-child { margin-top: 0; }
+.delivery .guide-body .button { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .delivery-hero { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 2.2rem; }
+  .delivery-intro p { margin-top: .95rem; }
+  .delivery-intro .jump-links { font-size: .88rem; }
+  .delivery .first-prompt { padding: 1.25rem; }
 }

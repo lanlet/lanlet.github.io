@@ -1,5 +1,7 @@
 # Lanlet Host Service 1.0 开放规范
 
+适用于公开 CLI 0.4.7。访问邀请使用终端给出的 LAN 目录，从目录下载原包。本版本没有包内 `/_lanlet/links`、`/_lanlet/package.zip`、房间及资料集合接口。
+
 本规范定义已安装 Function Package 的浏览器运行环境。它不定义包容器（见 [Function Package 1.0](pack.md)）、发现机制（见 [Host Discovery 1.0](discovery.md)）或远程管理 API。
 
 ## 1. Origin 与静态资源
@@ -32,7 +34,9 @@ socket.onmessage = ({data}) => {
   if (event.type === 'welcome') console.log(event.id, event.peers)
   if (event.type === 'message') console.log(event.from, event.data)
 }
-socket.send(JSON.stringify({type: 'send', data: {ready: true}}))
+socket.addEventListener('open', () => {
+  socket.send(JSON.stringify({type: 'send', data: {ready: true}}))
+})
 ```
 
 | 方向 | JSON | 含义 |

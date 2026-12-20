@@ -3,6 +3,7 @@
     <div class="maker-intro">
       <h1>做个计分器，<br>送给朋友。</h1>
       <p>点一下就记一分。给它起个名字，保存下来，下次打球时和朋友一起用。</p>
+      <p><a href="/create/">已有网页？让 AI 帮我打包、测试和交付 →</a></p>
     </div>
     <div class="maker-stage" data-interactive hidden>
       <div class="score-pad">
@@ -24,23 +25,26 @@
   <section class="guide-spread" id="prompt">
     <div class="guide-heading"><h2>想做别的？<br>把想法告诉 AI。</h2><p>可以从这段话开始，把玩法换成你自己的主意。</p></div>
     <div class="prompt-sheet">
-      <p id="prompt-text" tabindex="-1">帮我做一个两人共用一部手机的乒乓球计分器。每人一个加分按钮，可以撤销上一分，关掉再打开还能继续记分。请阅读 https://lanlet.org/kit/start.zh.md ，把网页和用到的资源打包成可离线打开的 Lanlet 作品。试用后，把作品文件和打开方法一起交给我。</p>
+      <p id="prompt-text" tabindex="-1">帮我做一个两人共用一部手机的乒乓球计分器。每人一个加分按钮，可以撤销上一分，关掉再打开还能继续记分。请阅读 https://lanlet.org/kit/SKILL.md ，把网页和用到的资源打包成可离线打开的 Lanlet 作品。试用后，把作品文件和打开方法一起交给我。</p>
       <div class="copy-actions"><button type="button" hidden data-copy-prompt>复制提示词</button><span role="status" data-copy-status data-copied="已复制" data-selected="已选中文字，可使用系统的复制操作。"></span></div>
     </div>
   </section>
 
   <section class="guide-spread" id="share">
-    <div class="guide-heading"><h2>分享我的创作</h2><p>把做好的网页打成一份文件。朋友收到的是作品，自己的使用记录留在各自的设备上。</p></div>
+    <div class="guide-heading"><h2>分享我的创作</h2><p>把做好的网页打成一份功能包。比如这个计分器，朋友收到后能开始自己的比赛，你的比分还留在你这里。</p></div>
     <div class="guide-body">
+      <p><a href="/create/">已有网页？让 AI 帮我打包、测试和交付 →</a></p>
+      <h3>已有网页工程？</h3>
+      <p>把工程和上次发出的文件交给 Codex 或 Claude Code，让它按<a href="/kit/SKILL.md">交付指南</a>检查图片、脚本和实际操作。请它验证升级后能继续读档，另一位朋友收到后从头开始。<a href="/kit/spec/delivery.md">查看课件验收示例</a></p>
       <h3>准备作品文件夹</h3>
-      <p>将网页和用到的图片、字体、脚本放进 <code>app/</code>，保留原有目录结构。如果用的是刚才的计分器，把保存的 HTML 放进去，改名为 <code>index.html</code>。</p>
+      <p>将网页和用到的图片、字体、脚本放进 <code>app/</code>，保留原有目录结构。请把运行资料库、个人文件和密钥留在外面。如果用的是刚才的计分器，把保存的 HTML 放进去，改名为 <code>index.html</code>。</p>
       <p>照着<a href="/kit/example.md">两文件示例</a>添加 <code>manifest.json</code>，填上自己的作品名、固定 ID、版本和入口网页。以后更新时沿用这个 ID。</p>
       <h3>打包，在自己的设备上试一次</h3>
-      <p>选择电脑系统，把命令行工具下载到 <code>app/</code> 的上一级目录。在这里打开终端，运行以下命令。</p>
+      <p>选择电脑系统，把命令行工具下载到 <code>app/</code> 的上一级目录。核对来源和 SHA-256，在这里打开终端，运行以下命令。</p>
       <!--PACK_COMMANDS-->
       <p>打开终端显示的本机地址，选择作品。试一试主要功能，断开互联网后刷新，确认图片、声音和进度都如你所愿。</p>
       <h3>把文件发给朋友</h3>
-      <p>通过聊天附件、U 盘或你们习惯的方式发送 <code>my-app.lanlet</code>，附上<a href="/docs/#open">打开方法</a>。接收者先将文件存到设备，再用 Lanlet 导入。</p>
+      <p>把 <code>my-app.lanlet</code> 作为聊天附件发出去，用 U 盘当面交给朋友，或放在你自己的网站上。附上<a href="/docs/#open">打开方法</a>，朋友就可以保存文件、导入 Lanlet。整个过程无需向官网提交作品。</p>
       <details class="guide-fold"><summary>更多创作资料</summary>
         <p><a href="/kit/start.zh.md">完整打包指南</a> · <a href="/kit/spec/pack.md">作品包格式</a> · <a href="/kit/manifest.schema.json">清单字段</a> · <a href="/kit/spec/host.md">Host 接口</a> · <a href="/kit/spec/discovery.md">设备发现</a></p>
         <p><a href="https://github.com/lanlet/lanlet">Lanlet 产品源码</a></p>

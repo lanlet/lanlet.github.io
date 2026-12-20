@@ -3,11 +3,40 @@
   "title": "Lanlet Function Package 1.0 manifest",
   "description": "Fields accepted by the Host. Also run the CLI check for canonical version, portable archive paths, byte limits, entry presence and complete ZIP validation.",
   "type": "object",
-  "required": ["id", "name", "version", "entry"],
+  "required": [
+    "id",
+    "name",
+    "version",
+    "entry"
+  ],
   "properties": {
-    "id": {"type": "string", "maxLength": 96, "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"},
-    "name": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "\\S"},
-    "version": {"type": "string", "maxLength": 64, "description": "Canonical semantic version, e.g. 1.0.0."},
-    "entry": {"type": "string", "pattern": "\\.[Hh][Tt][Mm][Ll]?$", "description": "A portable relative path to an HTML file in the ZIP."}
+    "id": {
+      "type": "string",
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "not": {
+        "pattern": "^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\\.|$)"
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S",
+      "not": {
+        "pattern": "[\\u0000-\\u001f\\u007f]"
+      }
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Canonical semantic version, e.g. 1.0.0.",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[a-zA-Z0-9.-]+)?(\\+[a-zA-Z0-9.-]+)?$"
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "\\.[Hh][Tt][Mm][Ll]?$",
+      "description": "A portable relative path to an HTML file in the ZIP."
+    }
   }
 }

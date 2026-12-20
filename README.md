@@ -2,25 +2,28 @@
 
 ![Lanlet 邻站](public/brand/share-zh.png)
 
-Lanlet 让网页作品成为一份可以运行、保存和转交的文件。这里维护中英文官网与开放的功能包规范。官方软件通过 GitHub Releases 或客户端预装交付，第三方创作者自行选择分享渠道。
+**数字生活，不止于互联网。** 身边的设备可以主持一局五子棋，自己做的软件可以像文件一样交给朋友。Lanlet Community 用真实作品帮助人们开始使用、动手创作，并通过自己选择的渠道分享。
 
-Lanlet lets people run and pass on self-contained web apps. This repository builds the bilingual website and carries the pack, host and discovery specifications. The site runs independently of the clients.
+**Digital life beyond the Internet.** A nearby device can host a game of Gomoku. An app you made can go to a friend as a file. Lanlet Community helps people try real apps, create their own and share them wherever they choose.
 
-
-[备份与卸载](https://lanlet.org/docs/#uninstall) · [Backup and removal](https://lanlet.org/en/docs/#uninstall)
+[愿景与使命 / Vision and mission](community/MISSION.md) · [中文官网](https://lanlet.org/) · [English](https://lanlet.org/en/)
 
 ## 从这里开始 / Start here
 
-- **体验官方作品 / Play Pig Wash** — [《冲洗小猪》玩家页](https://lanlet.org/works/pig-wash/) · [Pig Wash in English](https://lanlet.org/en/works/pig-wash/)。查看玩法、实录和获取说明。已发布的软件见[官方 Releases](https://github.com/lanlet/lanlet.github.io/releases)，文件摘要见[清单](public/catalog.json)。
-- **获取已发行软件 / Downloads** — [Lanlet CLI 0.4.7 和四个官方功能包](https://github.com/lanlet/lanlet.github.io/releases/tag/tools-packs-20261201)。Windows 和 Linux 使用方法、摘要和许可随标签提供。
-- **创作自己的作品** — [中文快速指南](public/kit/start.zh.md) · [English quick start](public/kit/start.md) · [可复制的源码示例](public/kit/example.md)。
-- **从产品源码构建 / Build the product** — [Lanlet 产品源码](https://github.com/lanlet/lanlet) 已按 MIT 公开；README 记录 Android、Windows、Linux 的测试与构建路径。
-- **开发兼容客户端或节点** — [Function Package 1.0](public/kit/spec/pack.md) · [Host Service 1.0](public/kit/spec/host.md) · [Host Discovery 1.0](public/kit/spec/discovery.md)。[Agent 入口索引](public/llms.txt)列出规范和验证方法。形如 /en/agent/ 的页面路径在构建后可浏览。
-- **交流或参与开发** — 在本仓库的 Discussions 交流用法，在 Issues 报告可公开复现的问题。请先阅读[贡献指南](CONTRIBUTING.md)和[社区规则](community/PARTICIPATION.md)。安全问题使用[私密报告方式](SECURITY.md)。
+| 想做什么 / What would you like to do? | 从这里开始 / Start here |
+| --- | --- |
+| 和朋友试一个作品 / Try an app with a friend | [官方作品](https://lanlet.org/packages/) · [Official apps](https://lanlet.org/en/packages/) |
+| 打开收到的文件 / Open a file someone sent you | [使用帮助](https://lanlet.org/docs/#open) · [Opening instructions](https://lanlet.org/en/docs/#open) |
+| 备份或卸载 / Back up or uninstall | [按版本和设备查看清理步骤](https://lanlet.org/docs/#uninstall) · [Removal by version and device](https://lanlet.org/en/docs/#uninstall) |
+| 交付已有网页 / Deliver a web app | [我的首次交付](https://lanlet.org/create/) · [My first delivery](https://lanlet.org/en/create/) · [Agent guide](public/kit/SKILL.md) · [Source and tests](https://lanlet.org/kit/get-kit.js) |
+| 创作并分享 / Make and share your own app | [中文快速指南](public/kit/start.zh.md) · [English quick start](public/kit/start.md) · [计分器示例 / Score counter example](public/kit/example.md) |
+| 下载官方软件 / Get official software | [下载](https://lanlet.org/download/) · [Downloads](https://lanlet.org/en/download/) · [GitHub Releases](https://github.com/lanlet/lanlet.github.io/releases) |
+| 开发兼容实现 / Build a compatible implementation | [Product source](https://github.com/lanlet/lanlet) · [Package format](public/kit/spec/pack.md) · [Host service](public/kit/spec/host.md) · [Discovery](public/kit/spec/discovery.md) · [Agent guide index](public/llms.txt) |
+| 分享经历或参与开发 / Share an experience or contribute | [中文社区](https://lanlet.org/community/) · [Community in English](https://lanlet.org/en/community/) · [参与约定 / Participation](community/PARTICIPATION.md) · [贡献指南 / Contributing](CONTRIBUTING.md) · [安全报告 / Private reports](SECURITY.md) |
 
 ## 本地运行 / Run locally
 
-Python 3.12+，构建只使用标准库。只构建 Community 站点时无需账号、产品源码或发行物。
+使用 Python 3.12+ 即可从本仓库构建官网。Build the site from this repository with Python 3.12+ and its standard library.
 
 ```sh
 python3 tools/import-distribution.py --verify-metadata
@@ -29,8 +32,10 @@ python3 tools/build_site.py
 python3 -m http.server 19442 --bind 127.0.0.1 --directory dist
 ```
 
-打开 http://127.0.0.1:19442/ 或 http://127.0.0.1:19442/en/ 。推送到公开仓库的默认分支后，Pages 工作流构建静态站点。发行仓库和标签由维护者在有正式可用文件时配置。
+预览 / Preview — [中文](http://127.0.0.1:19442/) · [English](http://127.0.0.1:19442/en/)
 
 Original website code, specifications and official developer examples are available under the [MIT License](LICENSE). The separately reviewed [product source](https://github.com/lanlet/lanlet) is also public under MIT. See the [licensing scope](LICENSING.md), [component notices](public/notices/) and [wordmark licenses](brand/licenses/) for exclusions and materials with their own terms.
 
 网站原创代码、规范和官方开发示例采用 [MIT License](LICENSE)；经单独审阅的[产品源码](https://github.com/lanlet/lanlet)也已按 MIT 公开。品牌、独立游戏与第三方内容的边界见[许可范围](LICENSING.md)。
+
+[创作验收 / Creator checks](public/kit/SKILL.md) · 在 Linux x64 从官网构建输出取得 get-kit.js，核验摘要后运行 `node get-kit.js`。进入 lanlet-kit，按指南准备依赖和浏览器，用 `bash /path/to/tests/creator-smoke.sh /path/to/verified-cli` 检查两版源码、存档、独立导入、原包导出、误夹带的运行资料和缺失文件。Use the verified 0.4.7 CLI. These extra browser checks run separately from the Python-only site build.

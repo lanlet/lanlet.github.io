@@ -61,23 +61,5 @@
     element.hidden = false
   })
 
-  const copy = document.querySelector("[data-copy-prompt]")
-  const promptText = document.getElementById("prompt-text")
-  const feedback = document.querySelector("[data-copy-status]")
-  copy.hidden = false
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(promptText.textContent.trim())
-      feedback.textContent = feedback.dataset.copied
-    } catch {
-      promptText.focus({preventScroll: true})
-      const range = document.createRange()
-      range.selectNodeContents(promptText)
-      const selection = window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      feedback.textContent = feedback.dataset.selected
-    }
-  })
   render()
 })()

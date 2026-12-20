@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行星小课堂</title><link rel="stylesheet" href="assets/style.css">
+<main><header><b>✦　行星小课堂</b><span>天文练习　/　1.0.0</span></header>
+<img src="assets/orbit.svg" alt="太阳与内侧四颗行星的示意图，比例经过调整">
+<section><h1>哪颗行星离太阳最近？</h1>
+<div id="answers"><button>水星</button><button>金星</button><button>地球</button></div>
+<p id="note" role="status">选一颗行星，看看你的判断。</p>
+<footer><span id="room">本机练习</span><span id="score"></span></footer>
+</section></main><script src="assets/quiz.js"></script></html>

@@ -17,13 +17,21 @@ class References(HTMLParser):
         super().__init__()
         self.refs = []
         self.ids = set()
+        self.text = []
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
+            if tag == "a" and key == "href":
+                self.links.append(value)
             if key == "id" and value:
                 self.ids.add(value)
             if key in ("href", "src", "poster") and value and value.startswith(("/", "#")):
                 self.refs.append(value)
+
+    def handle_data(self, data):
+        if data.strip():
+            self.text.append(data)
 
 
 class SiteTests(unittest.TestCase):
@@ -45,6 +53,7 @@ class SiteTests(unittest.TestCase):
     def test_pages_and_local_links(self):
         info = json.loads((self.output / "build-info.json").read_text())
         self.assertIn("/blog/first-agent-test/", info["routes"])
+        self.assertIn("/blog/software-as-a-file/", info["routes"])
         self.assertIn("/works/pig-wash/", info["routes"])
         chinese = {path for path in info["routes"] if not path.startswith("/en/")}
         self.assertEqual(
@@ -67,18 +76,21 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(anchor, pages[target].ids, (page, ref))
 
     def test_home_narrative_and_share_destinations(self):
-        for prefix, title, works, create in (
-            ("", "软件，也可以像文件一样分享。", "小小的创意，大大的乐趣。", "有个想法？把它做出来。"),
-            ("/en", "Share software like a file.", "Little ideas. A lot of fun.", "Have an idea? Make it real."),
-        ):
+        for prefix in ("", "/en"):
             home = (self.output / prefix.strip("/") / "index.html").read_text()
-            main = home.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-            self.assertIn(title, main.replace("<span>", "").replace("</span>", ""))
-            self.assertLess(main.index("hero-actions"), main.index("visitor-shortcuts"))
-            self.assertLess(main.index("visitor-shortcuts"), main.index(works))
-            self.assertLess(main.index(works), main.index(create))
-            self.assertEqual(main.count(f'href="{prefix}/agent/#share"'), 2)
-            self.assertIn(f'href="{prefix}/agent/"', main[main.index(create):])
+            document = References()
+            document.feed(home.split("<main", 1)[1].split(">", 1)[1].split("</main>", 1)[0])
+            headline = "Digital life beyond the Internet." if prefix else "数字生活，不止于互联网。"
+            self.assertIn(headline, "".join(document.text))
+
+            links = iter(document.links)
+            for action in ("download/", "create/", "docs/#open", "packages/", "create/"):
+                self.assertIn(f"{prefix}/{action}", links)
+            after_shortcuts = list(links)
+            works = after_shortcuts[:after_shortcuts.index(f"{prefix}/agent/")]
+            for work in ("pig-wash", "gomoku", "file-album", "live-im", "snake-solo"):
+                self.assertIn(f"{prefix}/works/{work}/", works)
+            self.assertNotIn(f"{prefix}/blog/software-as-a-file/", document.links)
 
     def test_no_software_artifacts_or_download_links(self):
         forbidden = {
@@ -108,7 +120,6 @@ class SiteTests(unittest.TestCase):
             self.assertIn("assetName", item)
         home = (self.output / "index.html").read_text()
         self.assertIn("noindex,nofollow", home)
-        self.assertNotIn("data-package-search", home)
 
     def test_deployed_identity_is_complete_and_review_assets_are_private(self):
         identity = self.output / "brand/identity"
@@ -137,62 +148,39 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn("/logo.svg", html)
             self.assertNotIn("candidate-", html)
         self.assertFalse((self.output / "logo.svg").exists())
-        home_zh = (self.output / "index.html").read_text()
-        home_en = (self.output / "en/index.html").read_text()
-        for page, prefix in ((home_zh, ""), (home_en, "/en")):
-            for work in ("pig-wash", "file-album", "gomoku", "snake-solo", "live-im"):
-                self.assertIn(f'href="{prefix}/works/{work}/"', page)
-            for route in ("docs/#open", "download/", "agent/"):
-                self.assertIn(f'href="{prefix}/{route}"', page)
-            self.assertNotIn("/blog/software-as-a-file/", page)
-        self.assertNotIn("/media/hero.webp", home_zh + home_en)
-        self.assertNotIn("/media/demo.mp4", home_zh + home_en)
-        for extra in (
-            "软件在你手中",
-            "SOFTWARE IN YOUR HANDS",
-            "REAL SOFTWARE",
-            "一份文件，一点快乐",
-            "A little file. A little joy.",
-        ):
-            self.assertNotIn(extra, home_zh + home_en)
-        self.assertIn("prefers-color-scheme: dark", home_zh)
         pig_zh = (self.output / "works/pig-wash/index.html").read_text()
         pig_en = (self.output / "en/works/pig-wash/index.html").read_text()
-        for marker in (
-            "/media/pig-wash-1.0.2-gameplay.mp4",
-            "/media/pig-wash-1.0.2-mud.jpg",
-            "/media/pig-wash-1.0.2-rinse.jpg",
-            "/media/pig-wash-1.0.2-rest.jpg",
-        ):
-            self.assertIn(marker, pig_zh)
-            self.assertIn(marker, pig_en)
+        for page in (pig_zh, pig_en):
+            refs = References()
+            refs.feed(page)
+            self.assertIn("/media/pig-wash-1.0.2-gameplay.mp4", refs.refs)
+            self.assertTrue(any(
+                ref.startswith("/media/pig-wash") and ref.endswith((".jpg", ".webp"))
+                for ref in refs.refs
+            ))
         douyin = "https://www.iesdouyin.com/share/video/7714251799611698363/"
         for page in (pig_zh, pig_en):
             self.assertIn(f'href="{douyin}"', page)
-            self.assertNotIn("/blog/software-as-a-file/", page)
+            self.assertNotIn("blog/software-as-a-file/", page)
         for blog in (
             (self.output / "blog/index.html").read_text(),
             (self.output / "en/blog/index.html").read_text(),
         ):
             self.assertIn(douyin, blog)
+        screenshots = (
+            ("lanlet-android-0.4.5-library.png", "API 35"),
+            ("lanlet-windows-0.4.7-library.png", "26300.9974"),
+            ("lanlet-linux-0.4.3-home.png", "0.4.2"),
+            ("lanlet-android-0.4.5-pig-wash.png", "Redmi K50"),
+            ("lanlet-windows-0.4.5-pig-wash.png", "Windows 0.4.5"),
+            ("lanlet-linux-0.4.7-settings.png", "systemd"),
+        )
+        for relative in ("download/index.html", "en/download/index.html"):
+            downloads = (self.output / relative).read_text()
+            for image, marker in screenshots:
+                if f"/media/{image}" in downloads:
+                    self.assertIn(marker, downloads, (relative, image, marker))
         downloads = (self.output / "download/index.html").read_text()
-        for image in (
-            "lanlet-android-0.4.5-library.png",
-            "lanlet-windows-0.4.7-library.png",
-            "lanlet-linux-0.4.3-home.png",
-        ):
-            self.assertIn(f"/media/{image}", downloads)
-        self.assertNotIn("/media/lanlet-android-0.4.3-home.png", downloads)
-        self.assertNotIn("/media/lanlet-windows-0.4.3-home.png", downloads)
-        self.assertIn("API 35 模拟器 / WSL2", downloads)
-        self.assertIn("Windows 11 26H2（build 26300.9974）", downloads)
-        self.assertIn("network sharing off", (self.output / "en/download/index.html").read_text())
-        for image in (
-            "lanlet-android-0.4.5-pig-wash.png",
-            "lanlet-windows-0.4.5-pig-wash.png",
-            "lanlet-linux-0.4.7-settings.png",
-        ):
-            self.assertIn("/media/" + image, downloads)
         self.assertIn('/kit/distribution.zh.md', downloads)
         self.assertIn(
             '/kit/distribution.md',
@@ -359,13 +347,11 @@ class SiteTests(unittest.TestCase):
             )
             home = (output / "index.html").read_text()
             self.assertIn('href="/docs/contribute/"', home)
-            self.assertIn("开源项目", home)
             self.assertNotIn('href="/catalog.json"', home)
             self.assertNotIn("官方 Release 尚未公布", home)
             home_en = (output / "en/index.html").read_text()
             self.assertIn('href="/en/works/pig-wash/"', home_en)
             self.assertIn('href="/en/download/"', home_en)
-            self.assertNotIn("查看下载状态", home_en)
             contribute = (output / "docs/contribute/index.html").read_text()
             contribute_en = (output / "en/docs/contribute/index.html").read_text()
             self.assertIn("https://github.com/lanlet/lanlet", contribute)

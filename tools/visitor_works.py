@@ -88,11 +88,11 @@ DESCRIPTIONS = {
         "Send a file from your phone to your computer.",
     ),
     "live-im": (
-        "连上同一个 Wi-Fi，就能和身边的人聊天。",
-        "Chat with people on the same Wi-Fi, even without internet.",
+        "在同一个热点里聊天，无需连接互联网。",
+        "Chat on a shared hotspot, even without Internet access.",
     ),
     "snake-solo": (
-        "随时随地，玩上一局。",
+        "没有互联网，也能自己玩一局。",
         "Pick up a quick game of Snake, even offline.",
     ),
 }
@@ -301,8 +301,8 @@ def pack_details(pack, lang):
 def packages(site, lang):
     heading = t("官方作品", "Official works", lang)
     subtitle = t(
-        "找一个想玩的游戏，或把顺手的小工具带走。",
-        "Find a game to play or a little tool to keep.",
+        "和朋友下一局棋、在同一个热点上开个聊天室，或留个游戏自己玩。选一个作品，看看怎么玩、怎样获取。",
+        "Play a round of Gomoku, start a chat on a shared hotspot or keep a game for yourself. Choose an app to see how to use it and where to get it.",
         lang,
     )
     cards = []
@@ -510,6 +510,7 @@ def downloads(site, lang):
         creator_files += download_item(site, item, lang, published)
     content = f'''<div class="wrap client-download">
         <div class="works-intro"><h1>{title}</h1><p>{description}</p></div>
+        <p class="device-help"><a href="{url("create", lang)}">{t("已有网页？让 AI 帮你打包、测试和分享", "Already have a web app? Package, test and share it with AI", lang)} →</a></p>
         <nav class="platform-nav" aria-label="{t("跳转到设备", "Jump to device", lang)}">{"".join(choices)}</nav>
         <div class="device-list">{"".join(sections)}</div>
         <p class="system-footnote">{t("iPhone、iPad 和 Mac 暂无 Lanlet 客户端。", "Lanlet is not available for iPhone, iPad or Mac yet.", lang)}</p>
@@ -517,7 +518,8 @@ def downloads(site, lang):
         <div class="resource-links">
         <a href="{url("agent", lang)}">{t("做一个自己的小工具", "Make your own tool", lang)} →</a>
         <a href="{url("packages", lang)}">{t("浏览官方作品", "Browse official works", lang)} →</a></div>
-        <details id="creator-tools"><summary>{t("Agent Skill 与开发示例", "Agent skill and source examples", lang)}</summary>{creator_files}</details>
+        <p><a href="/kit/SKILL.md">{t("在线 Agent 指南", "Online agent guide", lang)}</a> · <a href="{url("create#examples", lang)}">{t("可运行的源码和升级示例", "Editable examples and upgrade tests", lang)}</a></p>
+        <details id="creator-tools"><summary>{t("另行发行的工具与示例 ZIP", "Separately packaged tools and ZIP examples", lang)}</summary>{creator_files}</details>
         {evidence(lang)}</div></div>'''
     site.page("download", title, description, content, lang)
 

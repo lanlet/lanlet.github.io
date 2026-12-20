@@ -1,0 +1,13 @@
+{
+  "name": "lanlet-delivery",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "es-module-lexer": "2.3.2",
+    "parse5": "6.0.1",
+    "playwright": "1.65.2",
+    "postcss": "8.5.35",
+    "postcss-value-parser": "4.2.0"
+  }
+}
